@@ -119,10 +119,14 @@ function DayCard({ day }: { day: PlanDay }) {
                 />
               )}
               <div className="min-w-0 flex-1 space-y-1">
-                <p className="font-semibold">
-                  <span className="mr-1.5 text-muted-foreground">{i + 1}.</span>
-                  {item.exercise.nameVi ?? item.exercise.name}
-                </p>
+                <div>
+                  <p className="font-semibold">
+                    <span className="mr-1.5 text-muted-foreground">{i + 1}.</span>
+                    {item.exercise.nameVi ?? item.exercise.name}
+                  </p>
+                  {/* The English name is what people search for on YouTube. */}
+                  {item.exercise.nameVi && <p className="text-xs text-muted-foreground">{item.exercise.name}</p>}
+                </div>
                 <p className="text-sm text-muted-foreground">
                   {item.exercise.primaryMuscles.map((m) => MUSCLE_LABEL[m] ?? m).join(", ")}
                 </p>

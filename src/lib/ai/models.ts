@@ -15,12 +15,26 @@ const API_KEY_ENV: Record<ProviderId, string> = {
   groq: "GROQ_API_KEY",
 };
 
-/** Free-tier friendly default. Google's free quota is per model, so two Gemini models double it before Groq takes over. */
-const DEFAULT_MODELS = "google:gemini-3.6-flash,google:gemini-3.5-flash,groq:openai/gpt-oss-120b";
+/**
+ * Two tiers of model chains. Google's free quota is per model, so listing
+ * several Gemini models multiplies it before Groq takes over.
+ * - smart: plan design and coaching, where quality matters (AI_MODELS)
+ * - fast:  bulk or simple work like translation (AI_FAST_MODELS)
+ */
+const CHAINS = {
+  smart: { env: "AI_MODELS", fallback: "google:gemini-3.6-flash,google:gemini-3.5-flash,groq:openai/gpt-oss-120b" },
+  fast: {
+    env: "AI_FAST_MODELS",
+    fallback: "google:gemini-3.5-flash-lite,google:gemini-3.5-flash,groq:openai/gpt-oss-120b",
+  },
+} as const;
+
+export type ModelTier = keyof typeof CHAINS;
 
 /** Models to try in order, skipping providers that have no API key configured. */
-export function modelChain(): ModelId[] {
-  const ids = (process.env.AI_MODELS ?? DEFAULT_MODELS)
+export function modelChain(tier: ModelTier = "smart"): ModelId[] {
+  const { env, fallback } = CHAINS[tier];
+  const ids = (process.env[env] ?? fallback)
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean) as ModelId[];
@@ -28,7 +42,7 @@ export function modelChain(): ModelId[] {
   return ids.filter((id) => {
     const provider = id.split(":")[0] as ProviderId;
     const keyEnv = API_KEY_ENV[provider];
-    if (!keyEnv) throw new Error(`AI_MODELS: unknown provider in "${id}"`);
+    if (!keyEnv) throw new Error(`${env}: unknown provider in "${id}"`);
     return Boolean(process.env[keyEnv]);
   });
 }
@@ -61,11 +75,11 @@ type Attempt = { modelId: ModelId; abortSignal: AbortSignal };
  */
 export async function withFallback<T>(
   call: (model: LanguageModel, attempt: Attempt) => Promise<T>,
-  { timeoutMs = 60_000, signal }: { timeoutMs?: number; signal?: AbortSignal } = {},
+  { tier = "smart", timeoutMs = 60_000, signal }: { tier?: ModelTier; timeoutMs?: number; signal?: AbortSignal } = {},
 ): Promise<{ result: T; modelId: ModelId }> {
   const errors: { modelId: ModelId; error: unknown }[] = [];
 
-  for (const modelId of modelChain()) {
+  for (const modelId of modelChain(tier)) {
     const timeout = AbortSignal.timeout(timeoutMs);
     const abortSignal = signal ? AbortSignal.any([signal, timeout]) : timeout;
     try {

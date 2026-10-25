@@ -14,7 +14,8 @@
     "db:seed": "tsx scripts/seed-exercises.ts",
     "ai:ping": "tsx scripts/ai-ping.ts",
     "typecheck": "tsc --noEmit",
-    "plan:try": "tsx --conditions=react-server scripts/try-plan.ts"
+    "plan:try": "tsx --conditions=react-server scripts/try-plan.ts",
+    "db:translate": "tsx scripts/translate-exercises.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.105",

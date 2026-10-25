@@ -46,7 +46,8 @@ npm run dev          # http://localhost:3000
 | `npm run db:generate` | Sinh migration sau khi sửa `src/lib/db/schema.ts` |
 | `npm run db:migrate` | Áp migration lên DB |
 | `npm run db:studio` | Xem dữ liệu trong DB qua giao diện web |
-| `npm run db:seed` | Nạp lại thư viện bài tập (chạy lại an toàn) |
+| `npm run db:seed` | Nạp lại thư viện bài tập, kèm bản dịch tiếng Việt trong `data/exercises.vi.json` (chạy lại an toàn) |
+| `npm run db:translate` | Dịch những bài còn thiếu sang tiếng Việt bằng AI; hết quota thì chạy lại sau để dịch tiếp |
 | `npm run ai:ping` | Gọi thử từng model trong `AI_MODELS` |
 | `npm run plan:try` | Tạo thử 1 lịch tập cho hồ sơ mẫu rồi xoá, để kiểm tra khi sửa prompt. Tuỳ chọn: `-- bodyweight beginner lose_fat 3 45` |
 

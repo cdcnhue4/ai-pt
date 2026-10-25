@@ -1,11 +1,15 @@
 import "./load-env";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { sql } from "drizzle-orm";
 import { db, schema } from "../src/lib/db";
 
+const VI_PATH = "data/exercises.vi.json";
+
 // Loads data/exercises.json (free-exercise-db, public domain) into the
-// exercises table. Safe to re-run: existing rows are updated, and Vietnamese
-// translations already in the DB are kept.
+// exercises table, with Vietnamese translations from data/exercises.vi.json
+// (written by scripts/translate-exercises.ts) when present. Safe to re-run:
+// existing rows are updated, and a translation already in the DB is never
+// replaced by a missing one.
 
 type RawExercise = {
   id: string;
@@ -22,10 +26,15 @@ type RawExercise = {
 };
 
 const raw: RawExercise[] = JSON.parse(readFileSync("data/exercises.json", "utf8"));
+const vi: Record<string, { name: string; instructions: string[] }> = existsSync(VI_PATH)
+  ? JSON.parse(readFileSync(VI_PATH, "utf8"))
+  : {};
 
 const rows = raw.map((e) => ({
   id: e.id,
   name: e.name,
+  nameVi: vi[e.id]?.name ?? null,
+  instructionsVi: vi[e.id]?.instructions ?? null,
   level: e.level === "expert" ? ("advanced" as const) : e.level,
   category: e.category,
   equipment: e.equipment,
@@ -56,6 +65,8 @@ async function main() {
           secondaryMuscles: sql`excluded.secondary_muscles`,
           instructions: sql`excluded.instructions`,
           images: sql`excluded.images`,
+          nameVi: sql`coalesce(excluded.name_vi, ${schema.exercises.nameVi})`,
+          instructionsVi: sql`coalesce(excluded.instructions_vi, ${schema.exercises.instructionsVi})`,
         },
       });
     console.log(`Seeded ${Math.min(i + BATCH, rows.length)}/${rows.length}`);
