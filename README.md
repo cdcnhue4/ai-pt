@@ -49,7 +49,19 @@ npm run dev          # http://localhost:3000
 | `npm run db:seed` | Nạp lại thư viện bài tập, kèm bản dịch tiếng Việt trong `data/exercises.vi.json` (chạy lại an toàn) |
 | `npm run db:translate` | Dịch những bài còn thiếu sang tiếng Việt bằng AI; hết quota thì chạy lại sau để dịch tiếp |
 | `npm run ai:ping` | Gọi thử từng model trong `AI_MODELS` |
+| `npm run check` | Typecheck + lint |
+| `npm run smoke:seed` | Tạo/reset tài khoản test (SMOKE_TEST_* trong .env.local) với lịch, buổi tập, cân nặng mẫu — không tốn AI |
+| `npm run smoke` | Đăng nhập tài khoản test và mở mọi trang, báo lỗi nếu trang crash/bị đá về login/thiếu nội dung. Thêm URL để chạy với web thật: `npm run smoke -- https://ai-pt-theta.vercel.app` |
 | `npm run plan:try` | Tạo thử 1 lịch tập cho hồ sơ mẫu rồi xoá, để kiểm tra khi sửa prompt. Tuỳ chọn: `-- bodyweight beginner lose_fat 3 45` |
+
+## Trước khi push
+
+```bash
+npm run check        # type + lint
+npm run smoke        # mọi trang đã đăng nhập render được (cần `npm run dev` đang chạy)
+```
+
+Build và typecheck **không** bắt được lỗi lúc render (ví dụ server component gọi hàm từ file `"use client"`); `smoke` thì bắt được. Push xong, Vercel tự deploy — chạy lại `npm run smoke -- https://ai-pt-theta.vercel.app` để chắc chắn.
 
 ## Cấu trúc
 

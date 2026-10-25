@@ -5,6 +5,7 @@ import { z } from "zod";
 import { AllModelsFailedError, withFallback } from "@/lib/ai/models";
 import { consumeAiQuota, DAILY_AI_LIMITS, QuotaExceededError } from "@/lib/ai/quota";
 import type { OnboardedProfile } from "@/lib/auth";
+import { dayKey } from "@/lib/dates";
 import { db, schema } from "@/lib/db";
 import type { Experience, Goal } from "@/lib/db/enums";
 import { EQUIPMENT_BY_SETUP } from "@/lib/exercises";
@@ -117,7 +118,7 @@ function templateSchema(daysPerWeek: number) {
   });
 }
 
-type Template = z.infer<ReturnType<typeof templateSchema>>;
+export type Template = z.infer<ReturnType<typeof templateSchema>>;
 
 const REP_GUIDE: Record<Goal, string> = {
   lose_fat: "10–15 reps, nghỉ 45–60 giây, 3 set",
@@ -254,6 +255,19 @@ export async function generatePlan(profile: OnboardedProfile): Promise<string> {
     { timeoutMs: 90_000 },
   );
 
+  return savePlan(profile, template, modelId);
+}
+
+/**
+ * Expands a one-week template into the full block and makes it the user's
+ * active plan, archiving the previous one. Separate from generatePlan so test
+ * fixtures can save a fixed template without spending AI quota.
+ */
+export async function savePlan(
+  profile: Pick<OnboardedProfile, "id" | "goal">,
+  template: Template,
+  aiModel: string | null,
+): Promise<string> {
   return db.transaction(async (tx) => {
     await tx
       .update(schema.plans)
@@ -267,8 +281,8 @@ export async function generatePlan(profile: OnboardedProfile): Promise<string> {
         title: template.title,
         goal: profile.goal,
         weeks: PLAN_WEEKS,
-        startDate: new Date().toISOString().slice(0, 10),
-        aiModel: modelId,
+        startDate: dayKey(new Date()),
+        aiModel,
         notes: template.notes,
       })
       .returning({ id: schema.plans.id });

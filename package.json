@@ -15,7 +15,10 @@
     "ai:ping": "tsx scripts/ai-ping.ts",
     "typecheck": "tsc --noEmit",
     "plan:try": "tsx --conditions=react-server scripts/try-plan.ts",
-    "db:translate": "tsx scripts/translate-exercises.ts"
+    "db:translate": "tsx scripts/translate-exercises.ts",
+    "smoke:seed": "tsx --conditions=react-server scripts/smoke-seed.ts",
+    "smoke": "tsx scripts/smoke.ts",
+    "check": "tsc --noEmit && eslint"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.105",
