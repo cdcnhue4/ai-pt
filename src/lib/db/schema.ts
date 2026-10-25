@@ -1,6 +1,7 @@
 import {
   boolean,
   date,
+  index,
   integer,
   jsonb,
   pgEnum,
@@ -10,6 +11,7 @@ import {
   smallint,
   text,
   timestamp,
+  uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
 import { CHAT_ROLES, EQUIPMENT_SETUPS, EXPERIENCES, GOALS, PLAN_STATUSES, SEXES } from "./enums";
@@ -114,33 +116,45 @@ export const planExercises = pgTable("plan_exercises", {
   notes: text("notes"),
 }).enableRLS();
 
-export const workoutSessions = pgTable("workout_sessions", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  userId: uuid("user_id")
-    .notNull()
-    .references(() => profiles.id, { onDelete: "cascade" }),
-  planDayId: uuid("plan_day_id").references(() => planDays.id, { onDelete: "set null" }),
-  startedAt: timestamp("started_at", { withTimezone: true }).defaultNow().notNull(),
-  finishedAt: timestamp("finished_at", { withTimezone: true }),
-  /** RPE 1-10 for the whole session. */
-  perceivedEffort: smallint("perceived_effort"),
-  notes: text("notes"),
-}).enableRLS();
+export const workoutSessions = pgTable(
+  "workout_sessions",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => profiles.id, { onDelete: "cascade" }),
+    planDayId: uuid("plan_day_id").references(() => planDays.id, { onDelete: "set null" }),
+    startedAt: timestamp("started_at", { withTimezone: true }).defaultNow().notNull(),
+    finishedAt: timestamp("finished_at", { withTimezone: true }),
+    /** RPE 1-10 for the whole session. */
+    perceivedEffort: smallint("perceived_effort"),
+    notes: text("notes"),
+  },
+  (t) => [index("workout_sessions_user_started_idx").on(t.userId, t.startedAt)],
+).enableRLS();
 
-export const setLogs = pgTable("set_logs", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  sessionId: uuid("session_id")
-    .notNull()
-    .references(() => workoutSessions.id, { onDelete: "cascade" }),
-  exerciseId: text("exercise_id")
-    .notNull()
-    .references(() => exercises.id),
-  setNumber: smallint("set_number").notNull(),
-  reps: smallint("reps"),
-  weightKg: real("weight_kg"),
-  completed: boolean("completed").default(false).notNull(),
-  createdAt: timestamps.createdAt,
-}).enableRLS();
+export const setLogs = pgTable(
+  "set_logs",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    sessionId: uuid("session_id")
+      .notNull()
+      .references(() => workoutSessions.id, { onDelete: "cascade" }),
+    exerciseId: text("exercise_id")
+      .notNull()
+      .references(() => exercises.id),
+    setNumber: smallint("set_number").notNull(),
+    reps: smallint("reps"),
+    weightKg: real("weight_kg"),
+    completed: boolean("completed").default(false).notNull(),
+    createdAt: timestamps.createdAt,
+  },
+  (t) => [
+    // One row per set: saving a set again updates it instead of duplicating it.
+    uniqueIndex("set_logs_session_exercise_set_idx").on(t.sessionId, t.exerciseId, t.setNumber),
+    index("set_logs_exercise_idx").on(t.exerciseId),
+  ],
+).enableRLS();
 
 export const bodyMetrics = pgTable("body_metrics", {
   id: uuid("id").primaryKey().defaultRandom(),
