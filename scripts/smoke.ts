@@ -64,6 +64,7 @@ async function main() {
     { path: `/workout/${open.id}`, expect: ["Kết thúc buổi tập", "Lần trước"] },
     { path: `/workout/${finished.id}`, expect: ["Hoàn thành buổi tập!", "Kỷ lục mới"] },
     { path: "/onboarding", expect: ["Bước 1/4", "Cập nhật thông tin sẽ tạo lịch tập mới"] },
+    { path: "/coach", expect: ["Hỏi Coach...", "Coach là AI nên có thể sai"] },
   ];
 
   let failed = 0;

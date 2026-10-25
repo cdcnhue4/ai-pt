@@ -18,11 +18,14 @@
     "db:translate": "tsx scripts/translate-exercises.ts",
     "smoke:seed": "tsx --conditions=react-server scripts/smoke-seed.ts",
     "smoke": "tsx scripts/smoke.ts",
-    "check": "tsc --noEmit && eslint"
+    "check": "tsc --noEmit && eslint",
+    "coach:try": "tsx --conditions=react-server scripts/coach-try.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.105",
     "@ai-sdk/groq": "^4.0.70",
+    "@ai-sdk/provider": "^4.0.34",
+    "@ai-sdk/react": "^4.0.157",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.118.0",
     "ai": "^7.0.153",
@@ -31,6 +34,7 @@
     "postgres": "^3.4.9",
     "react": "19.3.0",
     "react-dom": "19.3.0",
+    "react-markdown": "^10.1.0",
     "server-only": "^0.0.1",
     "zod": "^4.6.7"
   },

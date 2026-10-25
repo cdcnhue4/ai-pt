@@ -1,5 +1,6 @@
 import { google } from "@ai-sdk/google";
 import { groq } from "@ai-sdk/groq";
+import type { LanguageModelV4 } from "@ai-sdk/provider";
 import { createProviderRegistry, type LanguageModel } from "ai";
 
 // Every AI call goes through this file. Switching provider (e.g. to a paid
@@ -96,4 +97,41 @@ export async function withFallback<T>(
   }
 
   throw new AllModelsFailedError(errors);
+}
+
+/**
+ * One model that tries the chain in order, for streaming calls (chat) where
+ * withFallback can't wrap the whole call. Quota (429) and overload (503) errors
+ * are thrown when a request starts, before any token is streamed, so failing
+ * over at doStream/doGenerate covers them. Errors mid-stream are not retried.
+ */
+export function fallbackModel(tier: ModelTier = "smart"): LanguageModelV4 {
+  const chain = modelChain(tier).map((id) => ({ id, model: registry.languageModel(id) as LanguageModelV4 }));
+  if (chain.length === 0) throw new AllModelsFailedError([]);
+
+  async function firstThatStarts<T>(
+    abortSignal: AbortSignal | undefined,
+    call: (m: LanguageModelV4) => PromiseLike<T>,
+  ) {
+    const errors: { modelId: ModelId; error: unknown }[] = [];
+    for (const { id, model } of chain) {
+      try {
+        return await call(model);
+      } catch (error) {
+        if (abortSignal?.aborted) throw error;
+        console.warn(`[ai] ${id} failed, trying next model:`, error instanceof Error ? error.message : error);
+        errors.push({ modelId: id, error });
+      }
+    }
+    throw new AllModelsFailedError(errors);
+  }
+
+  return {
+    specificationVersion: "v4",
+    provider: "fallback",
+    modelId: chain.map((c) => c.id).join(" > "),
+    supportedUrls: chain[0].model.supportedUrls,
+    doGenerate: (options) => firstThatStarts(options.abortSignal, (m) => m.doGenerate(options)),
+    doStream: (options) => firstThatStarts(options.abortSignal, (m) => m.doStream(options)),
+  };
 }

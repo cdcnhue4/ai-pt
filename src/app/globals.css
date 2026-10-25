@@ -58,3 +58,27 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
 }
+
+/* Coach replies are markdown; keep them compact and readable on phones. */
+.coach-markdown > * + * {
+  margin-top: 0.5rem;
+}
+.coach-markdown ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.coach-markdown ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
+.coach-markdown li + li {
+  margin-top: 0.25rem;
+}
+.coach-markdown strong {
+  font-weight: 600;
+}
+.coach-markdown h1,
+.coach-markdown h2,
+.coach-markdown h3 {
+  font-weight: 600;
+}

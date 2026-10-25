@@ -5,6 +5,8 @@ import { db, schema } from "@/lib/db";
 /** Max AI calls per user per day, by kind. Keeps one user from draining the shared free-tier quota. */
 export const DAILY_AI_LIMITS = {
   plan: 5,
+  /** Coach messages sent by the user (each may trigger a few model steps for tools). */
+  chat: 40,
 } as const;
 
 export type AiKind = keyof typeof DAILY_AI_LIMITS;

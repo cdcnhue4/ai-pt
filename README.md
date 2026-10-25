@@ -52,6 +52,7 @@ npm run dev          # http://localhost:3000
 | `npm run check` | Typecheck + lint |
 | `npm run smoke:seed` | Tạo/reset tài khoản test (SMOKE_TEST_* trong .env.local) với lịch, buổi tập, cân nặng mẫu — không tốn AI |
 | `npm run smoke` | Đăng nhập tài khoản test và mở mọi trang, báo lỗi nếu trang crash/bị đá về login/thiếu nội dung. Thêm URL để chạy với web thật: `npm run smoke -- https://ai-pt-theta.vercel.app` |
+| `npm run coach:try -- "câu hỏi" [url]` | Gửi 1 tin nhắn cho Coach bằng tài khoản test, in câu trả lời + tool đã gọi (tốn quota AI thật) |
 | `npm run plan:try` | Tạo thử 1 lịch tập cho hồ sơ mẫu rồi xoá, để kiểm tra khi sửa prompt. Tuỳ chọn: `-- bodyweight beginner lose_fat 3 45` |
 
 ## Trước khi push
@@ -72,12 +73,18 @@ src/
     (auth)/           đăng nhập, đăng ký (email + mật khẩu)
     (app)/onboarding/ form 4 bước, lưu hồ sơ rồi gọi AI tạo lịch
     (app)/plan/       xem lịch theo tuần, tạo lại lịch
+    (app)/workout/    buổi tập: ghi set, đồng hồ nghỉ, tổng kết
+    (app)/progress/   biểu đồ khối lượng, cân nặng, tiến bộ từng bài
+    (app)/coach/      chat với AI Coach
+    api/coach/        stream trả lời của Coach + tool sửa lịch
     auth/callback/    link xác nhận email
   lib/
     ai/models.ts      mọi lời gọi AI đi qua đây; tự chuyển model khi model trước lỗi/hết quota/treo
     ai/quota.ts       giới hạn số lần gọi AI mỗi user mỗi ngày
     plans/generate.ts lọc bài tập → prompt → AI soạn 1 tuần mẫu → kiểm tra → lưu
     plans/progression.ts  nhân tuần mẫu thành 4 tuần tăng dần (không tốn AI)
+    plans/edit.ts     đổi bài / chỉnh set-rep cho Coach (kiểm tra lại mọi input từ AI)
+    coach/            system prompt theo dữ liệu người dùng, tool, lưu lịch sử chat
     auth.ts           lấy user/hồ sơ hiện tại phía server
     profile.ts        nhãn tiếng Việt + validate form onboarding
     db/schema.ts      schema Drizzle (nguồn sự thật cho DB)
