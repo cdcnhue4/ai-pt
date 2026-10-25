@@ -36,10 +36,16 @@ export function coachTools(profile: OnboardedProfile) {
 
     adjustExercise: tool({
       description:
-        "Chỉnh số set, khoảng rep hoặc thời gian nghỉ của một bài trong một buổi (mọi tuần, giữ tiến độ tăng dần).",
+        "Chỉnh số set, khoảng rep hoặc thời gian nghỉ của một bài trong một buổi (mọi tuần, giữ tiến độ tăng dần). CHỈ truyền những trường cần đổi; trường không đổi thì bỏ trống.",
       inputSchema: z.object({
         dayIndex: z.number().int().min(1).max(7),
         exerciseId: z.string(),
+        week: z
+          .number()
+          .int()
+          .min(1)
+          .max(8)
+          .describe("Tuần mà các con số set/rep bạn đưa ra áp dụng — tuần hiện tại trong THÔNG TIN NGƯỜI DÙNG"),
         sets: z.number().int().min(1).max(6).optional(),
         repsMin: z.number().int().min(1).max(30).optional(),
         repsMax: z.number().int().min(1).max(30).optional(),

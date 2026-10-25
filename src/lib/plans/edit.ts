@@ -130,15 +130,18 @@ export async function swapExercise(
 }
 
 /**
- * Changes the prescription of one exercise slot. The new numbers become the
- * week-1 baseline and every week is recomputed from it, so progression and the
- * deload week stay intact.
+ * Changes the prescription of one exercise slot. The model sees (and edits)
+ * the numbers of the week the user is in, which already include progression;
+ * they are converted back to a week-1 baseline and every week is recomputed
+ * from it, so progression and the deload week stay intact.
  */
 export async function adjustExercise(
   profile: OnboardedProfile,
   input: {
     dayIndex: number;
     exerciseId: string;
+    /** The week whose numbers sets/repsMin/repsMax refer to. */
+    week: number;
     sets?: number;
     repsMin?: number;
     repsMax?: number;
@@ -151,11 +154,19 @@ export async function adjustExercise(
   const rows = await slotRows(planId, input.dayIndex, input.exerciseId);
   const week1 = rows.find((r) => r.week === 1) ?? rows[0];
   if (!week1) return { ok: false, error: `Buổi ${input.dayIndex} không có bài ${input.exerciseId}.` };
+  const shown = rows.find((r) => r.week === input.week) ?? week1;
 
+  // What progression added on top of the baseline in the week the model was looking at.
+  const added = {
+    sets: shown.sets - week1.sets,
+    repsMin: shown.repsMin - week1.repsMin,
+    repsMax: shown.repsMax - week1.repsMax,
+  };
+  const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
   const base = {
-    sets: input.sets ?? week1.sets,
-    repsMin: input.repsMin ?? week1.repsMin,
-    repsMax: input.repsMax ?? week1.repsMax,
+    sets: input.sets === undefined ? week1.sets : clamp(input.sets - added.sets, 1, 6),
+    repsMin: input.repsMin === undefined ? week1.repsMin : clamp(input.repsMin - added.repsMin, 1, 30),
+    repsMax: input.repsMax === undefined ? week1.repsMax : clamp(input.repsMax - added.repsMax, 1, 30),
   };
   if (base.repsMin > base.repsMax) [base.repsMin, base.repsMax] = [base.repsMax, base.repsMin];
   const restSeconds = input.restSeconds ?? week1.restSeconds;
@@ -169,7 +180,12 @@ export async function adjustExercise(
     }
   });
 
+  // Report the numbers for the week the user is in, matching what the plan page shows them.
+  const now = prescriptionForWeek(base, shown.week, shown.position);
   const name = (await exerciseName(input.exerciseId))?.name ?? input.exerciseId;
-  const reps = base.repsMin === base.repsMax ? `${base.repsMin}` : `${base.repsMin}–${base.repsMax}`;
-  return { ok: true, summary: `Buổi ${input.dayIndex}, ${name}: ${base.sets} set × ${reps} rep, nghỉ ${restSeconds}s` };
+  const reps = now.repsMin === now.repsMax ? `${now.repsMin}` : `${now.repsMin}–${now.repsMax}`;
+  return {
+    ok: true,
+    summary: `Buổi ${input.dayIndex}, ${name}: ${now.sets} set × ${reps} rep (tuần ${shown.week}), nghỉ ${restSeconds}s`,
+  };
 }
