@@ -93,28 +93,31 @@ async function loadCandidates(profile: OnboardedProfile): Promise<Candidate[]> {
 //    expands it to the full block.
 // ---------------------------------------------------------------------------
 
-const templateSchema = z.object({
-  title: z.string().describe("Tên lịch tập ngắn gọn, tiếng Việt, ví dụ: 'Tăng cơ 4 buổi – Thân trên/Thân dưới'"),
-  notes: z.string().describe("2–4 câu lời khuyên chung bằng tiếng Việt: khởi động, kỹ thuật, nghỉ ngơi"),
-  days: z.array(
+const daySchema = z.object({
+  title: z.string().describe("Tên buổi tập, tiếng Việt, ví dụ: 'Thân trên – Đẩy'"),
+  focus: z.string().describe("Các nhóm cơ chính của buổi, tiếng Việt"),
+  exercises: z.array(
     z.object({
-      title: z.string().describe("Tên buổi tập, tiếng Việt, ví dụ: 'Thân trên – Đẩy'"),
-      focus: z.string().describe("Các nhóm cơ chính của buổi, tiếng Việt"),
-      exercises: z.array(
-        z.object({
-          exerciseId: z.string().describe("id chính xác từ danh sách bài tập được cung cấp"),
-          sets: z.number().int().min(1).max(6),
-          repsMin: z.number().int().min(1).max(30),
-          repsMax: z.number().int().min(1).max(30),
-          restSeconds: z.number().int().min(15).max(300),
-          notes: z.string().describe("Lưu ý kỹ thuật ngắn bằng tiếng Việt, hoặc chuỗi rỗng"),
-        }),
-      ),
+      exerciseId: z.string().describe("id chính xác từ danh sách bài tập được cung cấp"),
+      sets: z.number().int().min(1).max(6),
+      repsMin: z.number().int().min(1).max(30),
+      repsMax: z.number().int().min(1).max(30),
+      restSeconds: z.number().int().min(15).max(300),
+      notes: z.string().describe("Lưu ý kỹ thuật ngắn bằng tiếng Việt, hoặc chuỗi rỗng"),
     }),
   ),
 });
 
-type Template = z.infer<typeof templateSchema>;
+/** The day count goes into the JSON schema itself (minItems = maxItems), which models follow more reliably than prose. */
+function templateSchema(daysPerWeek: number) {
+  return z.object({
+    title: z.string().describe("Tên lịch tập ngắn gọn, tiếng Việt, ví dụ: 'Tăng cơ 4 buổi – Thân trên/Thân dưới'"),
+    notes: z.string().describe("2–4 câu lời khuyên chung bằng tiếng Việt: khởi động, kỹ thuật, nghỉ ngơi"),
+    days: z.array(daySchema).length(daysPerWeek).describe(`Đúng ${daysPerWeek} buổi tập`),
+  });
+}
+
+type Template = z.infer<ReturnType<typeof templateSchema>>;
 
 const REP_GUIDE: Record<Goal, string> = {
   lose_fat: "10–15 reps, nghỉ 45–60 giây, 3 set",
@@ -158,7 +161,9 @@ function buildPrompt(profile: OnboardedProfile, candidates: Candidate[]) {
 Khuyến nghị số rep theo mục tiêu: ${REP_GUIDE[profile.goal]}.
 
 Danh sách bài tập được phép dùng (id | nhóm cơ chính | dụng cụ | compound/isolation):
-${list}`;
+${list}
+
+Hãy soạn ĐÚNG ${profile.daysPerWeek} buổi tập (mảng days có ${profile.daysPerWeek} phần tử).`;
 }
 
 // ---------------------------------------------------------------------------
@@ -198,10 +203,19 @@ function validateTemplate(template: Template, candidates: Candidate[], daysPerWe
     if (exercises.length < MIN_EXERCISES_PER_DAY) {
       throw new Error(`Day ${i + 1} has only ${exercises.length} valid exercises`);
     }
-    return { ...day, exercises };
+    return { ...day, title: cleanDayTitle(day.title), exercises };
   });
 
   return { ...template, days };
+}
+
+/** The UI already shows "Buổi N", so drop numbering models add anyway ("Ngày 1 – ...", "... – Buổi 1", "... – S1"). */
+function cleanDayTitle(title: string) {
+  const cleaned = title
+    .replace(/^\s*(ngày|buổi)\s*\d+\s*[–:-]\s*/i, "")
+    .replace(/\s*[–-]\s*(ngày|buổi|s)\s*\d+\s*$/i, "")
+    .trim();
+  return cleaned || title.trim();
 }
 
 // ---------------------------------------------------------------------------
@@ -230,7 +244,7 @@ export async function generatePlan(profile: OnboardedProfile): Promise<string> {
         model,
         system: SYSTEM_PROMPT,
         prompt,
-        output: Output.object({ schema: templateSchema }),
+        output: Output.object({ schema: templateSchema(profile.daysPerWeek) }),
         // No retries: on an overloaded free tier the next model in the chain is faster than waiting.
         maxRetries: 0,
         abortSignal,
@@ -260,7 +274,13 @@ export async function generatePlan(profile: OnboardedProfile): Promise<string> {
       .returning({ id: schema.plans.id });
 
     const dayRows = Array.from({ length: PLAN_WEEKS }, (_, w) =>
-      template.days.map((day, d) => ({ planId: plan.id, week: w + 1, dayIndex: d + 1, title: day.title, focus: day.focus })),
+      template.days.map((day, d) => ({
+        planId: plan.id,
+        week: w + 1,
+        dayIndex: d + 1,
+        title: day.title,
+        focus: day.focus,
+      })),
     ).flat();
     const insertedDays = await tx
       .insert(schema.planDays)

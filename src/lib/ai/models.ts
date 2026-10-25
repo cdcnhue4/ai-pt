@@ -16,13 +16,16 @@ const API_KEY_ENV: Record<ProviderId, string> = {
 };
 
 /**
- * Two tiers of model chains. Google's free quota is per model, so listing
- * several Gemini models multiplies it before Groq takes over.
+ * Two tiers of model chains. Google's free quota and capacity are per model, so listing
+ * several Gemini models multiplies both before Groq (weakest at plan design) takes over.
  * - smart: plan design and coaching, where quality matters (AI_MODELS)
  * - fast:  bulk or simple work like translation (AI_FAST_MODELS)
  */
 const CHAINS = {
-  smart: { env: "AI_MODELS", fallback: "google:gemini-3.6-flash,google:gemini-3.5-flash,groq:openai/gpt-oss-120b" },
+  smart: {
+    env: "AI_MODELS",
+    fallback: "google:gemini-3.6-flash,google:gemini-3.5-flash,google:gemini-3.5-flash-lite,groq:openai/gpt-oss-120b",
+  },
   fast: {
     env: "AI_FAST_MODELS",
     fallback: "google:gemini-3.5-flash-lite,google:gemini-3.5-flash,groq:openai/gpt-oss-120b",

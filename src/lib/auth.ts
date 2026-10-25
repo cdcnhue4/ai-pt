@@ -1,6 +1,7 @@
 import "server-only";
 import { eq } from "drizzle-orm";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { cache } from "react";
 import { db, schema } from "@/lib/db";
 import { createClient } from "@/lib/supabase/server";
@@ -10,6 +11,9 @@ import { createClient } from "@/lib/supabase/server";
 
 /** The signed-in user's id, or null. Verifies the JWT rather than trusting the cookie. Deduped per request. */
 export const getUserId = cache(async () => {
+  // Sessions are checked against the current time, so this can never be
+  // prerendered (Cache Components would otherwise flag Supabase's Date.now()).
+  await connection();
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
   return data?.claims.sub ?? null;
