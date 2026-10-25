@@ -15,8 +15,8 @@ const API_KEY_ENV: Record<ProviderId, string> = {
   groq: "GROQ_API_KEY",
 };
 
-/** Free-tier friendly default: Gemini first, Groq when Gemini's quota runs out. */
-const DEFAULT_MODELS = "google:gemini-2.5-flash,groq:openai/gpt-oss-120b";
+/** Free-tier friendly default. Google's free quota is per model, so two Gemini models double it before Groq takes over. */
+const DEFAULT_MODELS = "google:gemini-3.6-flash,google:gemini-3.5-flash,groq:openai/gpt-oss-120b";
 
 /** Models to try in order, skipping providers that have no API key configured. */
 export function modelChain(): ModelId[] {
@@ -48,25 +48,31 @@ export class AllModelsFailedError extends Error {
   }
 }
 
+type Attempt = { modelId: ModelId; abortSignal: AbortSignal };
+
 /**
  * Runs `call` with each model in the chain until one succeeds. Free tiers fail
- * often (429 quota, 503 overload, malformed JSON from a weaker model), so any
- * error except an abort moves on to the next model.
+ * often (429 quota, 503 overload, hung requests, malformed JSON from a weaker
+ * model), so any error moves on to the next model unless the caller aborted.
  *
- * Pass `maxRetries: 1` (or 0) to the AI SDK call inside `call`; the default of
- * 2 retries with backoff wastes seconds on a model whose daily quota is gone.
+ * Inside `call`, forward `abortSignal` to the AI SDK call (it carries the
+ * per-model timeout) and pass `maxRetries: 1` (or 0); the default of 2 retries
+ * with backoff wastes seconds on a model whose daily quota is gone.
  */
 export async function withFallback<T>(
-  call: (model: LanguageModel, modelId: ModelId) => Promise<T>,
+  call: (model: LanguageModel, attempt: Attempt) => Promise<T>,
+  { timeoutMs = 60_000, signal }: { timeoutMs?: number; signal?: AbortSignal } = {},
 ): Promise<{ result: T; modelId: ModelId }> {
   const errors: { modelId: ModelId; error: unknown }[] = [];
 
   for (const modelId of modelChain()) {
+    const timeout = AbortSignal.timeout(timeoutMs);
+    const abortSignal = signal ? AbortSignal.any([signal, timeout]) : timeout;
     try {
-      const result = await call(getModel(modelId), modelId);
+      const result = await call(getModel(modelId), { modelId, abortSignal });
       return { result, modelId };
     } catch (error) {
-      if (error instanceof Error && error.name === "AbortError") throw error;
+      if (signal?.aborted) throw error;
       console.warn(`[ai] ${modelId} failed, trying next model:`, error instanceof Error ? error.message : error);
       errors.push({ modelId, error });
     }

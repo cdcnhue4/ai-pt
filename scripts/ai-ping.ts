@@ -18,6 +18,7 @@ async function main() {
       const { text } = await generateText({
         model: getModel(modelId),
         maxRetries: 0,
+        abortSignal: AbortSignal.timeout(30_000),
         prompt: "Bạn là huấn luyện viên thể hình. Gợi ý 1 bài khởi động 30 giây, trả lời 1 câu tiếng Việt.",
       });
       console.log(`✅ ${modelId} (${Date.now() - started}ms): ${text.trim()}`);
