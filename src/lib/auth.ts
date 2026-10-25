@@ -32,7 +32,18 @@ export const getProfile = cache(async (userId: string) => {
 
 export type Profile = typeof schema.profiles.$inferSelect;
 export type OnboardedProfile = Profile & {
-  [K in "sex" | "birthYear" | "heightCm" | "weightKg" | "goal" | "experience" | "equipmentSetup" | "daysPerWeek" | "sessionMinutes"]: NonNullable<Profile[K]>;
+  [
+    K in
+      | "sex"
+      | "birthYear"
+      | "heightCm"
+      | "weightKg"
+      | "goal"
+      | "experience"
+      | "equipmentSetup"
+      | "daysPerWeek"
+      | "sessionMinutes"
+  ]: NonNullable<Profile[K]>;
 };
 
 /** Signed-in user whose onboarding is complete; otherwise redirects to the step they're missing. */

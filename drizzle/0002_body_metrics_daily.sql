@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "body_metrics_user_day_idx" ON "body_metrics" USING btree ("user_id","measured_on");

@@ -12,11 +12,14 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
             AI <span className="text-primary">PT</span>
           </Link>
           <nav className="flex items-center gap-1 text-sm">
-            <Link href="/plan" className="rounded-lg px-3 py-2 font-medium hover:bg-muted">
+            <Link href="/plan" className="rounded-lg px-2.5 py-2 font-medium hover:bg-muted">
               Lịch tập
             </Link>
+            <Link href="/progress" className="rounded-lg px-2.5 py-2 font-medium hover:bg-muted">
+              Tiến độ
+            </Link>
             <form action={signOut}>
-              <button className="rounded-lg px-3 py-2 text-muted-foreground hover:bg-muted">Đăng xuất</button>
+              <button className="rounded-lg px-2.5 py-2 text-muted-foreground hover:bg-muted">Thoát</button>
             </form>
           </nav>
         </div>

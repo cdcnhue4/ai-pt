@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { requireUserId, type OnboardedProfile } from "@/lib/auth";
+import { saveBodyWeight } from "@/lib/body-metrics";
 import { db, schema } from "@/lib/db";
 import { generatePlan, planErrorMessage } from "@/lib/plans/generate";
 import { onboardingSchema } from "@/lib/profile";
@@ -21,6 +22,8 @@ export async function completeOnboarding(_prev: OnboardingState, formData: FormD
     .values({ id: userId, ...values })
     .onConflictDoUpdate({ target: schema.profiles.id, set: values })
     .returning();
+  // First point on the progress page's body-weight chart.
+  await saveBodyWeight(userId, fields.weightKg);
 
   try {
     await generatePlan(profile as OnboardedProfile);

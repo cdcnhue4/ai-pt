@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  startTransition,
-  useActionState,
-  useRef,
-  useState,
-  type FormEvent,
-  type ReactNode,
-} from "react";
+import { startTransition, useActionState, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Alert, Button, Input, Label, Textarea, cx } from "@/components/ui";
 import type { EquipmentSetup, Experience, Goal, Sex } from "@/lib/db/enums";
 import {

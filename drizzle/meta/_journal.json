@@ -15,6 +15,13 @@
       "when": 1792937104065,
       "tag": "0001_workout_indexes",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792940059421,
+      "tag": "0002_body_metrics_daily",
+      "breakpoints": true
     }
   ]
 }

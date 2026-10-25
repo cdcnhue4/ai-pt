@@ -156,18 +156,23 @@ export const setLogs = pgTable(
   ],
 ).enableRLS();
 
-export const bodyMetrics = pgTable("body_metrics", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  userId: uuid("user_id")
-    .notNull()
-    .references(() => profiles.id, { onDelete: "cascade" }),
-  measuredOn: date("measured_on").notNull(),
-  weightKg: real("weight_kg"),
-  bodyFatPct: real("body_fat_pct"),
-  waistCm: real("waist_cm"),
-  notes: text("notes"),
-  createdAt: timestamps.createdAt,
-}).enableRLS();
+export const bodyMetrics = pgTable(
+  "body_metrics",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => profiles.id, { onDelete: "cascade" }),
+    measuredOn: date("measured_on").notNull(),
+    weightKg: real("weight_kg"),
+    bodyFatPct: real("body_fat_pct"),
+    waistCm: real("waist_cm"),
+    notes: text("notes"),
+    createdAt: timestamps.createdAt,
+  },
+  // One measurement per day: logging again the same day corrects it.
+  (t) => [uniqueIndex("body_metrics_user_day_idx").on(t.userId, t.measuredOn)],
+).enableRLS();
 
 export const chatThreads = pgTable("chat_threads", {
   id: uuid("id").primaryKey().defaultRandom(),
