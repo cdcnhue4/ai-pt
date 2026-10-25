@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { BarChart, compact, LineChart } from "@/components/charts";
+import { BarChart, LineChart } from "@/components/charts";
+import { compact } from "@/lib/format";
 import { ButtonLink, Card, Skeleton } from "@/components/ui";
 import { requireOnboardedProfile } from "@/lib/auth";
 import { shortDate } from "@/lib/dates";

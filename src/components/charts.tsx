@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { compact } from "@/lib/format";
 
 // Single-series SVG charts, hand-rolled to avoid a charting dependency.
 // Specs follow the dataviz guide: ≤24px bars with a 4px rounded top, 2px lines,
@@ -45,12 +46,6 @@ function niceTicks(min: number, max: number, count = 4) {
   const ticks: number[] = [];
   for (let v = start; v <= max + step * 0.5; v += step) ticks.push(Number(v.toFixed(6)));
   return ticks;
-}
-
-export function compact(n: number) {
-  if (Math.abs(n) >= 1_000_000) return `${(n / 1_000_000).toLocaleString("vi-VN", { maximumFractionDigits: 1 })}M`;
-  if (Math.abs(n) >= 1_000) return `${(n / 1_000).toLocaleString("vi-VN", { maximumFractionDigits: 1 })}K`;
-  return n.toLocaleString("vi-VN", { maximumFractionDigits: 1 });
 }
 
 function Frame({
