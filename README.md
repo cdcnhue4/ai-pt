@@ -1,0 +1,73 @@
+# AI PT
+
+Web huấn luyện viên cá nhân bằng AI cho người tự tập: tạo lịch tập theo thể trạng, ghi lại buổi tập, theo dõi tiến độ và chat với AI coach.
+
+**Stack:** Next.js 16 (App Router) · Tailwind CSS 4 · Supabase (Postgres + Auth) · Drizzle ORM · Vercel AI SDK (Gemini free tier, Groq dự phòng)
+
+## Setup lần đầu
+
+### 1. Tạo tài khoản và lấy key (đều free)
+
+| Dịch vụ | Lấy gì | Ở đâu |
+|---|---|---|
+| [Supabase](https://supabase.com/dashboard) | Tạo project, region **Southeast Asia (Singapore)** | — |
+| | Project URL + Publishable key | Project Settings → API |
+| | Chuỗi kết nối DB | Nút **Connect** → *Transaction pooler* (6543) và *Session pooler* (5432) |
+| [Google AI Studio](https://aistudio.google.com/apikey) | Gemini API key | Create API key |
+| [Groq](https://console.groq.com/keys) | Groq API key (dự phòng) | Create API key |
+
+### 2. Cấu hình
+
+```bash
+cp .env.example .env.local   # rồi điền các giá trị ở bước 1
+npm install
+```
+
+### 3. Tạo bảng và nạp dữ liệu bài tập
+
+```bash
+npm run db:migrate   # tạo 11 bảng trên Supabase
+npm run db:seed      # nạp 876 bài tập từ data/exercises.json
+npm run ai:ping      # kiểm tra API key AI có chạy không
+```
+
+### 4. Chạy
+
+```bash
+npm run dev          # http://localhost:3000
+```
+
+## Scripts
+
+| Lệnh | Việc |
+|---|---|
+| `npm run dev` | Chạy dev server |
+| `npm run typecheck` / `npm run lint` | Kiểm tra type / lint |
+| `npm run db:generate` | Sinh migration sau khi sửa `src/lib/db/schema.ts` |
+| `npm run db:migrate` | Áp migration lên DB |
+| `npm run db:studio` | Xem dữ liệu trong DB qua giao diện web |
+| `npm run db:seed` | Nạp lại thư viện bài tập (chạy lại an toàn) |
+| `npm run ai:ping` | Gọi thử từng model trong `AI_MODELS` |
+
+## Cấu trúc
+
+```
+src/
+  proxy.ts            refresh session Supabase mỗi request (Next 16 đổi tên middleware → proxy)
+  lib/
+    ai/models.ts      mọi lời gọi AI đi qua đây; tự chuyển model khi model trước lỗi/hết quota
+    db/schema.ts      schema Drizzle (nguồn sự thật cho DB)
+    db/index.ts       kết nối Postgres
+    supabase/         client Supabase, chỉ dùng cho đăng nhập
+    exercises.ts      ảnh bài tập, lọc theo dụng cụ, nhãn tiếng Việt cho nhóm cơ
+scripts/              seed dữ liệu, kiểm tra AI
+data/exercises.json   free-exercise-db (public domain)
+drizzle/              migration SQL
+```
+
+## Ghi chú thiết kế
+
+- **Đổi model AI không cần sửa code:** sửa `AI_MODELS` trong `.env.local`. Model được thử lần lượt, provider nào chưa có key thì bỏ qua.
+- **Tiết kiệm quota free:** những gì tính được bằng công thức (TDEE, tăng tạ theo tuần, lọc bài tập) thì không gọi AI. Bảng `ai_usage` giới hạn số lần gọi AI mỗi user mỗi ngày.
+- **Dữ liệu chỉ đi qua server:** app đọc/ghi DB bằng Drizzle phía server. Mọi bảng bật RLS và không có policy, nên REST API công khai của Supabase không lộ dữ liệu.
+- **Free tier Gemini có thể dùng dữ liệu để train:** chưa gửi thông tin nhạy cảm (bệnh lý, ảnh cơ thể) khi còn dùng free tier.
