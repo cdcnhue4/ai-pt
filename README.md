@@ -48,19 +48,28 @@ npm run dev          # http://localhost:3000
 | `npm run db:studio` | Xem dữ liệu trong DB qua giao diện web |
 | `npm run db:seed` | Nạp lại thư viện bài tập (chạy lại an toàn) |
 | `npm run ai:ping` | Gọi thử từng model trong `AI_MODELS` |
+| `npm run plan:try` | Tạo thử 1 lịch tập cho hồ sơ mẫu rồi xoá, để kiểm tra khi sửa prompt. Tuỳ chọn: `-- bodyweight beginner lose_fat 3 45` |
 
 ## Cấu trúc
 
 ```
 src/
   proxy.ts            refresh session Supabase mỗi request (Next 16 đổi tên middleware → proxy)
+  app/
+    (auth)/           đăng nhập, đăng ký (email + mật khẩu)
+    (app)/onboarding/ form 4 bước, lưu hồ sơ rồi gọi AI tạo lịch
+    (app)/plan/       xem lịch theo tuần, tạo lại lịch
+    auth/callback/    link xác nhận email
   lib/
-    ai/models.ts      mọi lời gọi AI đi qua đây; tự chuyển model khi model trước lỗi/hết quota
+    ai/models.ts      mọi lời gọi AI đi qua đây; tự chuyển model khi model trước lỗi/hết quota/treo
+    ai/quota.ts       giới hạn số lần gọi AI mỗi user mỗi ngày
+    plans/generate.ts lọc bài tập → prompt → AI soạn 1 tuần mẫu → kiểm tra → lưu
+    plans/progression.ts  nhân tuần mẫu thành 4 tuần tăng dần (không tốn AI)
+    auth.ts           lấy user/hồ sơ hiện tại phía server
+    profile.ts        nhãn tiếng Việt + validate form onboarding
     db/schema.ts      schema Drizzle (nguồn sự thật cho DB)
-    db/index.ts       kết nối Postgres
-    supabase/         client Supabase, chỉ dùng cho đăng nhập
     exercises.ts      ảnh bài tập, lọc theo dụng cụ, nhãn tiếng Việt cho nhóm cơ
-scripts/              seed dữ liệu, kiểm tra AI
+scripts/              seed dữ liệu, kiểm tra AI, thử tạo lịch
 data/exercises.json   free-exercise-db (public domain)
 drizzle/              migration SQL
 ```

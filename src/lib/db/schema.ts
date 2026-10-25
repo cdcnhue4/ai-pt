@@ -12,17 +12,18 @@ import {
   timestamp,
   uuid,
 } from "drizzle-orm/pg-core";
+import { CHAT_ROLES, EQUIPMENT_SETUPS, EXPERIENCES, GOALS, PLAN_STATUSES, SEXES } from "./enums";
 
 // RLS is enabled with no policies on every table: the app only talks to the DB
 // from the server through DATABASE_URL, so Supabase's public REST API must not
 // expose any rows.
 
-export const sexEnum = pgEnum("sex", ["male", "female"]);
-export const goalEnum = pgEnum("goal", ["lose_fat", "build_muscle", "strength", "endurance", "general_fitness"]);
-export const experienceEnum = pgEnum("experience", ["beginner", "intermediate", "advanced"]);
-export const equipmentSetupEnum = pgEnum("equipment_setup", ["gym", "home_dumbbells", "bodyweight"]);
-export const planStatusEnum = pgEnum("plan_status", ["active", "archived"]);
-export const chatRoleEnum = pgEnum("chat_role", ["user", "assistant"]);
+export const sexEnum = pgEnum("sex", SEXES);
+export const goalEnum = pgEnum("goal", GOALS);
+export const experienceEnum = pgEnum("experience", EXPERIENCES);
+export const equipmentSetupEnum = pgEnum("equipment_setup", EQUIPMENT_SETUPS);
+export const planStatusEnum = pgEnum("plan_status", PLAN_STATUSES);
+export const chatRoleEnum = pgEnum("chat_role", CHAT_ROLES);
 
 const timestamps = {
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),

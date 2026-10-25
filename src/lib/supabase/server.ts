@@ -20,10 +20,3 @@ export async function createClient() {
     },
   });
 }
-
-/** The signed-in user's id, or null. Verifies the JWT rather than trusting the cookie. */
-export async function getUserId() {
-  const supabase = await createClient();
-  const { data } = await supabase.auth.getClaims();
-  return data?.claims.sub ?? null;
-}
