@@ -84,8 +84,8 @@ export async function POST(req: Request) {
         system,
         messages: modelMessages,
         tools,
-        // Room for: find exercises → swap → confirm in text.
-        stopWhen: isStepCount(5),
+        // Room for: look something up → (search) → edit → confirm in text.
+        stopWhen: isStepCount(6),
         maxRetries: 0,
         abortSignal: req.signal,
       });

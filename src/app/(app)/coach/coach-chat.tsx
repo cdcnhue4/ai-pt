@@ -10,9 +10,10 @@ import { newConversation } from "./actions";
 
 const SUGGESTIONS = [
   "Hôm nay mình hơi đau gối, nên tập thế nào?",
-  "Ăn gì trước và sau buổi tập?",
+  "Hôm nay tôi còn thiếu bao nhiêu protein?",
+  "Gợi ý bữa tối phù hợp với những gì tôi đã ăn",
   "Làm sao để Bench Press đúng kỹ thuật?",
-  "Tuần này mình nên tăng tạ không?",
+  "Tuần này chế độ ăn của tôi có nhất quán không?",
 ];
 
 export function CoachChat({
@@ -68,7 +69,7 @@ export function CoachChat({
   }
 
   return (
-    <div className="flex min-h-[calc(100dvh-7rem)] flex-col">
+    <div className="flex min-h-[calc(100dvh-11rem)] flex-col sm:min-h-[calc(100dvh-7rem)]">
       <div className="flex items-center justify-between pb-3">
         <h1 className="text-2xl font-bold">Coach</h1>
         {messages.length > 0 && (
@@ -129,7 +130,7 @@ export function CoachChat({
 
       <form
         onSubmit={onSubmit}
-        className="sticky bottom-0 -mx-4 border-t border-border bg-background/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur"
+        className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] -mx-4 border-t border-border bg-background/95 px-4 pt-3 pb-3 backdrop-blur sm:bottom-0 sm:pb-[max(0.75rem,env(safe-area-inset-bottom))]"
       >
         <div className="flex items-end gap-2">
           <label htmlFor="coach-input" className="sr-only">
@@ -193,9 +194,16 @@ function Message({ message }: { message: CoachUIMessage }) {
             ) : null;
           case "tool-findExercises":
             return part.state === "output-available" ? null : <ToolNote key={i}>Đang tìm bài thay thế...</ToolNote>;
+          case "tool-getNutritionDay":
+          case "tool-searchFoods":
+          case "tool-suggestMeals":
+          case "tool-weeklyNutritionSummary":
+            return part.state === "output-available" ? null : <ToolNote key={i}>Đang xem dữ liệu dinh dưỡng...</ToolNote>;
           case "tool-swapExercise":
           case "tool-adjustExercise":
           case "tool-logBodyWeight":
+          case "tool-logFood":
+          case "tool-replaceMealPlanItem":
             return <ToolResult key={i} part={part} />;
           default:
             return null;
@@ -207,18 +215,20 @@ function Message({ message }: { message: CoachUIMessage }) {
 
 type EditPart = Extract<
   CoachUIMessage["parts"][number],
-  { type: "tool-swapExercise" | "tool-adjustExercise" | "tool-logBodyWeight" }
+  { type: "tool-swapExercise" | "tool-adjustExercise" | "tool-logBodyWeight" | "tool-logFood" | "tool-replaceMealPlanItem" }
 >;
 
 const TOOL_ICON: Record<EditPart["type"], string> = {
   "tool-swapExercise": "🔁",
   "tool-adjustExercise": "⚙️",
   "tool-logBodyWeight": "⚖️",
+  "tool-logFood": "🍽️",
+  "tool-replaceMealPlanItem": "🔁",
 };
 
 function ToolResult({ part }: { part: EditPart }) {
   if (part.state === "output-error") return <ToolNote error>Không thực hiện được thay đổi.</ToolNote>;
-  if (part.state !== "output-available") return <ToolNote>Đang cập nhật lịch tập...</ToolNote>;
+  if (part.state !== "output-available") return <ToolNote>Đang cập nhật...</ToolNote>;
 
   const output = part.output;
   if (!output.ok) return <ToolNote error>{output.error}</ToolNote>;

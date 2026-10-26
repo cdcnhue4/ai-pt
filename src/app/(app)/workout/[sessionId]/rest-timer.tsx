@@ -50,7 +50,7 @@ export function RestTimer({
     <div
       role="timer"
       aria-live="polite"
-      className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur"
+      className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 border-t border-border bg-card/95 backdrop-blur sm:bottom-0 sm:pb-[env(safe-area-inset-bottom)]"
     >
       <div className="h-1 bg-muted">
         <div className="h-full bg-primary transition-[width] duration-200" style={{ width: `${progress * 100}%` }} />

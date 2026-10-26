@@ -1,0 +1,4957 @@
+[
+  {
+    "kind": "ingredient",
+    "id": "rice-white-cooked",
+    "nameVi": "Cơm trắng",
+    "aliases": [
+      "com",
+      "cơm tẻ",
+      "com trang",
+      "cơm gạo trắng"
+    ],
+    "category": "com",
+    "servings": [
+      {
+        "label": "1 chén",
+        "grams": 150
+      },
+      {
+        "label": "1 bát lớn",
+        "grams": 200
+      },
+      {
+        "label": "1 đĩa cơm",
+        "grams": 250
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "both",
+    "prepMinutes": 0,
+    "priceVnd": 3000,
+    "priceNote": "Ước tính chi phí nguyên liệu nấu tại nhà",
+    "per100g": {
+      "kcal": 130,
+      "protein": 2.7,
+      "carbs": 28.2,
+      "fat": 0.3,
+      "fiber": 0.4,
+      "sugar": 0.1,
+      "sodiumMg": 1
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 168878: Rice, white, long-grain, regular, enriched, cooked",
+      "url": "https://fdc.nal.usda.gov/food-details/168878/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "rice-brown-cooked",
+    "nameVi": "Cơm gạo lứt",
+    "aliases": [
+      "gạo lứt",
+      "gao lut",
+      "com gao lut"
+    ],
+    "category": "com",
+    "servings": [
+      {
+        "label": "1 chén",
+        "grams": 150
+      },
+      {
+        "label": "1 bát lớn",
+        "grams": 200
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "both",
+    "prepMinutes": 0,
+    "priceVnd": 5000,
+    "priceNote": "Ước tính chi phí nguyên liệu nấu tại nhà",
+    "per100g": {
+      "kcal": 123,
+      "protein": 2.7,
+      "carbs": 25.6,
+      "fat": 1,
+      "fiber": 1.6,
+      "sugar": 0.2,
+      "sodiumMg": 4
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 169704: Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
+      "url": "https://fdc.nal.usda.gov/food-details/169704/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "sticky-rice-cooked",
+    "nameVi": "Xôi trắng (gạo nếp chín)",
+    "aliases": [
+      "xôi",
+      "xoi",
+      "nếp",
+      "gạo nếp",
+      "xôi nếp"
+    ],
+    "category": "banh_xoi_chao",
+    "servings": [
+      {
+        "label": "1 nắm",
+        "grams": 150
+      },
+      {
+        "label": "1 chén",
+        "grams": 170
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 97,
+      "protein": 2,
+      "carbs": 21.1,
+      "fat": 0.2,
+      "fiber": 1,
+      "sugar": 0.1,
+      "sodiumMg": 5
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 169711: Rice, white, glutinous, unenriched, cooked",
+      "url": "https://fdc.nal.usda.gov/food-details/169711/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "rice-noodles-cooked",
+    "nameVi": "Bún / bánh phở (chín)",
+    "aliases": [
+      "bún",
+      "bun",
+      "bánh phở",
+      "banh pho",
+      "bún tươi",
+      "hủ tiếu sợi",
+      "mì quảng sợi"
+    ],
+    "category": "bun_pho",
+    "description": "Sợi gạo đã chín (bún, bánh phở, hủ tiếu).",
+    "servings": [
+      {
+        "label": "1 bát",
+        "grams": 200
+      },
+      {
+        "label": "1 lạng",
+        "grams": 100
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "priceVnd": 5000,
+    "priceNote": "Ước tính giá chợ/siêu thị, dao động theo nơi bán",
+    "per100g": {
+      "kcal": 108,
+      "protein": 1.8,
+      "carbs": 24,
+      "fat": 0.2,
+      "fiber": 1,
+      "sugar": 0,
+      "sodiumMg": 19
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 168914: Rice noodles, cooked",
+      "url": "https://fdc.nal.usda.gov/food-details/168914/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "egg-noodles-cooked",
+    "nameVi": "Mì trứng (chín)",
+    "aliases": [
+      "mì",
+      "mi",
+      "mì vàng",
+      "mì trứng"
+    ],
+    "category": "bun_pho",
+    "servings": [
+      {
+        "label": "1 vắt",
+        "grams": 150
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 138,
+      "protein": 4.5,
+      "carbs": 25.2,
+      "fat": 2.1,
+      "fiber": 1.2,
+      "sugar": 0.4,
+      "sodiumMg": 5
+    },
+    "allergens": [
+      "gluten",
+      "egg"
+    ],
+    "animal": "egg",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 169732: Noodles, egg, enriched, cooked",
+      "url": "https://fdc.nal.usda.gov/food-details/169732/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "instant-noodles-dry",
+    "nameVi": "Mì gói (khô, cả gói gia vị)",
+    "aliases": [
+      "mì tôm",
+      "mi tom",
+      "mì ăn liền",
+      "mi an lien"
+    ],
+    "category": "bun_pho",
+    "servings": [
+      {
+        "label": "1 gói",
+        "grams": 75
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "priceVnd": 4000,
+    "priceNote": "Ước tính giá chợ/siêu thị, dao động theo nơi bán",
+    "assumptions": "Số liệu mì ramen ăn liền của USDA (vắt mì chiên + gói gia vị); mì gói Việt Nam tương tự nhưng có thể khác theo hãng. Gói gia vị thường có chiết xuất thịt/tôm nên không xếp vào món chay.",
+    "per100g": {
+      "kcal": 440,
+      "protein": 10.2,
+      "carbs": 60.3,
+      "fat": 17.6,
+      "fiber": 2.9,
+      "sugar": 2,
+      "sodiumMg": 1855
+    },
+    "allergens": [
+      "gluten"
+    ],
+    "animal": "other_meat",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 171177: Soup, ramen noodle, any flavor, dry",
+      "url": "https://fdc.nal.usda.gov/food-details/171177/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "glass-noodles-dry",
+    "nameVi": "Miến (khô)",
+    "aliases": [
+      "miến",
+      "mien",
+      "miến đậu xanh",
+      "miến dong",
+      "bún tàu"
+    ],
+    "category": "bun_pho",
+    "description": "Miến khô; khi nấu nở ra khoảng 3–4 lần khối lượng.",
+    "servings": [
+      {
+        "label": "1 vắt",
+        "grams": 50
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "priceVnd": 5000,
+    "priceNote": "Ước tính giá chợ/siêu thị, dao động theo nơi bán",
+    "assumptions": "Số liệu USDA cho miến đậu xanh; miến dong (củ dong) có thành phần tương tự (gần như toàn tinh bột).",
+    "per100g": {
+      "kcal": 351,
+      "protein": 0.2,
+      "carbs": 86.1,
+      "fat": 0.1,
+      "fiber": 0.5,
+      "sugar": 0,
+      "sodiumMg": 10
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 174258: Noodles, chinese, cellophane or long rice (mung beans), dehydrated",
+      "url": "https://fdc.nal.usda.gov/food-details/174258/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "rice-paper-dry",
+    "nameVi": "Bánh tráng (bánh đa nem, khô)",
+    "aliases": [
+      "bánh tráng",
+      "banh trang",
+      "bánh đa nem",
+      "bánh tráng cuốn"
+    ],
+    "category": "nguyen_lieu",
+    "servings": [
+      {
+        "label": "1 lá",
+        "grams": 10
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "assumptions": "Không có trong USDA; dùng số liệu bột gạo trắng (FDC 169714) làm gần đúng cho bánh tráng khô (bột gạo, có thể pha bột năng).",
+    "per100g": {
+      "kcal": 366,
+      "protein": 6,
+      "carbs": 80.1,
+      "fat": 1.4,
+      "fiber": 2.4,
+      "sugar": 0.1,
+      "sodiumMg": 0
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 169714: Rice flour, white, unenriched",
+      "url": "https://fdc.nal.usda.gov/food-details/169714/nutrients"
+    },
+    "confidence": "rough_estimate"
+  },
+  {
+    "kind": "ingredient",
+    "id": "rice-flour",
+    "nameVi": "Bột gạo",
+    "aliases": [
+      "bot gao"
+    ],
+    "category": "nguyen_lieu",
+    "servings": [
+      {
+        "label": "1 muỗng canh",
+        "grams": 10
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 366,
+      "protein": 6,
+      "carbs": 80.1,
+      "fat": 1.4,
+      "fiber": 2.4,
+      "sugar": 0.1,
+      "sodiumMg": 0
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 169714: Rice flour, white, unenriched",
+      "url": "https://fdc.nal.usda.gov/food-details/169714/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "wheat-flour",
+    "nameVi": "Bột mì",
+    "aliases": [
+      "bot mi",
+      "bột mỳ"
+    ],
+    "category": "nguyen_lieu",
+    "servings": [
+      {
+        "label": "1 muỗng canh",
+        "grams": 8
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 364,
+      "protein": 10.3,
+      "carbs": 76.3,
+      "fat": 1,
+      "fiber": 2.7,
+      "sugar": 0.3,
+      "sodiumMg": 2
+    },
+    "allergens": [
+      "gluten"
+    ],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 168894: Wheat flour, white, all-purpose, enriched, bleached",
+      "url": "https://fdc.nal.usda.gov/food-details/168894/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "tapioca-pearls-dry",
+    "nameVi": "Trân châu (bột năng, khô)",
+    "aliases": [
+      "trân châu",
+      "tran chau",
+      "bột báng"
+    ],
+    "category": "nguyen_lieu",
+    "servings": [
+      {
+        "label": "1 muỗng canh",
+        "grams": 12
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 358,
+      "protein": 0.2,
+      "carbs": 88.7,
+      "fat": 0,
+      "fiber": 0.9,
+      "sugar": 3.4,
+      "sodiumMg": 1
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 169717: Tapioca, pearl, dry",
+      "url": "https://fdc.nal.usda.gov/food-details/169717/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "baguette",
+    "nameVi": "Bánh mì (ổ không nhân)",
+    "aliases": [
+      "bánh mì",
+      "banh mi",
+      "bánh mì không",
+      "bánh mì ổ"
+    ],
+    "category": "banh_xoi_chao",
+    "servings": [
+      {
+        "label": "1 ổ",
+        "grams": 90
+      },
+      {
+        "label": "1 nửa ổ",
+        "grams": 45
+      }
+    ],
+    "mealTypes": [
+      "breakfast"
+    ],
+    "context": "both",
+    "prepMinutes": 0,
+    "priceVnd": 4000,
+    "priceNote": "Ước tính giá chợ/siêu thị, dao động theo nơi bán",
+    "assumptions": "Số liệu bánh mì kiểu Pháp; ổ bánh mì Việt Nam thường xốp và nhẹ hơn, ~80–100 g.",
+    "per100g": {
+      "kcal": 272,
+      "protein": 10.8,
+      "carbs": 51.9,
+      "fat": 2.4,
+      "fiber": 2.2,
+      "sugar": 4.6,
+      "sodiumMg": 602
+    },
+    "allergens": [
+      "gluten"
+    ],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 172675: Bread, french or vienna (includes sourdough)",
+      "url": "https://fdc.nal.usda.gov/food-details/172675/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "oats-dry",
+    "nameVi": "Yến mạch (khô)",
+    "aliases": [
+      "yến mạch",
+      "yen mach",
+      "oats",
+      "oatmeal"
+    ],
+    "category": "banh_xoi_chao",
+    "servings": [
+      {
+        "label": "1 chén",
+        "grams": 40
+      },
+      {
+        "label": "1 muỗng canh",
+        "grams": 8
+      }
+    ],
+    "mealTypes": [
+      "breakfast"
+    ],
+    "context": "both",
+    "prepMinutes": 0,
+    "priceVnd": 4000,
+    "priceNote": "Ước tính giá chợ/siêu thị, dao động theo nơi bán",
+    "assumptions": "Yến mạch có thể nhiễm chéo gluten.",
+    "per100g": {
+      "kcal": 379,
+      "protein": 13.2,
+      "carbs": 67.7,
+      "fat": 6.5,
+      "fiber": 10.1,
+      "sugar": 1,
+      "sodiumMg": 6
+    },
+    "allergens": [
+      "gluten"
+    ],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 173904: Cereals, oats, regular and quick, not fortified, dry",
+      "url": "https://fdc.nal.usda.gov/food-details/173904/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "sweet-potato-boiled",
+    "nameVi": "Khoai lang luộc",
+    "aliases": [
+      "khoai lang",
+      "khoai lang luoc"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 củ vừa",
+        "grams": 150
+      }
+    ],
+    "mealTypes": [
+      "breakfast",
+      "snack"
+    ],
+    "context": "both",
+    "prepMinutes": 0,
+    "priceVnd": 6000,
+    "priceNote": "Ước tính giá chợ/siêu thị, dao động theo nơi bán",
+    "per100g": {
+      "kcal": 76,
+      "protein": 1.4,
+      "carbs": 17.7,
+      "fat": 0.1,
+      "fiber": 2.5,
+      "sugar": 5.7,
+      "sodiumMg": 27
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 168484: Sweet potato, cooked, boiled, without skin",
+      "url": "https://fdc.nal.usda.gov/food-details/168484/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "potato-boiled",
+    "nameVi": "Khoai tây luộc",
+    "aliases": [
+      "khoai tây",
+      "khoai tay"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 củ vừa",
+        "grams": 150
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 86,
+      "protein": 1.7,
+      "carbs": 20,
+      "fat": 0.1,
+      "fiber": 1.8,
+      "sugar": 0.9,
+      "sodiumMg": 5
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 170440: Potatoes, boiled, cooked without skin, flesh, without salt",
+      "url": "https://fdc.nal.usda.gov/food-details/170440/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "corn-sweet-boiled",
+    "nameVi": "Bắp (ngô) ngọt luộc, phần hạt",
+    "aliases": [
+      "bắp",
+      "ngô",
+      "bap luoc",
+      "ngô luộc",
+      "bắp luộc"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 bắp",
+        "grams": 120
+      }
+    ],
+    "mealTypes": [
+      "snack"
+    ],
+    "context": "both",
+    "prepMinutes": 0,
+    "assumptions": "1 bắp ~120 g phần hạt ăn được.",
+    "per100g": {
+      "kcal": 96,
+      "protein": 3.4,
+      "carbs": 21,
+      "fat": 1.5,
+      "fiber": 2.4,
+      "sugar": 4.5,
+      "sodiumMg": 1
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 169999: Corn, sweet, yellow, cooked, boiled, drained, without salt",
+      "url": "https://fdc.nal.usda.gov/food-details/169999/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "taro-cooked",
+    "nameVi": "Khoai môn (chín)",
+    "aliases": [
+      "khoai môn",
+      "khoai mon",
+      "khoai sọ"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 chén",
+        "grams": 130
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 142,
+      "protein": 0.5,
+      "carbs": 34.6,
+      "fat": 0.1,
+      "fiber": 5.1,
+      "sugar": 0.5,
+      "sodiumMg": 15
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 168486: Taro, cooked, without salt",
+      "url": "https://fdc.nal.usda.gov/food-details/168486/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "pork-lean-cooked",
+    "nameVi": "Thịt heo nạc (chín)",
+    "aliases": [
+      "thịt nạc",
+      "thịt lợn nạc",
+      "heo nạc",
+      "thit heo nac",
+      "thit lon nac"
+    ],
+    "category": "thit",
+    "servings": [
+      {
+        "label": "1 lạng",
+        "grams": 100
+      },
+      {
+        "label": "1 miếng",
+        "grams": 50
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 201,
+      "protein": 27.5,
+      "carbs": 0,
+      "fat": 9.2,
+      "fiber": 0,
+      "sugar": 0,
+      "sodiumMg": 55
+    },
+    "allergens": [],
+    "animal": "pork",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 167855: Pork, fresh, composite of trimmed retail cuts (leg, loin, and shoulder), separable lean only, cooked",
+      "url": "https://fdc.nal.usda.gov/food-details/167855/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "pork-shoulder-cooked",
+    "nameVi": "Thịt nạc vai heo, cả mỡ (chín)",
+    "aliases": [
+      "nạc vai",
+      "thịt vai",
+      "thịt lợn vai",
+      "thịt heo kho"
+    ],
+    "category": "thit",
+    "servings": [
+      {
+        "label": "1 lạng",
+        "grams": 100
+      },
+      {
+        "label": "1 miếng",
+        "grams": 50
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "assumptions": "Số liệu nạc vai (cả nạc lẫn mỡ) om chín; dùng cho thịt kho, thịt nướng, thịt luộc nạc vai.",
+    "per100g": {
+      "kcal": 235,
+      "protein": 24.9,
+      "carbs": 0,
+      "fat": 14.3,
+      "fiber": 0,
+      "sugar": 0,
+      "sodiumMg": 96
+    },
+    "allergens": [],
+    "animal": "pork",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 168256: Pork, fresh, shoulder, arm picnic, separable lean and fat, cooked, braised",
+      "url": "https://fdc.nal.usda.gov/food-details/168256/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "pork-belly-raw",
+    "nameVi": "Thịt ba chỉ (sống)",
+    "aliases": [
+      "ba chỉ",
+      "ba rọi",
+      "thịt ba rọi",
+      "ba chi",
+      "thịt lợn ba chỉ"
+    ],
+    "category": "thit",
+    "description": "Khối lượng thịt sống; khi luộc/nướng hao khoảng 20–30%.",
+    "servings": [
+      {
+        "label": "1 lạng",
+        "grams": 100
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "priceVnd": 15000,
+    "priceNote": "Ước tính giá chợ/siêu thị, dao động theo nơi bán",
+    "per100g": {
+      "kcal": 518,
+      "protein": 9.3,
+      "carbs": 0,
+      "fat": 53,
+      "fiber": 0,
+      "sugar": 0,
+      "sodiumMg": 32
+    },
+    "allergens": [],
+    "animal": "pork",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 167812: Pork, fresh, belly, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/167812/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "pork-ground-cooked",
+    "nameVi": "Thịt heo băm (chín)",
+    "aliases": [
+      "thịt băm",
+      "thịt xay",
+      "thịt lợn băm",
+      "thit bam"
+    ],
+    "category": "thit",
+    "servings": [
+      {
+        "label": "1 lạng",
+        "grams": 100
+      },
+      {
+        "label": "1 muỗng canh",
+        "grams": 15
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 297,
+      "protein": 25.7,
+      "carbs": 0,
+      "fat": 20.8,
+      "fiber": 0,
+      "sugar": 0,
+      "sodiumMg": 73
+    },
+    "allergens": [],
+    "animal": "pork",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 167903: Pork, fresh, ground, cooked",
+      "url": "https://fdc.nal.usda.gov/food-details/167903/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "pork-chop-cooked",
+    "nameVi": "Sườn cốt lết heo nướng (phần ăn được)",
+    "aliases": [
+      "sườn nướng",
+      "cốt lết",
+      "sườn cốt lết",
+      "suon nuong"
+    ],
+    "category": "thit",
+    "description": "Phần thịt ăn được của miếng sườn cốt lết (không tính xương).",
+    "servings": [
+      {
+        "label": "1 miếng",
+        "grams": 100
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 209,
+      "protein": 25.6,
+      "carbs": 0,
+      "fat": 11.1,
+      "fiber": 0,
+      "sugar": 0,
+      "sodiumMg": 55
+    },
+    "allergens": [],
+    "animal": "pork",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 167827: Pork, fresh, loin, center loin (chops), bone-in, separable lean and fat, cooked, broiled",
+      "url": "https://fdc.nal.usda.gov/food-details/167827/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "pork-ribs-cooked",
+    "nameVi": "Sườn non heo (chín, phần ăn được)",
+    "aliases": [
+      "sườn non",
+      "sườn heo",
+      "sườn lợn",
+      "suon non"
+    ],
+    "category": "thit",
+    "description": "Phần thịt ăn được, không tính xương.",
+    "servings": [
+      {
+        "label": "1 lạng",
+        "grams": 100
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 397,
+      "protein": 29.1,
+      "carbs": 0,
+      "fat": 30.3,
+      "fiber": 0,
+      "sugar": 0,
+      "sodiumMg": 93
+    },
+    "allergens": [],
+    "animal": "pork",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 167854: Pork, fresh, spareribs, separable lean and fat, cooked, braised",
+      "url": "https://fdc.nal.usda.gov/food-details/167854/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "pork-feet-cooked",
+    "nameVi": "Giò heo / chân giò (chín, phần ăn được)",
+    "aliases": [
+      "giò heo",
+      "chân giò",
+      "móng giò",
+      "gio heo"
+    ],
+    "category": "thit",
+    "servings": [
+      {
+        "label": "1 khoanh",
+        "grams": 60
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 238,
+      "protein": 21.9,
+      "carbs": 0,
+      "fat": 16.1,
+      "fiber": 0,
+      "sugar": 0,
+      "sodiumMg": 73
+    },
+    "allergens": [],
+    "animal": "pork",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 168290: Pork, fresh, variety meats and by-products, feet, cooked, simmered",
+      "url": "https://fdc.nal.usda.gov/food-details/168290/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "cha-lua",
+    "nameVi": "Chả lụa (giò lụa)",
+    "aliases": [
+      "giò lụa",
+      "gio lua",
+      "chả lụa",
+      "cha lua",
+      "giò"
+    ],
+    "category": "thit",
+    "servings": [
+      {
+        "label": "1 khoanh",
+        "grams": 30
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "assumptions": "Không có trong USDA; dùng giăm bông nạc (FDC 167871, ~5% béo) làm gần đúng. Chả lụa có nước mắm nên ghi dị ứng cá.",
+    "per100g": {
+      "kcal": 145,
+      "protein": 20.9,
+      "carbs": 1.5,
+      "fat": 5.5,
+      "fiber": 0,
+      "sugar": 0,
+      "sodiumMg": 1203
+    },
+    "allergens": [
+      "fish"
+    ],
+    "animal": "pork",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 167871: Pork, cured, ham, boneless, extra lean (approximately 5% fat), roasted",
+      "url": "https://fdc.nal.usda.gov/food-details/167871/nutrients"
+    },
+    "confidence": "rough_estimate"
+  },
+  {
+    "kind": "ingredient",
+    "id": "liver-pate",
+    "nameVi": "Pate gan",
+    "aliases": [
+      "pate",
+      "pa tê",
+      "pate gan heo"
+    ],
+    "category": "thit",
+    "servings": [
+      {
+        "label": "1 muỗng canh",
+        "grams": 15
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "assumptions": "Dùng số liệu pate gan đóng hộp chung của USDA (FDC 172930); pate bánh mì Việt Nam làm từ gan heo, mỡ heo nên có thể béo hơn.",
+    "per100g": {
+      "kcal": 319,
+      "protein": 14.2,
+      "carbs": 1.5,
+      "fat": 28,
+      "fiber": 0,
+      "sodiumMg": 697
+    },
+    "allergens": [],
+    "animal": "pork",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 172930: Pate, liver, not specified, canned",
+      "url": "https://fdc.nal.usda.gov/food-details/172930/nutrients"
+    },
+    "confidence": "rough_estimate"
+  },
+  {
+    "kind": "ingredient",
+    "id": "beef-lean-cooked",
+    "nameVi": "Thịt bò nạc (chín)",
+    "aliases": [
+      "thịt bò",
+      "bò nạc",
+      "thit bo",
+      "bò tái",
+      "thăn bò"
+    ],
+    "category": "thit",
+    "servings": [
+      {
+        "label": "1 lạng",
+        "grams": 100
+      },
+      {
+        "label": "1 miếng",
+        "grams": 50
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 162,
+      "protein": 30.1,
+      "carbs": 0,
+      "fat": 3.8,
+      "fiber": 0,
+      "sugar": 0,
+      "sodiumMg": 75
+    },
+    "allergens": [],
+    "animal": "beef",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 168649: Beef, round, top round steak, boneless, separable lean only, trimmed to 0\" fat, all grades, cooked, grilled",
+      "url": "https://fdc.nal.usda.gov/food-details/168649/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "beef-shank-cooked",
+    "nameVi": "Bắp bò (chín)",
+    "aliases": [
+      "bắp bò",
+      "bap bo",
+      "bò bắp"
+    ],
+    "category": "thit",
+    "servings": [
+      {
+        "label": "1 lạng",
+        "grams": 100
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 201,
+      "protein": 33.7,
+      "carbs": 0,
+      "fat": 6.4,
+      "fiber": 0,
+      "sodiumMg": 64
+    },
+    "allergens": [],
+    "animal": "beef",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 169442: Beef, shank crosscuts, separable lean only, trimmed to 1/4\" fat, choice, cooked, simmered",
+      "url": "https://fdc.nal.usda.gov/food-details/169442/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "beef-brisket-cooked",
+    "nameVi": "Nạm / gầu bò (chín)",
+    "aliases": [
+      "nạm bò",
+      "gầu bò",
+      "nam bo",
+      "gau bo",
+      "bò kho"
+    ],
+    "category": "thit",
+    "servings": [
+      {
+        "label": "1 lạng",
+        "grams": 100
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 331,
+      "protein": 25.9,
+      "carbs": 0,
+      "fat": 24.5,
+      "fiber": 0,
+      "sugar": 0,
+      "sodiumMg": 64
+    },
+    "allergens": [],
+    "animal": "beef",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 168665: Beef, brisket, whole, separable lean and fat, trimmed to 1/8\" fat, all grades, cooked, braised",
+      "url": "https://fdc.nal.usda.gov/food-details/168665/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "chicken-breast-cooked",
+    "nameVi": "Ức gà bỏ da (chín)",
+    "aliases": [
+      "ức gà",
+      "uc ga",
+      "lườn gà",
+      "chicken breast"
+    ],
+    "category": "thit",
+    "servings": [
+      {
+        "label": "1 miếng",
+        "grams": 120
+      },
+      {
+        "label": "1 lạng",
+        "grams": 100
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 165,
+      "protein": 31,
+      "carbs": 0,
+      "fat": 3.6,
+      "fiber": 0,
+      "sugar": 0,
+      "sodiumMg": 74
+    },
+    "allergens": [],
+    "animal": "poultry",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 171477: Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+      "url": "https://fdc.nal.usda.gov/food-details/171477/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "chicken-thigh-cooked",
+    "nameVi": "Đùi gà bỏ da (chín)",
+    "aliases": [
+      "đùi gà",
+      "dui ga",
+      "má đùi gà"
+    ],
+    "category": "thit",
+    "servings": [
+      {
+        "label": "1 cái đùi",
+        "grams": 90
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 195,
+      "protein": 25,
+      "carbs": 0,
+      "fat": 9.8,
+      "fiber": 0,
+      "sugar": 0,
+      "sodiumMg": 75
+    },
+    "allergens": [],
+    "animal": "poultry",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 172389: Chicken, broilers or fryers, thigh, meat only, cooked, stewed",
+      "url": "https://fdc.nal.usda.gov/food-details/172389/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "chicken-skin-on-cooked",
+    "nameVi": "Thịt gà cả da (luộc)",
+    "aliases": [
+      "gà luộc",
+      "thịt gà",
+      "ga luoc",
+      "thit ga"
+    ],
+    "category": "thit",
+    "servings": [
+      {
+        "label": "1 lạng",
+        "grams": 100
+      },
+      {
+        "label": "1 đĩa",
+        "grams": 150
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 219,
+      "protein": 24.7,
+      "carbs": 0,
+      "fat": 12.6,
+      "fiber": 0,
+      "sugar": 0,
+      "sodiumMg": 67
+    },
+    "allergens": [],
+    "animal": "poultry",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 171051: Chicken, broilers or fryers, meat and skin, cooked, stewed",
+      "url": "https://fdc.nal.usda.gov/food-details/171051/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "duck-cooked",
+    "nameVi": "Thịt vịt cả da (chín)",
+    "aliases": [
+      "vịt",
+      "thịt vịt",
+      "vit",
+      "vịt quay",
+      "vịt luộc"
+    ],
+    "category": "thit",
+    "servings": [
+      {
+        "label": "1 lạng",
+        "grams": 100
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 337,
+      "protein": 19,
+      "carbs": 0,
+      "fat": 28.4,
+      "fiber": 0,
+      "sugar": 0,
+      "sodiumMg": 59
+    },
+    "allergens": [],
+    "animal": "poultry",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 172409: Duck, domesticated, meat and skin, cooked, roasted",
+      "url": "https://fdc.nal.usda.gov/food-details/172409/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "tilapia-cooked",
+    "nameVi": "Cá rô phi (chín)",
+    "aliases": [
+      "cá rô phi",
+      "ca ro phi",
+      "cá diêu hồng"
+    ],
+    "category": "ca_hai_san",
+    "servings": [
+      {
+        "label": "1 khúc",
+        "grams": 100
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 128,
+      "protein": 26.2,
+      "carbs": 0,
+      "fat": 2.7,
+      "fiber": 0,
+      "sugar": 0,
+      "sodiumMg": 56
+    },
+    "allergens": [
+      "fish"
+    ],
+    "animal": "fish",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 175177: Fish, tilapia, cooked, dry heat",
+      "url": "https://fdc.nal.usda.gov/food-details/175177/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "mackerel-cooked",
+    "nameVi": "Cá thu (chín)",
+    "aliases": [
+      "cá thu",
+      "ca thu"
+    ],
+    "category": "ca_hai_san",
+    "servings": [
+      {
+        "label": "1 khúc",
+        "grams": 100
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 158,
+      "protein": 23.6,
+      "carbs": 0,
+      "fat": 6.3,
+      "fiber": 0,
+      "sodiumMg": 66
+    },
+    "allergens": [
+      "fish"
+    ],
+    "animal": "fish",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 173674: Fish, mackerel, spanish, cooked, dry heat",
+      "url": "https://fdc.nal.usda.gov/food-details/173674/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "salmon-cooked",
+    "nameVi": "Cá hồi (chín)",
+    "aliases": [
+      "cá hồi",
+      "ca hoi",
+      "salmon"
+    ],
+    "category": "ca_hai_san",
+    "servings": [
+      {
+        "label": "1 miếng",
+        "grams": 150
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 206,
+      "protein": 22.1,
+      "carbs": 0,
+      "fat": 12.4,
+      "fiber": 0,
+      "sugar": 0,
+      "sodiumMg": 61
+    },
+    "allergens": [
+      "fish"
+    ],
+    "animal": "fish",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 175168: Fish, salmon, Atlantic, farmed, cooked, dry heat",
+      "url": "https://fdc.nal.usda.gov/food-details/175168/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "catfish-cooked",
+    "nameVi": "Cá basa / cá tra (chín)",
+    "aliases": [
+      "cá basa",
+      "cá tra",
+      "ca basa",
+      "ca tra",
+      "cá da trơn"
+    ],
+    "category": "ca_hai_san",
+    "servings": [
+      {
+        "label": "1 khúc",
+        "grams": 100
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "assumptions": "USDA không có cá basa/tra (Pangasius); dùng cá nheo Mỹ nuôi (channel catfish, FDC 175166) làm gần đúng. Cá basa thường ít đạm và năng lượng hơn một chút.",
+    "per100g": {
+      "kcal": 144,
+      "protein": 18.4,
+      "carbs": 0,
+      "fat": 7.2,
+      "fiber": 0,
+      "sugar": 0,
+      "sodiumMg": 119
+    },
+    "allergens": [
+      "fish"
+    ],
+    "animal": "fish",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 175166: Fish, catfish, channel, farmed, cooked, dry heat",
+      "url": "https://fdc.nal.usda.gov/food-details/175166/nutrients"
+    },
+    "confidence": "rough_estimate"
+  },
+  {
+    "kind": "ingredient",
+    "id": "carp-cooked",
+    "nameVi": "Cá chép (chín)",
+    "aliases": [
+      "cá chép",
+      "ca chep"
+    ],
+    "category": "ca_hai_san",
+    "servings": [
+      {
+        "label": "1 khúc",
+        "grams": 100
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 162,
+      "protein": 22.9,
+      "carbs": 0,
+      "fat": 7.2,
+      "fiber": 0,
+      "sodiumMg": 63
+    },
+    "allergens": [
+      "fish"
+    ],
+    "animal": "fish",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 174185: Fish, carp, cooked, dry heat",
+      "url": "https://fdc.nal.usda.gov/food-details/174185/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "shrimp-cooked",
+    "nameVi": "Tôm (chín, bóc vỏ)",
+    "aliases": [
+      "tôm",
+      "tom",
+      "tôm luộc",
+      "tôm sú",
+      "tôm thẻ"
+    ],
+    "category": "ca_hai_san",
+    "servings": [
+      {
+        "label": "1 lạng",
+        "grams": 100
+      },
+      {
+        "label": "1 con",
+        "grams": 15
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 119,
+      "protein": 22.8,
+      "carbs": 1.5,
+      "fat": 1.7,
+      "fiber": 0,
+      "sugar": 0,
+      "sodiumMg": 947
+    },
+    "allergens": [
+      "shellfish"
+    ],
+    "animal": "seafood",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 171971: Crustaceans, shrimp, mixed species, cooked, moist heat (may contain additives to retain moisture)",
+      "url": "https://fdc.nal.usda.gov/food-details/171971/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "squid-raw",
+    "nameVi": "Mực (sống)",
+    "aliases": [
+      "mực",
+      "muc",
+      "mực ống",
+      "mực tươi"
+    ],
+    "category": "ca_hai_san",
+    "description": "Khối lượng mực sống đã làm sạch.",
+    "servings": [
+      {
+        "label": "1 lạng",
+        "grams": 100
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 92,
+      "protein": 15.6,
+      "carbs": 3.1,
+      "fat": 1.4,
+      "fiber": 0,
+      "sugar": 0,
+      "sodiumMg": 44
+    },
+    "allergens": [
+      "shellfish"
+    ],
+    "animal": "seafood",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 174223: Mollusks, squid, mixed species, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/174223/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "crab-cooked",
+    "nameVi": "Thịt cua (chín)",
+    "aliases": [
+      "cua",
+      "thịt cua",
+      "riêu cua",
+      "cua đồng"
+    ],
+    "category": "ca_hai_san",
+    "servings": [
+      {
+        "label": "1 lạng",
+        "grams": 100
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "assumptions": "Số liệu cua xanh (blue crab); cua đồng giã lọc làm riêu có thể khác.",
+    "per100g": {
+      "kcal": 83,
+      "protein": 17.9,
+      "carbs": 0,
+      "fat": 0.7,
+      "fiber": 0,
+      "sugar": 0,
+      "sodiumMg": 395
+    },
+    "allergens": [
+      "shellfish"
+    ],
+    "animal": "seafood",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 174205: Crustaceans, crab, blue, cooked, moist heat",
+      "url": "https://fdc.nal.usda.gov/food-details/174205/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "clams-cooked",
+    "nameVi": "Nghêu / ngao (chín, phần thịt)",
+    "aliases": [
+      "nghêu",
+      "ngao",
+      "ngheu",
+      "sò",
+      "hến"
+    ],
+    "category": "ca_hai_san",
+    "servings": [
+      {
+        "label": "1 lạng",
+        "grams": 100
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 148,
+      "protein": 25.6,
+      "carbs": 5.1,
+      "fat": 2,
+      "fiber": 0,
+      "sodiumMg": 1202
+    },
+    "allergens": [
+      "shellfish"
+    ],
+    "animal": "seafood",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 171975: Mollusks, clam, mixed species, cooked, moist heat",
+      "url": "https://fdc.nal.usda.gov/food-details/171975/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "egg-whole-raw",
+    "nameVi": "Trứng gà (sống)",
+    "aliases": [
+      "trứng",
+      "trung",
+      "trứng gà",
+      "hột gà",
+      "trung ga"
+    ],
+    "category": "trung",
+    "servings": [
+      {
+        "label": "1 quả",
+        "grams": 50
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "priceVnd": 3500,
+    "priceNote": "Ước tính giá chợ/siêu thị, dao động theo nơi bán",
+    "per100g": {
+      "kcal": 143,
+      "protein": 12.6,
+      "carbs": 0.7,
+      "fat": 9.5,
+      "fiber": 0,
+      "sugar": 0.4,
+      "sodiumMg": 142
+    },
+    "allergens": [
+      "egg"
+    ],
+    "animal": "egg",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 171287: Egg, whole, raw, fresh",
+      "url": "https://fdc.nal.usda.gov/food-details/171287/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "egg-boiled",
+    "nameVi": "Trứng gà luộc",
+    "aliases": [
+      "trứng luộc",
+      "hột gà luộc",
+      "trung luoc"
+    ],
+    "category": "trung",
+    "servings": [
+      {
+        "label": "1 quả",
+        "grams": 50
+      }
+    ],
+    "mealTypes": [
+      "breakfast",
+      "snack"
+    ],
+    "context": "both",
+    "prepMinutes": 0,
+    "priceVnd": 3500,
+    "priceNote": "Ước tính giá chợ/siêu thị, dao động theo nơi bán",
+    "per100g": {
+      "kcal": 155,
+      "protein": 12.6,
+      "carbs": 1.1,
+      "fat": 10.6,
+      "fiber": 0,
+      "sugar": 1.1,
+      "sodiumMg": 124
+    },
+    "allergens": [
+      "egg"
+    ],
+    "animal": "egg",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 173424: Egg, whole, cooked, hard-boiled",
+      "url": "https://fdc.nal.usda.gov/food-details/173424/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "egg-white-raw",
+    "nameVi": "Lòng trắng trứng gà",
+    "aliases": [
+      "lòng trắng",
+      "long trang trung",
+      "egg white"
+    ],
+    "category": "trung",
+    "servings": [
+      {
+        "label": "1 quả",
+        "grams": 33
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 52,
+      "protein": 10.9,
+      "carbs": 0.7,
+      "fat": 0.2,
+      "fiber": 0,
+      "sugar": 0.7,
+      "sodiumMg": 166
+    },
+    "allergens": [
+      "egg"
+    ],
+    "animal": "egg",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 172183: Egg, white, raw, fresh",
+      "url": "https://fdc.nal.usda.gov/food-details/172183/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "quail-egg-raw",
+    "nameVi": "Trứng cút",
+    "aliases": [
+      "trứng cút",
+      "trung cut",
+      "trứng chim cút"
+    ],
+    "category": "trung",
+    "servings": [
+      {
+        "label": "1 quả",
+        "grams": 9
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "priceVnd": 800,
+    "priceNote": "Ước tính giá chợ/siêu thị, dao động theo nơi bán",
+    "per100g": {
+      "kcal": 158,
+      "protein": 13.1,
+      "carbs": 0.4,
+      "fat": 11.1,
+      "fiber": 0,
+      "sugar": 0.4,
+      "sodiumMg": 141
+    },
+    "allergens": [
+      "egg"
+    ],
+    "animal": "egg",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 172191: Egg, quail, whole, fresh, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/172191/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "duck-egg-raw",
+    "nameVi": "Trứng vịt",
+    "aliases": [
+      "trứng vịt",
+      "hột vịt",
+      "trung vit"
+    ],
+    "category": "trung",
+    "servings": [
+      {
+        "label": "1 quả",
+        "grams": 70
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "priceVnd": 4000,
+    "priceNote": "Ước tính giá chợ/siêu thị, dao động theo nơi bán",
+    "per100g": {
+      "kcal": 185,
+      "protein": 12.8,
+      "carbs": 1.5,
+      "fat": 13.8,
+      "fiber": 0,
+      "sugar": 0.9,
+      "sodiumMg": 146
+    },
+    "allergens": [
+      "egg"
+    ],
+    "animal": "egg",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 172189: Egg, duck, whole, fresh, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/172189/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "tofu-firm",
+    "nameVi": "Đậu phụ",
+    "aliases": [
+      "đậu hũ",
+      "đậu phụ",
+      "tàu hũ",
+      "dau hu",
+      "dau phu",
+      "tofu"
+    ],
+    "category": "dau_chay",
+    "servings": [
+      {
+        "label": "1 bìa",
+        "grams": 120
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "priceVnd": 4000,
+    "priceNote": "Ước tính giá chợ/siêu thị, dao động theo nơi bán",
+    "per100g": {
+      "kcal": 78,
+      "protein": 9,
+      "carbs": 2.9,
+      "fat": 4.2,
+      "fiber": 0.9,
+      "sugar": 0.6,
+      "sodiumMg": 12
+    },
+    "allergens": [
+      "soy"
+    ],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 172448: Tofu, firm, prepared with calcium sulfate and magnesium chloride (nigari)",
+      "url": "https://fdc.nal.usda.gov/food-details/172448/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "tofu-fried",
+    "nameVi": "Đậu phụ chiên (rán)",
+    "aliases": [
+      "đậu hũ chiên",
+      "đậu rán",
+      "đậu phụ rán",
+      "dau hu chien",
+      "tàu hũ chiên"
+    ],
+    "category": "dau_chay",
+    "servings": [
+      {
+        "label": "1 bìa",
+        "grams": 100
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 270,
+      "protein": 18.8,
+      "carbs": 8.9,
+      "fat": 20.2,
+      "fiber": 3.9,
+      "sugar": 2.7,
+      "sodiumMg": 16
+    },
+    "allergens": [
+      "soy"
+    ],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 172451: Tofu, fried",
+      "url": "https://fdc.nal.usda.gov/food-details/172451/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "soy-milk",
+    "nameVi": "Sữa đậu nành",
+    "aliases": [
+      "sữa đậu",
+      "sua dau nanh",
+      "sữa đậu nành"
+    ],
+    "category": "do_uong",
+    "servings": [
+      {
+        "label": "1 ly",
+        "grams": 250
+      },
+      {
+        "label": "1 hộp",
+        "grams": 200
+      }
+    ],
+    "mealTypes": [
+      "breakfast",
+      "snack"
+    ],
+    "context": "both",
+    "prepMinutes": 0,
+    "priceVnd": 8000,
+    "priceNote": "Ước tính giá chợ/siêu thị, dao động theo nơi bán",
+    "assumptions": "Số liệu sữa đậu nành nguyên chất/vani của USDA; sữa đậu bán ở Việt Nam thường thêm đường nhiều hơn.",
+    "per100g": {
+      "kcal": 54,
+      "protein": 3.3,
+      "carbs": 6.3,
+      "fat": 1.8,
+      "fiber": 0.6,
+      "sugar": 4,
+      "sodiumMg": 51
+    },
+    "allergens": [
+      "soy"
+    ],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 172446: Soymilk, original and vanilla, unfortified",
+      "url": "https://fdc.nal.usda.gov/food-details/172446/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "peanuts-roasted",
+    "nameVi": "Đậu phộng rang",
+    "aliases": [
+      "lạc",
+      "lạc rang",
+      "đậu phộng",
+      "dau phong",
+      "lac rang"
+    ],
+    "category": "dau_chay",
+    "servings": [
+      {
+        "label": "1 muỗng canh",
+        "grams": 10
+      },
+      {
+        "label": "1 nắm",
+        "grams": 30
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 587,
+      "protein": 24.4,
+      "carbs": 21.3,
+      "fat": 49.7,
+      "fiber": 8.4,
+      "sugar": 4.9,
+      "sodiumMg": 6
+    },
+    "allergens": [
+      "peanut"
+    ],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 173806: Peanuts, all types, dry-roasted, without salt",
+      "url": "https://fdc.nal.usda.gov/food-details/173806/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "edamame-cooked",
+    "nameVi": "Đậu nành Nhật (edamame) luộc",
+    "aliases": [
+      "edamame",
+      "đậu nành non",
+      "dau nanh"
+    ],
+    "category": "dau_chay",
+    "servings": [
+      {
+        "label": "1 chén",
+        "grams": 80
+      }
+    ],
+    "mealTypes": [
+      "snack"
+    ],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 121,
+      "protein": 11.9,
+      "carbs": 8.9,
+      "fat": 5.2,
+      "fiber": 5.2,
+      "sugar": 2.2,
+      "sodiumMg": 6
+    },
+    "allergens": [
+      "soy"
+    ],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 168411: Edamame, frozen, prepared",
+      "url": "https://fdc.nal.usda.gov/food-details/168411/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "mung-beans-cooked",
+    "nameVi": "Đậu xanh (chín)",
+    "aliases": [
+      "đậu xanh",
+      "dau xanh",
+      "đỗ xanh"
+    ],
+    "category": "dau_chay",
+    "servings": [
+      {
+        "label": "1 chén",
+        "grams": 100
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 105,
+      "protein": 7,
+      "carbs": 19.2,
+      "fat": 0.4,
+      "fiber": 7.6,
+      "sugar": 2,
+      "sodiumMg": 2
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 174257: Mung beans, mature seeds, cooked, boiled, without salt",
+      "url": "https://fdc.nal.usda.gov/food-details/174257/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "black-beans-cooked",
+    "nameVi": "Đậu đen (chín)",
+    "aliases": [
+      "đậu đen",
+      "dau den",
+      "đỗ đen"
+    ],
+    "category": "dau_chay",
+    "servings": [
+      {
+        "label": "1 chén",
+        "grams": 100
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 132,
+      "protein": 8.9,
+      "carbs": 23.7,
+      "fat": 0.5,
+      "fiber": 8.7,
+      "sugar": 0.3,
+      "sodiumMg": 1
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 173735: Beans, black, mature seeds, cooked, boiled, without salt",
+      "url": "https://fdc.nal.usda.gov/food-details/173735/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "mung-bean-sprouts",
+    "nameVi": "Giá đỗ",
+    "aliases": [
+      "giá",
+      "gia do",
+      "giá đậu",
+      "giá sống"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 nắm",
+        "grams": 30
+      },
+      {
+        "label": "1 đĩa",
+        "grams": 100
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 30,
+      "protein": 3,
+      "carbs": 5.9,
+      "fat": 0.2,
+      "fiber": 1.8,
+      "sugar": 4.1,
+      "sodiumMg": 6
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 169957: Mung beans, mature seeds, sprouted, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/169957/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "morning-glory-raw",
+    "nameVi": "Rau muống (sống)",
+    "aliases": [
+      "rau muống",
+      "rau muong"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 bó",
+        "grams": 300
+      },
+      {
+        "label": "1 nắm",
+        "grams": 50
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 19,
+      "protein": 2.6,
+      "carbs": 3.1,
+      "fat": 0.2,
+      "fiber": 2.1,
+      "sodiumMg": 113
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 169301: Water convolvulus,raw",
+      "url": "https://fdc.nal.usda.gov/food-details/169301/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "morning-glory-boiled",
+    "nameVi": "Rau muống luộc",
+    "aliases": [
+      "rau muống luộc",
+      "rau muong luoc",
+      "rau luộc"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 đĩa",
+        "grams": 150
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 20,
+      "protein": 2.1,
+      "carbs": 3.7,
+      "fat": 0.2,
+      "fiber": 1.9,
+      "sodiumMg": 122
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 169302: Water convolvulus, cooked, boiled, drained, without salt",
+      "url": "https://fdc.nal.usda.gov/food-details/169302/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "cabbage-raw",
+    "nameVi": "Bắp cải (sống)",
+    "aliases": [
+      "bắp cải",
+      "bap cai",
+      "cải bắp"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 chén",
+        "grams": 70
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 25,
+      "protein": 1.3,
+      "carbs": 5.8,
+      "fat": 0.1,
+      "fiber": 2.5,
+      "sugar": 3.2,
+      "sodiumMg": 18
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 169975: Cabbage, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/169975/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "cabbage-boiled",
+    "nameVi": "Bắp cải luộc",
+    "aliases": [
+      "bắp cải luộc",
+      "bap cai luoc"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 đĩa",
+        "grams": 150
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 23,
+      "protein": 1.3,
+      "carbs": 5.5,
+      "fat": 0.1,
+      "fiber": 1.9,
+      "sugar": 2.8,
+      "sodiumMg": 8
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 169976: Cabbage, cooked, boiled, drained, without salt",
+      "url": "https://fdc.nal.usda.gov/food-details/169976/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "bok-choy-boiled",
+    "nameVi": "Cải thìa / cải chíp luộc",
+    "aliases": [
+      "cải thìa",
+      "cải chíp",
+      "cai thia",
+      "cai chip",
+      "bok choy"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 đĩa",
+        "grams": 150
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 12,
+      "protein": 1.6,
+      "carbs": 1.8,
+      "fat": 0.2,
+      "fiber": 1,
+      "sugar": 0.8,
+      "sodiumMg": 34
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 170391: Cabbage, chinese (pak-choi), cooked, boiled, drained, without salt",
+      "url": "https://fdc.nal.usda.gov/food-details/170391/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "broccoli-boiled",
+    "nameVi": "Bông cải xanh luộc",
+    "aliases": [
+      "súp lơ xanh",
+      "bông cải xanh",
+      "sup lo",
+      "bong cai",
+      "broccoli"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 đĩa",
+        "grams": 150
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 35,
+      "protein": 2.4,
+      "carbs": 7.2,
+      "fat": 0.4,
+      "fiber": 3.3,
+      "sugar": 1.4,
+      "sodiumMg": 41
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 169967: Broccoli, cooked, boiled, drained, without salt",
+      "url": "https://fdc.nal.usda.gov/food-details/169967/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "mustard-greens-boiled",
+    "nameVi": "Cải bẹ xanh / cải ngọt (luộc)",
+    "aliases": [
+      "cải xanh",
+      "cải bẹ",
+      "cải ngọt",
+      "cai xanh"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 đĩa",
+        "grams": 150
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "assumptions": "Số liệu cải bẹ xanh (mustard greens); cải ngọt tương tự.",
+    "per100g": {
+      "kcal": 26,
+      "protein": 2.6,
+      "carbs": 4.5,
+      "fat": 0.5,
+      "fiber": 2,
+      "sugar": 1.4,
+      "sodiumMg": 9
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 169257: Mustard greens, cooked, boiled, drained, without salt",
+      "url": "https://fdc.nal.usda.gov/food-details/169257/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "malabar-spinach-cooked",
+    "nameVi": "Mồng tơi (chín)",
+    "aliases": [
+      "mồng tơi",
+      "mong toi",
+      "rau mồng tơi"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 chén",
+        "grams": 100
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 23,
+      "protein": 3,
+      "carbs": 2.7,
+      "fat": 0.8,
+      "fiber": 2.1,
+      "sodiumMg": 55
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 169400: Malabar spinach, cooked",
+      "url": "https://fdc.nal.usda.gov/food-details/169400/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "amaranth-cooked",
+    "nameVi": "Rau dền (chín)",
+    "aliases": [
+      "rau dền",
+      "rau den"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 chén",
+        "grams": 100
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 21,
+      "protein": 2.1,
+      "carbs": 4.1,
+      "fat": 0.2,
+      "sodiumMg": 21
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 169202: Amaranth leaves, cooked, boiled, drained, without salt",
+      "url": "https://fdc.nal.usda.gov/food-details/169202/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "pumpkin-boiled",
+    "nameVi": "Bí đỏ (chín)",
+    "aliases": [
+      "bí đỏ",
+      "bí ngô",
+      "bi do",
+      "bi ngo"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 chén",
+        "grams": 120
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 20,
+      "protein": 0.7,
+      "carbs": 4.9,
+      "fat": 0.1,
+      "fiber": 1.1,
+      "sugar": 2.1,
+      "sodiumMg": 1
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 168449: Pumpkin, cooked, boiled, drained, without salt",
+      "url": "https://fdc.nal.usda.gov/food-details/168449/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "waxgourd-boiled",
+    "nameVi": "Bí xanh / bí đao (chín)",
+    "aliases": [
+      "bí xanh",
+      "bí đao",
+      "bi dao",
+      "bi xanh"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 chén",
+        "grams": 120
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 14,
+      "protein": 0.4,
+      "carbs": 3,
+      "fat": 0.2,
+      "fiber": 1,
+      "sugar": 1.2,
+      "sodiumMg": 107
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 170475: Waxgourd, (chinese preserving melon), cooked, boiled, drained, without salt",
+      "url": "https://fdc.nal.usda.gov/food-details/170475/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "bottle-gourd-boiled",
+    "nameVi": "Bầu (chín)",
+    "aliases": [
+      "bầu",
+      "bau",
+      "trái bầu"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 chén",
+        "grams": 120
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 15,
+      "protein": 0.6,
+      "carbs": 3.7,
+      "fat": 0,
+      "fiber": 1.2,
+      "sodiumMg": 2
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 169233: Gourd, white-flowered (calabash), cooked, boiled, drained, without salt",
+      "url": "https://fdc.nal.usda.gov/food-details/169233/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "bitter-melon-boiled",
+    "nameVi": "Khổ qua / mướp đắng (chín)",
+    "aliases": [
+      "khổ qua",
+      "mướp đắng",
+      "kho qua",
+      "muop dang"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 chén",
+        "grams": 100
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 19,
+      "protein": 0.8,
+      "carbs": 4.3,
+      "fat": 0.2,
+      "fiber": 2,
+      "sugar": 2,
+      "sodiumMg": 6
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 168394: Balsam-pear (bitter gourd), pods, cooked, boiled, drained, without salt",
+      "url": "https://fdc.nal.usda.gov/food-details/168394/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "chayote-boiled",
+    "nameVi": "Su su (chín)",
+    "aliases": [
+      "su su",
+      "susu"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 chén",
+        "grams": 120
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 24,
+      "protein": 0.6,
+      "carbs": 5.1,
+      "fat": 0.5,
+      "fiber": 2.8,
+      "sugar": 1.9,
+      "sodiumMg": 1
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 170403: Chayote, fruit, cooked, boiled, drained, without salt",
+      "url": "https://fdc.nal.usda.gov/food-details/170403/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "kohlrabi-boiled",
+    "nameVi": "Su hào (chín)",
+    "aliases": [
+      "su hào",
+      "su hao"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 chén",
+        "grams": 120
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 29,
+      "protein": 1.8,
+      "carbs": 6.7,
+      "fat": 0.1,
+      "fiber": 1.1,
+      "sugar": 2.8,
+      "sodiumMg": 21
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 168425: Kohlrabi, cooked, boiled, drained, without salt",
+      "url": "https://fdc.nal.usda.gov/food-details/168425/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "tomato",
+    "nameVi": "Cà chua",
+    "aliases": [
+      "cà chua",
+      "ca chua"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 quả",
+        "grams": 100
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 18,
+      "protein": 0.9,
+      "carbs": 3.9,
+      "fat": 0.2,
+      "fiber": 1.2,
+      "sugar": 2.6,
+      "sodiumMg": 5
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 170457: Tomatoes, red, ripe, raw, year round average",
+      "url": "https://fdc.nal.usda.gov/food-details/170457/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "cucumber",
+    "nameVi": "Dưa leo (dưa chuột)",
+    "aliases": [
+      "dưa leo",
+      "dưa chuột",
+      "dua leo",
+      "dua chuot"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 quả",
+        "grams": 150
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 15,
+      "protein": 0.7,
+      "carbs": 3.6,
+      "fat": 0.1,
+      "fiber": 0.5,
+      "sugar": 1.7,
+      "sodiumMg": 2
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 168409: Cucumber, with peel, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/168409/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "carrot-raw",
+    "nameVi": "Cà rốt",
+    "aliases": [
+      "cà rốt",
+      "ca rot"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 củ",
+        "grams": 80
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 41,
+      "protein": 0.9,
+      "carbs": 9.6,
+      "fat": 0.2,
+      "fiber": 2.8,
+      "sugar": 4.7,
+      "sodiumMg": 69
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 170393: Carrots, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/170393/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "lettuce",
+    "nameVi": "Xà lách",
+    "aliases": [
+      "xà lách",
+      "xa lach",
+      "rau sống"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 nắm",
+        "grams": 30
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 15,
+      "protein": 1.4,
+      "carbs": 2.9,
+      "fat": 0.2,
+      "fiber": 1.3,
+      "sugar": 0.8,
+      "sodiumMg": 28
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 169249: Lettuce, green leaf, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/169249/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "herbs-coriander",
+    "nameVi": "Rau thơm (ngò, rau mùi)",
+    "aliases": [
+      "rau thơm",
+      "ngò",
+      "rau mùi",
+      "ngò rí",
+      "rau thom"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 nắm",
+        "grams": 10
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "assumptions": "Số liệu lá ngò (rau mùi); dùng chung cho rau thơm ăn kèm vì lượng nhỏ.",
+    "per100g": {
+      "kcal": 23,
+      "protein": 2.1,
+      "carbs": 3.7,
+      "fat": 0.5,
+      "fiber": 2.8,
+      "sugar": 0.9,
+      "sodiumMg": 46
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 169997: Coriander (cilantro) leaves, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/169997/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "scallion",
+    "nameVi": "Hành lá",
+    "aliases": [
+      "hành lá",
+      "hanh la",
+      "hành hoa"
+    ],
+    "category": "nguyen_lieu",
+    "servings": [
+      {
+        "label": "1 muỗng canh",
+        "grams": 6
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 32,
+      "protein": 1.8,
+      "carbs": 7.3,
+      "fat": 0.2,
+      "fiber": 2.6,
+      "sugar": 2.3,
+      "sodiumMg": 16
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 170005: Onions, spring or scallions (includes tops and bulb), raw",
+      "url": "https://fdc.nal.usda.gov/food-details/170005/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "onion",
+    "nameVi": "Hành tây",
+    "aliases": [
+      "hành tây",
+      "hanh tay"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 củ",
+        "grams": 110
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 40,
+      "protein": 1.1,
+      "carbs": 9.3,
+      "fat": 0.1,
+      "fiber": 1.7,
+      "sugar": 4.2,
+      "sodiumMg": 4
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 170000: Onions, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/170000/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "shallot",
+    "nameVi": "Hành tím (hành khô)",
+    "aliases": [
+      "hành tím",
+      "hành khô",
+      "hanh tim",
+      "hành phi"
+    ],
+    "category": "nguyen_lieu",
+    "servings": [
+      {
+        "label": "1 củ",
+        "grams": 10
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 72,
+      "protein": 2.5,
+      "carbs": 16.8,
+      "fat": 0.1,
+      "fiber": 3.2,
+      "sugar": 7.9,
+      "sodiumMg": 12
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 170499: Shallots, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/170499/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "garlic",
+    "nameVi": "Tỏi",
+    "aliases": [
+      "tỏi",
+      "toi"
+    ],
+    "category": "nguyen_lieu",
+    "servings": [
+      {
+        "label": "1 tép",
+        "grams": 3
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 149,
+      "protein": 6.4,
+      "carbs": 33.1,
+      "fat": 0.5,
+      "fiber": 2.1,
+      "sugar": 1,
+      "sodiumMg": 17
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 169230: Garlic, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/169230/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "ginger",
+    "nameVi": "Gừng",
+    "aliases": [
+      "gừng",
+      "gung"
+    ],
+    "category": "nguyen_lieu",
+    "servings": [
+      {
+        "label": "1 lát",
+        "grams": 3
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 80,
+      "protein": 1.8,
+      "carbs": 17.8,
+      "fat": 0.8,
+      "fiber": 2,
+      "sugar": 1.7,
+      "sodiumMg": 13
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 169231: Ginger root, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/169231/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "lemongrass",
+    "nameVi": "Sả",
+    "aliases": [
+      "sả",
+      "sa"
+    ],
+    "category": "nguyen_lieu",
+    "servings": [
+      {
+        "label": "1 cây",
+        "grams": 15
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 99,
+      "protein": 1.8,
+      "carbs": 25.3,
+      "fat": 0.5,
+      "sodiumMg": 6
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 168573: Lemon grass (citronella), raw",
+      "url": "https://fdc.nal.usda.gov/food-details/168573/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "chili",
+    "nameVi": "Ớt",
+    "aliases": [
+      "ớt",
+      "ot",
+      "ớt tươi"
+    ],
+    "category": "nguyen_lieu",
+    "servings": [
+      {
+        "label": "1 quả",
+        "grams": 5
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 40,
+      "protein": 1.9,
+      "carbs": 8.8,
+      "fat": 0.4,
+      "fiber": 1.5,
+      "sugar": 5.3,
+      "sodiumMg": 9
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 170106: Peppers, hot chili, red, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/170106/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "lime-juice",
+    "nameVi": "Nước cốt chanh",
+    "aliases": [
+      "chanh",
+      "nước chanh",
+      "nuoc cot chanh"
+    ],
+    "category": "nguyen_lieu",
+    "servings": [
+      {
+        "label": "1 muỗng canh",
+        "grams": 15
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 25,
+      "protein": 0.4,
+      "carbs": 8.4,
+      "fat": 0.1,
+      "fiber": 0.4,
+      "sugar": 1.7,
+      "sodiumMg": 2
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 168156: Lime juice, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/168156/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "tamarind",
+    "nameVi": "Me chua",
+    "aliases": [
+      "me",
+      "me chua",
+      "nước me"
+    ],
+    "category": "nguyen_lieu",
+    "servings": [
+      {
+        "label": "1 muỗng canh",
+        "grams": 15
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 239,
+      "protein": 2.8,
+      "carbs": 62.5,
+      "fat": 0.6,
+      "fiber": 5.1,
+      "sugar": 38.8,
+      "sodiumMg": 28
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 167763: Tamarinds, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/167763/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "shiitake-cooked",
+    "nameVi": "Nấm hương (chín)",
+    "aliases": [
+      "nấm hương",
+      "nấm đông cô",
+      "nam huong",
+      "shiitake"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 chén",
+        "grams": 70
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 56,
+      "protein": 1.6,
+      "carbs": 14.4,
+      "fat": 0.2,
+      "fiber": 2.1,
+      "sugar": 3.8,
+      "sodiumMg": 4
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 168437: Mushrooms, shiitake, cooked, without salt",
+      "url": "https://fdc.nal.usda.gov/food-details/168437/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "oyster-mushroom-raw",
+    "nameVi": "Nấm sò (nấm bào ngư)",
+    "aliases": [
+      "nấm sò",
+      "nấm bào ngư",
+      "nam so"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 chén",
+        "grams": 70
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 33,
+      "protein": 3.3,
+      "carbs": 6.1,
+      "fat": 0.4,
+      "fiber": 2.3,
+      "sugar": 1.1,
+      "sodiumMg": 18
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 168580: Mushrooms, oyster, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/168580/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "wood-ear-dried",
+    "nameVi": "Mộc nhĩ (nấm mèo) khô",
+    "aliases": [
+      "mộc nhĩ",
+      "nấm mèo",
+      "moc nhi",
+      "nam meo"
+    ],
+    "category": "nguyen_lieu",
+    "servings": [
+      {
+        "label": "1 tai",
+        "grams": 2
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 284,
+      "protein": 9.3,
+      "carbs": 73,
+      "fat": 0.7,
+      "fiber": 70.1,
+      "sodiumMg": 35
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 168581: Fungi, Cloud ears, dried",
+      "url": "https://fdc.nal.usda.gov/food-details/168581/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "banana",
+    "nameVi": "Chuối",
+    "aliases": [
+      "chuối",
+      "chuoi",
+      "chuối tiêu",
+      "chuối già"
+    ],
+    "category": "trai_cay",
+    "servings": [
+      {
+        "label": "1 quả",
+        "grams": 100
+      }
+    ],
+    "mealTypes": [
+      "breakfast",
+      "snack"
+    ],
+    "context": "both",
+    "prepMinutes": 0,
+    "priceVnd": 3000,
+    "priceNote": "Ước tính giá chợ/siêu thị, dao động theo nơi bán",
+    "assumptions": "1 quả chuối tiêu vừa ~100 g phần ăn được.",
+    "per100g": {
+      "kcal": 89,
+      "protein": 1.1,
+      "carbs": 22.8,
+      "fat": 0.3,
+      "fiber": 2.6,
+      "sugar": 12.2,
+      "sodiumMg": 1
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 173944: Bananas, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/173944/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "mango",
+    "nameVi": "Xoài chín",
+    "aliases": [
+      "xoài",
+      "xoai"
+    ],
+    "category": "trai_cay",
+    "servings": [
+      {
+        "label": "1 quả",
+        "grams": 250
+      }
+    ],
+    "mealTypes": [
+      "snack"
+    ],
+    "context": "both",
+    "prepMinutes": 0,
+    "priceVnd": 15000,
+    "priceNote": "Ước tính giá chợ/siêu thị, dao động theo nơi bán",
+    "per100g": {
+      "kcal": 60,
+      "protein": 0.8,
+      "carbs": 15,
+      "fat": 0.4,
+      "fiber": 1.6,
+      "sugar": 13.7,
+      "sodiumMg": 1
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 169910: Mangos, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/169910/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "papaya",
+    "nameVi": "Đu đủ chín",
+    "aliases": [
+      "đu đủ",
+      "du du"
+    ],
+    "category": "trai_cay",
+    "servings": [
+      {
+        "label": "1 miếng",
+        "grams": 150
+      }
+    ],
+    "mealTypes": [
+      "snack"
+    ],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 43,
+      "protein": 0.5,
+      "carbs": 10.8,
+      "fat": 0.3,
+      "fiber": 1.7,
+      "sugar": 7.8,
+      "sodiumMg": 8
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 169926: Papayas, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/169926/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "watermelon",
+    "nameVi": "Dưa hấu",
+    "aliases": [
+      "dưa hấu",
+      "dua hau"
+    ],
+    "category": "trai_cay",
+    "servings": [
+      {
+        "label": "1 miếng",
+        "grams": 200
+      }
+    ],
+    "mealTypes": [
+      "snack"
+    ],
+    "context": "both",
+    "prepMinutes": 0,
+    "priceVnd": 5000,
+    "priceNote": "Ước tính giá chợ/siêu thị, dao động theo nơi bán",
+    "per100g": {
+      "kcal": 30,
+      "protein": 0.6,
+      "carbs": 7.6,
+      "fat": 0.2,
+      "fiber": 0.4,
+      "sugar": 6.2,
+      "sodiumMg": 1
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 167765: Watermelon, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/167765/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "orange",
+    "nameVi": "Cam",
+    "aliases": [
+      "cam",
+      "cam sành"
+    ],
+    "category": "trai_cay",
+    "servings": [
+      {
+        "label": "1 quả",
+        "grams": 150
+      }
+    ],
+    "mealTypes": [
+      "snack"
+    ],
+    "context": "both",
+    "prepMinutes": 0,
+    "priceVnd": 6000,
+    "priceNote": "Ước tính giá chợ/siêu thị, dao động theo nơi bán",
+    "per100g": {
+      "kcal": 47,
+      "protein": 0.9,
+      "carbs": 11.8,
+      "fat": 0.1,
+      "fiber": 2.4,
+      "sugar": 9.4,
+      "sodiumMg": 0
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 169097: Oranges, raw, all commercial varieties",
+      "url": "https://fdc.nal.usda.gov/food-details/169097/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "guava",
+    "nameVi": "Ổi",
+    "aliases": [
+      "ổi",
+      "oi"
+    ],
+    "category": "trai_cay",
+    "servings": [
+      {
+        "label": "1 quả",
+        "grams": 150
+      }
+    ],
+    "mealTypes": [
+      "snack"
+    ],
+    "context": "both",
+    "prepMinutes": 0,
+    "priceVnd": 6000,
+    "priceNote": "Ước tính giá chợ/siêu thị, dao động theo nơi bán",
+    "per100g": {
+      "kcal": 68,
+      "protein": 2.6,
+      "carbs": 14.3,
+      "fat": 1,
+      "fiber": 5.4,
+      "sugar": 8.9,
+      "sodiumMg": 2
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 173044: Guavas, common, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/173044/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "pineapple",
+    "nameVi": "Dứa (thơm, khóm)",
+    "aliases": [
+      "dứa",
+      "thơm",
+      "khóm",
+      "dua",
+      "thom"
+    ],
+    "category": "trai_cay",
+    "servings": [
+      {
+        "label": "1 chén",
+        "grams": 150
+      }
+    ],
+    "mealTypes": [
+      "snack"
+    ],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 50,
+      "protein": 0.5,
+      "carbs": 13.1,
+      "fat": 0.1,
+      "fiber": 1.4,
+      "sugar": 9.9,
+      "sodiumMg": 1
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 169124: Pineapple, raw, all varieties",
+      "url": "https://fdc.nal.usda.gov/food-details/169124/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "apple",
+    "nameVi": "Táo",
+    "aliases": [
+      "táo",
+      "tao",
+      "táo tây"
+    ],
+    "category": "trai_cay",
+    "servings": [
+      {
+        "label": "1 quả",
+        "grams": 180
+      }
+    ],
+    "mealTypes": [
+      "snack"
+    ],
+    "context": "both",
+    "prepMinutes": 0,
+    "priceVnd": 12000,
+    "priceNote": "Ước tính giá chợ/siêu thị, dao động theo nơi bán",
+    "per100g": {
+      "kcal": 52,
+      "protein": 0.3,
+      "carbs": 13.8,
+      "fat": 0.2,
+      "fiber": 2.4,
+      "sugar": 10.4,
+      "sodiumMg": 1
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 171688: Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+      "url": "https://fdc.nal.usda.gov/food-details/171688/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "avocado",
+    "nameVi": "Bơ (quả)",
+    "aliases": [
+      "bơ",
+      "trái bơ",
+      "bo"
+    ],
+    "category": "trai_cay",
+    "servings": [
+      {
+        "label": "1 quả",
+        "grams": 200
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "assumptions": "1 quả bơ sáp Việt Nam ~200 g phần ăn được.",
+    "per100g": {
+      "kcal": 160,
+      "protein": 2,
+      "carbs": 8.5,
+      "fat": 14.7,
+      "fiber": 6.7,
+      "sugar": 0.7,
+      "sodiumMg": 7
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 171705: Avocados, raw, all commercial varieties",
+      "url": "https://fdc.nal.usda.gov/food-details/171705/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "pomelo",
+    "nameVi": "Bưởi",
+    "aliases": [
+      "bưởi",
+      "buoi"
+    ],
+    "category": "trai_cay",
+    "servings": [
+      {
+        "label": "1 chén",
+        "grams": 150
+      }
+    ],
+    "mealTypes": [
+      "snack"
+    ],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 38,
+      "protein": 0.8,
+      "carbs": 9.6,
+      "fat": 0,
+      "fiber": 1,
+      "sodiumMg": 1
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 167754: Pummelo, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/167754/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "longan",
+    "nameVi": "Nhãn",
+    "aliases": [
+      "nhãn",
+      "nhan"
+    ],
+    "category": "trai_cay",
+    "servings": [
+      {
+        "label": "1 chén",
+        "grams": 100
+      }
+    ],
+    "mealTypes": [
+      "snack"
+    ],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 60,
+      "protein": 1.3,
+      "carbs": 15.1,
+      "fat": 0.1,
+      "fiber": 1.1,
+      "sodiumMg": 0
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 169089: Longans, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/169089/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "jackfruit",
+    "nameVi": "Mít",
+    "aliases": [
+      "mít",
+      "mit"
+    ],
+    "category": "trai_cay",
+    "servings": [
+      {
+        "label": "1 chén",
+        "grams": 150
+      }
+    ],
+    "mealTypes": [
+      "snack"
+    ],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 95,
+      "protein": 1.7,
+      "carbs": 23.3,
+      "fat": 0.6,
+      "fiber": 1.5,
+      "sugar": 19.1,
+      "sodiumMg": 2
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 174687: Jackfruit, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/174687/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "milk-whole",
+    "nameVi": "Sữa tươi nguyên kem (không đường)",
+    "aliases": [
+      "sữa tươi",
+      "sữa bò",
+      "sua tuoi",
+      "sữa không đường"
+    ],
+    "category": "sua",
+    "description": "1 hộp 180 ml ≈ 186 g.",
+    "servings": [
+      {
+        "label": "1 hộp",
+        "grams": 186
+      },
+      {
+        "label": "1 ly",
+        "grams": 250
+      }
+    ],
+    "mealTypes": [
+      "breakfast",
+      "snack"
+    ],
+    "context": "both",
+    "prepMinutes": 0,
+    "priceVnd": 8000,
+    "priceNote": "Ước tính giá chợ/siêu thị, dao động theo nơi bán",
+    "per100g": {
+      "kcal": 61,
+      "protein": 3.2,
+      "carbs": 4.8,
+      "fat": 3.3,
+      "fiber": 0,
+      "sugar": 5.1,
+      "sodiumMg": 43
+    },
+    "allergens": [
+      "milk"
+    ],
+    "animal": "dairy",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 171265: Milk, whole, 3.25% milkfat, with added vitamin D",
+      "url": "https://fdc.nal.usda.gov/food-details/171265/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "milk-skim",
+    "nameVi": "Sữa tách béo",
+    "aliases": [
+      "sữa tách béo",
+      "sữa không béo",
+      "sua tach beo",
+      "skim milk"
+    ],
+    "category": "sua",
+    "servings": [
+      {
+        "label": "1 hộp",
+        "grams": 186
+      },
+      {
+        "label": "1 ly",
+        "grams": 250
+      }
+    ],
+    "mealTypes": [
+      "breakfast",
+      "snack"
+    ],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 34,
+      "protein": 3.4,
+      "carbs": 5,
+      "fat": 0.1,
+      "fiber": 0,
+      "sugar": 5.1,
+      "sodiumMg": 42
+    },
+    "allergens": [
+      "milk"
+    ],
+    "animal": "dairy",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 171269: Milk, nonfat, fluid, with added vitamin A and vitamin D (fat free or skim)",
+      "url": "https://fdc.nal.usda.gov/food-details/171269/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "yogurt-plain",
+    "nameVi": "Sữa chua không đường",
+    "aliases": [
+      "sữa chua",
+      "da ua",
+      "sua chua khong duong",
+      "yaourt"
+    ],
+    "category": "sua",
+    "servings": [
+      {
+        "label": "1 hộp",
+        "grams": 100
+      }
+    ],
+    "mealTypes": [
+      "breakfast",
+      "snack"
+    ],
+    "context": "both",
+    "prepMinutes": 0,
+    "priceVnd": 7000,
+    "priceNote": "Ước tính giá chợ/siêu thị, dao động theo nơi bán",
+    "per100g": {
+      "kcal": 61,
+      "protein": 3.5,
+      "carbs": 4.7,
+      "fat": 3.3,
+      "fiber": 0,
+      "sugar": 4.7,
+      "sodiumMg": 46
+    },
+    "allergens": [
+      "milk"
+    ],
+    "animal": "dairy",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 171284: Yogurt, plain, whole milk",
+      "url": "https://fdc.nal.usda.gov/food-details/171284/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "greek-yogurt-nonfat",
+    "nameVi": "Sữa chua Hy Lạp không béo",
+    "aliases": [
+      "greek yogurt",
+      "sữa chua hy lạp",
+      "sua chua hy lap"
+    ],
+    "category": "sua",
+    "servings": [
+      {
+        "label": "1 hộp",
+        "grams": 100
+      }
+    ],
+    "mealTypes": [
+      "breakfast",
+      "snack"
+    ],
+    "context": "both",
+    "prepMinutes": 0,
+    "priceVnd": 20000,
+    "priceNote": "Ước tính giá chợ/siêu thị, dao động theo nơi bán",
+    "per100g": {
+      "kcal": 59,
+      "protein": 10.2,
+      "carbs": 3.6,
+      "fat": 0.4,
+      "fiber": 0,
+      "sugar": 3.2,
+      "sodiumMg": 36
+    },
+    "allergens": [
+      "milk"
+    ],
+    "animal": "dairy",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 170894: Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)",
+      "url": "https://fdc.nal.usda.gov/food-details/170894/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "cheese-slice",
+    "nameVi": "Phô mai lát",
+    "aliases": [
+      "phô mai",
+      "pho mai",
+      "phô mát"
+    ],
+    "category": "sua",
+    "servings": [
+      {
+        "label": "1 lát",
+        "grams": 20
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "priceVnd": 5000,
+    "priceNote": "Ước tính giá chợ/siêu thị, dao động theo nơi bán",
+    "per100g": {
+      "kcal": 371,
+      "protein": 18.1,
+      "carbs": 3.7,
+      "fat": 31.8,
+      "fiber": 0,
+      "sugar": 2.3,
+      "sodiumMg": 1671
+    },
+    "allergens": [
+      "milk"
+    ],
+    "animal": "dairy",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 171290: Cheese, pasteurized process, American, without added vitamin D",
+      "url": "https://fdc.nal.usda.gov/food-details/171290/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "condensed-milk",
+    "nameVi": "Sữa đặc có đường",
+    "aliases": [
+      "sữa đặc",
+      "sua dac",
+      "sữa ông thọ"
+    ],
+    "category": "sua",
+    "servings": [
+      {
+        "label": "1 muỗng canh",
+        "grams": 20
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 321,
+      "protein": 7.9,
+      "carbs": 54.4,
+      "fat": 8.7,
+      "fiber": 0,
+      "sugar": 54.4,
+      "sodiumMg": 127
+    },
+    "allergens": [
+      "milk"
+    ],
+    "animal": "dairy",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 171275: Milk, canned, condensed, sweetened",
+      "url": "https://fdc.nal.usda.gov/food-details/171275/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "whey-protein",
+    "nameVi": "Bột whey protein",
+    "aliases": [
+      "whey",
+      "protein",
+      "bột protein"
+    ],
+    "category": "sua",
+    "servings": [
+      {
+        "label": "1 muỗng (scoop)",
+        "grams": 30
+      }
+    ],
+    "mealTypes": [
+      "snack"
+    ],
+    "context": "both",
+    "prepMinutes": 0,
+    "priceVnd": 25000,
+    "priceNote": "Ước tính giá chợ/siêu thị, dao động theo nơi bán",
+    "assumptions": "Số liệu chung cho bột protein từ whey; mỗi hãng khác nhau, nên xem nhãn.",
+    "per100g": {
+      "kcal": 352,
+      "protein": 78.1,
+      "carbs": 6.3,
+      "fat": 1.6,
+      "fiber": 3.1,
+      "sugar": 0,
+      "sodiumMg": 156
+    },
+    "allergens": [
+      "milk"
+    ],
+    "animal": "dairy",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 173180: Beverages, Protein powder whey based",
+      "url": "https://fdc.nal.usda.gov/food-details/173180/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "creamer-powder",
+    "nameVi": "Bột kem béo (creamer)",
+    "aliases": [
+      "bột béo",
+      "creamer",
+      "bột kem"
+    ],
+    "category": "nguyen_lieu",
+    "servings": [
+      {
+        "label": "1 muỗng canh",
+        "grams": 6
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "assumptions": "Bột kem không sữa thường có caseinate (đạm sữa) nên ghi dị ứng sữa.",
+    "per100g": {
+      "kcal": 529,
+      "protein": 2.5,
+      "carbs": 59.3,
+      "fat": 32.9,
+      "fiber": 0,
+      "sugar": 7.8,
+      "sodiumMg": 124
+    },
+    "allergens": [
+      "milk"
+    ],
+    "animal": "dairy",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 171263: Cream substitute, powdered",
+      "url": "https://fdc.nal.usda.gov/food-details/171263/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "vegetable-oil",
+    "nameVi": "Dầu ăn",
+    "aliases": [
+      "dầu ăn",
+      "dầu thực vật",
+      "dau an",
+      "dầu đậu nành"
+    ],
+    "category": "nguyen_lieu",
+    "servings": [
+      {
+        "label": "1 muỗng canh",
+        "grams": 14
+      },
+      {
+        "label": "1 muỗng cà phê",
+        "grams": 5
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 884,
+      "protein": 0,
+      "carbs": 0,
+      "fat": 100,
+      "fiber": 0,
+      "sugar": 0,
+      "sodiumMg": 0
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 172370: Oil, vegetable, soybean, refined",
+      "url": "https://fdc.nal.usda.gov/food-details/172370/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "fish-sauce",
+    "nameVi": "Nước mắm",
+    "aliases": [
+      "nước mắm",
+      "nuoc mam",
+      "mắm"
+    ],
+    "category": "nguyen_lieu",
+    "servings": [
+      {
+        "label": "1 muỗng canh",
+        "grams": 18
+      },
+      {
+        "label": "1 muỗng cà phê",
+        "grams": 6
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 35,
+      "protein": 5.1,
+      "carbs": 3.6,
+      "fat": 0,
+      "fiber": 0,
+      "sugar": 3.6,
+      "sodiumMg": 7851
+    },
+    "allergens": [
+      "fish"
+    ],
+    "animal": "fish",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 174531: Sauce, fish, ready-to-serve",
+      "url": "https://fdc.nal.usda.gov/food-details/174531/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "soy-sauce",
+    "nameVi": "Nước tương (xì dầu)",
+    "aliases": [
+      "nước tương",
+      "xì dầu",
+      "nuoc tuong",
+      "xi dau",
+      "magi"
+    ],
+    "category": "nguyen_lieu",
+    "servings": [
+      {
+        "label": "1 muỗng canh",
+        "grams": 16
+      },
+      {
+        "label": "1 muỗng cà phê",
+        "grams": 5
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 53,
+      "protein": 8.1,
+      "carbs": 4.9,
+      "fat": 0.6,
+      "fiber": 0.8,
+      "sugar": 0.4,
+      "sodiumMg": 5493
+    },
+    "allergens": [
+      "soy",
+      "gluten"
+    ],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 174277: Soy sauce made from soy and wheat (shoyu)",
+      "url": "https://fdc.nal.usda.gov/food-details/174277/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "oyster-sauce",
+    "nameVi": "Dầu hào",
+    "aliases": [
+      "dầu hào",
+      "dau hao",
+      "sốt dầu hào"
+    ],
+    "category": "nguyen_lieu",
+    "servings": [
+      {
+        "label": "1 muỗng canh",
+        "grams": 18
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 51,
+      "protein": 1.4,
+      "carbs": 10.9,
+      "fat": 0.3,
+      "fiber": 0.3,
+      "sugar": 0,
+      "sodiumMg": 2733
+    },
+    "allergens": [
+      "shellfish"
+    ],
+    "animal": "seafood",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 174529: Sauce, oyster, ready-to-serve",
+      "url": "https://fdc.nal.usda.gov/food-details/174529/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "hoisin-sauce",
+    "nameVi": "Tương đen (hoisin)",
+    "aliases": [
+      "tương đen",
+      "tuong den",
+      "hoisin",
+      "tương ngọt"
+    ],
+    "category": "nguyen_lieu",
+    "servings": [
+      {
+        "label": "1 muỗng canh",
+        "grams": 16
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 220,
+      "protein": 3.3,
+      "carbs": 44.1,
+      "fat": 3.4,
+      "fiber": 2.8,
+      "sugar": 27.3,
+      "sodiumMg": 1615
+    },
+    "allergens": [
+      "soy"
+    ],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 172886: Sauce, hoisin, ready-to-serve",
+      "url": "https://fdc.nal.usda.gov/food-details/172886/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "chili-sauce",
+    "nameVi": "Tương ớt",
+    "aliases": [
+      "tương ớt",
+      "tuong ot",
+      "sriracha"
+    ],
+    "category": "nguyen_lieu",
+    "servings": [
+      {
+        "label": "1 muỗng canh",
+        "grams": 15
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 93,
+      "protein": 1.9,
+      "carbs": 19.2,
+      "fat": 0.9,
+      "fiber": 2.2,
+      "sugar": 15.1,
+      "sodiumMg": 2124
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 171186: Sauce, hot chile, sriracha",
+      "url": "https://fdc.nal.usda.gov/food-details/171186/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "mayonnaise",
+    "nameVi": "Sốt mayonnaise",
+    "aliases": [
+      "mayonnaise",
+      "bơ trứng",
+      "sốt mayo"
+    ],
+    "category": "nguyen_lieu",
+    "servings": [
+      {
+        "label": "1 muỗng canh",
+        "grams": 14
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 680,
+      "protein": 1,
+      "carbs": 0.6,
+      "fat": 74.9,
+      "fiber": 0,
+      "sugar": 0.6,
+      "sodiumMg": 635
+    },
+    "allergens": [
+      "egg"
+    ],
+    "animal": "egg",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 171009: Salad dressing, mayonnaise, regular",
+      "url": "https://fdc.nal.usda.gov/food-details/171009/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "sugar",
+    "nameVi": "Đường trắng",
+    "aliases": [
+      "đường",
+      "duong",
+      "đường cát"
+    ],
+    "category": "nguyen_lieu",
+    "servings": [
+      {
+        "label": "1 muỗng canh",
+        "grams": 12
+      },
+      {
+        "label": "1 muỗng cà phê",
+        "grams": 4
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 387,
+      "protein": 0,
+      "carbs": 100,
+      "fat": 0,
+      "fiber": 0,
+      "sugar": 99.8,
+      "sodiumMg": 1
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 169655: Sugars, granulated",
+      "url": "https://fdc.nal.usda.gov/food-details/169655/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "salt",
+    "nameVi": "Muối",
+    "aliases": [
+      "muối",
+      "muoi"
+    ],
+    "category": "nguyen_lieu",
+    "servings": [
+      {
+        "label": "1 muỗng cà phê",
+        "grams": 6
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 0,
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0,
+      "fiber": 0,
+      "sugar": 0,
+      "sodiumMg": 38758
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 173468: Salt, table",
+      "url": "https://fdc.nal.usda.gov/food-details/173468/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "coconut-milk",
+    "nameVi": "Nước cốt dừa",
+    "aliases": [
+      "nước cốt dừa",
+      "nuoc cot dua",
+      "cốt dừa"
+    ],
+    "category": "nguyen_lieu",
+    "servings": [
+      {
+        "label": "1 muỗng canh",
+        "grams": 15
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 197,
+      "protein": 2,
+      "carbs": 2.8,
+      "fat": 21.3,
+      "sodiumMg": 13
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 170173: Nuts, coconut milk, canned (liquid expressed from grated meat and water)",
+      "url": "https://fdc.nal.usda.gov/food-details/170173/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "beef-broth",
+    "nameVi": "Nước dùng xương bò",
+    "aliases": [
+      "nước dùng bò",
+      "nước phở",
+      "nuoc dung bo"
+    ],
+    "category": "nguyen_lieu",
+    "servings": [
+      {
+        "label": "1 bát",
+        "grams": 250
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "assumptions": "Số liệu nước dùng bò nấu tại nhà của USDA; nước phở quán thường có thêm mỡ, không tính ở đây.",
+    "per100g": {
+      "kcal": 13,
+      "protein": 2,
+      "carbs": 1.2,
+      "fat": 0.1,
+      "fiber": 0,
+      "sugar": 0.5,
+      "sodiumMg": 198
+    },
+    "allergens": [],
+    "animal": "beef",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 172883: Soup, stock, beef, home-prepared",
+      "url": "https://fdc.nal.usda.gov/food-details/172883/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "chicken-broth",
+    "nameVi": "Nước dùng gà / xương",
+    "aliases": [
+      "nước dùng gà",
+      "nước lèo",
+      "nước hầm xương",
+      "nuoc dung ga"
+    ],
+    "category": "nguyen_lieu",
+    "servings": [
+      {
+        "label": "1 bát",
+        "grams": 250
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "assumptions": "Số liệu nước dùng gà nấu tại nhà; cũng dùng gần đúng cho nước hầm xương heo.",
+    "per100g": {
+      "kcal": 36,
+      "protein": 2.5,
+      "carbs": 3.5,
+      "fat": 1.2,
+      "fiber": 0,
+      "sugar": 1.6,
+      "sodiumMg": 143
+    },
+    "allergens": [],
+    "animal": "poultry",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 172884: Soup, stock, chicken, home-prepared",
+      "url": "https://fdc.nal.usda.gov/food-details/172884/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "fish-broth",
+    "nameVi": "Nước dùng cá",
+    "aliases": [
+      "nước dùng cá",
+      "nuoc dung ca"
+    ],
+    "category": "nguyen_lieu",
+    "servings": [
+      {
+        "label": "1 bát",
+        "grams": 250
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 16,
+      "protein": 2.3,
+      "carbs": 0,
+      "fat": 0.8,
+      "fiber": 0,
+      "sugar": 0,
+      "sodiumMg": 156
+    },
+    "allergens": [
+      "fish"
+    ],
+    "animal": "fish",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 172885: Soup, stock, fish, home-prepared",
+      "url": "https://fdc.nal.usda.gov/food-details/172885/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "water",
+    "nameVi": "Nước lọc / đá",
+    "aliases": [
+      "nước",
+      "nước lọc",
+      "nuoc loc",
+      "đá",
+      "nước đá"
+    ],
+    "category": "do_uong",
+    "servings": [
+      {
+        "label": "1 ly",
+        "grams": 250
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 0,
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0,
+      "fiber": 0,
+      "sugar": 0,
+      "sodiumMg": 4
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 173647: Beverages, water, tap, drinking",
+      "url": "https://fdc.nal.usda.gov/food-details/173647/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "coffee-brewed",
+    "nameVi": "Cà phê đen (pha, không đường)",
+    "aliases": [
+      "cà phê",
+      "cafe",
+      "ca phe den",
+      "cà phê đen"
+    ],
+    "category": "do_uong",
+    "servings": [
+      {
+        "label": "1 ly",
+        "grams": 100
+      }
+    ],
+    "mealTypes": [
+      "breakfast",
+      "snack"
+    ],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 1,
+      "protein": 0.1,
+      "carbs": 0,
+      "fat": 0,
+      "fiber": 0,
+      "sugar": 0,
+      "sodiumMg": 2
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 171890: Beverages, coffee, brewed, prepared with tap water",
+      "url": "https://fdc.nal.usda.gov/food-details/171890/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "tea-brewed",
+    "nameVi": "Trà (pha, không đường)",
+    "aliases": [
+      "trà",
+      "chè xanh",
+      "tra",
+      "trà đá"
+    ],
+    "category": "do_uong",
+    "servings": [
+      {
+        "label": "1 ly",
+        "grams": 250
+      }
+    ],
+    "mealTypes": [],
+    "context": "both",
+    "prepMinutes": 0,
+    "per100g": {
+      "kcal": 1,
+      "protein": 0,
+      "carbs": 0.3,
+      "fat": 0,
+      "fiber": 0,
+      "sugar": 0,
+      "sodiumMg": 3
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 173227: Beverages, tea, black, brewed, prepared with tap water",
+      "url": "https://fdc.nal.usda.gov/food-details/173227/nutrients"
+    },
+    "confidence": "reference"
+  },
+  {
+    "kind": "ingredient",
+    "id": "coconut-water",
+    "nameVi": "Nước dừa",
+    "aliases": [
+      "nước dừa",
+      "nuoc dua",
+      "dừa tươi"
+    ],
+    "category": "do_uong",
+    "servings": [
+      {
+        "label": "1 quả",
+        "grams": 300
+      }
+    ],
+    "mealTypes": [
+      "snack"
+    ],
+    "context": "both",
+    "prepMinutes": 0,
+    "priceVnd": 20000,
+    "priceNote": "Ước tính giá chợ/siêu thị, dao động theo nơi bán",
+    "per100g": {
+      "kcal": 19,
+      "protein": 0.7,
+      "carbs": 3.7,
+      "fat": 0.2,
+      "fiber": 1.1,
+      "sugar": 2.6,
+      "sodiumMg": 105
+    },
+    "allergens": [],
+    "animal": "plant",
+    "source": {
+      "name": "USDA FoodData Central (SR Legacy)",
+      "ref": "FDC 170174: Nuts, coconut water (liquid from coconuts)",
+      "url": "https://fdc.nal.usda.gov/food-details/170174/nutrients"
+    },
+    "confidence": "reference"
+  }
+]

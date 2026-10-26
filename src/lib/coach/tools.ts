@@ -5,10 +5,11 @@ import type { OnboardedProfile } from "@/lib/auth";
 import { saveBodyWeight } from "@/lib/body-metrics";
 import { MUSCLE_LABEL } from "@/lib/exercises";
 import { adjustExercise, findExercises, swapExercise } from "@/lib/plans/edit";
+import { nutritionTools } from "./nutrition";
 
 const MUSCLES = Object.keys(MUSCLE_LABEL) as [string, ...string[]];
 
-/** Tools bound to one signed-in user; every write goes through plans/edit.ts, which re-validates. */
+/** Tools bound to one signed-in user; every write goes through plans/edit.ts or lib/nutrition, which re-validate. */
 export function coachTools(profile: OnboardedProfile) {
   return {
     findExercises: tool({
@@ -62,6 +63,8 @@ export function coachTools(profile: OnboardedProfile) {
         return { ok: true as const, summary: `Đã ghi cân nặng hôm nay: ${weightKg.toLocaleString("vi-VN")} kg` };
       },
     }),
+
+    ...nutritionTools(profile),
   };
 }
 

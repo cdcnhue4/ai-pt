@@ -1,6 +1,6 @@
 # AI PT
 
-Web huấn luyện viên cá nhân bằng AI cho người tự tập: tạo lịch tập theo thể trạng, ghi lại buổi tập, theo dõi tiến độ và chat với AI coach.
+Web huấn luyện viên cá nhân bằng AI cho người tự tập: tạo lịch tập theo thể trạng, ghi lại buổi tập, theo dõi tiến độ, **dinh dưỡng kiểu Việt** (nhật ký ăn, thực đơn, "Hôm nay ăn gì?") và chat với AI coach.
 
 **Stack:** Next.js 16 (App Router) · Tailwind CSS 4 · Supabase (Postgres + Auth) · Drizzle ORM · Vercel AI SDK (Gemini free tier, Groq dự phòng)
 
@@ -26,8 +26,9 @@ npm install
 ### 3. Tạo bảng và nạp dữ liệu bài tập
 
 ```bash
-npm run db:migrate   # tạo 11 bảng trên Supabase
+npm run db:migrate   # tạo 16 bảng trên Supabase
 npm run db:seed      # nạp 876 bài tập từ data/exercises.json
+npm run db:seed-foods  # nạp thư viện món Việt từ data/foods/*.json
 npm run ai:ping      # kiểm tra API key AI có chạy không
 ```
 
@@ -50,6 +51,9 @@ npm run dev          # http://localhost:3000
 | `npm run db:translate` | Dịch những bài còn thiếu sang tiếng Việt bằng AI; hết quota thì chạy lại sau để dịch tiếp |
 | `npm run ai:ping` | Gọi thử từng model trong `AI_MODELS` |
 | `npm run check` | Typecheck + lint |
+| `npm test` | Unit test (node:test qua tsx): tính mục tiêu, khẩu phần, dị ứng, lập thực đơn, kiểm tra output AI, dữ liệu món |
+| `npm run test:db` | Kiểm thử tích hợp dinh dưỡng trên DB đang cấu hình: cách ly người dùng, chống ghi trùng, dị ứng trong thực đơn. Tạo 2 hồ sơ tạm rồi xoá; không gọi AI |
+| `npm run db:seed-foods` | Nạp/cập nhật món ăn từ `data/foods/*.json` (chạy lại an toàn; xem `data/foods/README.md`) |
 | `npm run smoke:seed` | Tạo/reset tài khoản test (SMOKE_TEST_* trong .env.local) với lịch, buổi tập, cân nặng mẫu — không tốn AI |
 | `npm run smoke` | Đăng nhập tài khoản test và mở mọi trang, báo lỗi nếu trang crash/bị đá về login/thiếu nội dung. Thêm URL để chạy với web thật: `npm run smoke -- https://ai-pt-theta.vercel.app` |
 | `npm run coach:try -- "câu hỏi" [url]` | Gửi 1 tin nhắn cho Coach bằng tài khoản test, in câu trả lời + tool đã gọi (tốn quota AI thật) |
@@ -59,6 +63,7 @@ npm run dev          # http://localhost:3000
 
 ```bash
 npm run check        # type + lint
+npm test             # unit test
 npm run smoke        # mọi trang đã đăng nhập render được (cần `npm run dev` đang chạy)
 ```
 
@@ -76,6 +81,8 @@ src/
     (app)/workout/    buổi tập: ghi set, đồng hồ nghỉ, tổng kết
     (app)/progress/   biểu đồ khối lượng, cân nặng, tiến bộ từng bài
     (app)/coach/      chat với AI Coach
+    (app)/nutrition/  dinh dưỡng: hôm nay (nhật ký), thêm món, thực đơn, ăn gì?, lịch sử, cài đặt, chi tiết món
+    (app)/profile/    hồ sơ, giao diện, đăng xuất
     api/coach/        stream trả lời của Coach + tool sửa lịch
     auth/callback/    link xác nhận email
   lib/
@@ -89,8 +96,13 @@ src/
     profile.ts        nhãn tiếng Việt + validate form onboarding
     db/schema.ts      schema Drizzle (nguồn sự thật cho DB)
     exercises.ts      ảnh bài tập, lọc theo dụng cụ, nhãn tiếng Việt cho nhóm cơ
+    nutrition/        dinh dưỡng; phần thuần (test được): targets.ts (Mifflin–St Jeor), portions.ts, restrictions.ts (dị ứng/chế độ ăn),
+                      planner.ts + plan-builder.ts (thực đơn theo quy tắc + kiểm tra output AI), suggest.ts, progress.ts, dish.ts;
+                      phần server: diary.ts, meal-plans.ts, foods.ts, setup.ts
+    coach/nutrition.ts  ngữ cảnh + tool dinh dưỡng cho Coach (ghi/đổi món cần người dùng xác nhận)
 scripts/              seed dữ liệu, kiểm tra AI, thử tạo lịch
 data/exercises.json   free-exercise-db (public domain)
+data/foods/           món Việt + nguyên liệu (USDA FoodData Central, public domain); món ghép tính từ công thức
 drizzle/              migration SQL
 ```
 
@@ -100,3 +112,5 @@ drizzle/              migration SQL
 - **Tiết kiệm quota free:** những gì tính được bằng công thức (TDEE, tăng tạ theo tuần, lọc bài tập) thì không gọi AI. Bảng `ai_usage` giới hạn số lần gọi AI mỗi user mỗi ngày.
 - **Dữ liệu chỉ đi qua server:** app đọc/ghi DB bằng Drizzle phía server. Mọi bảng bật RLS và không có policy, nên REST API công khai của Supabase không lộ dữ liệu.
 - **Free tier Gemini có thể dùng dữ liệu để train:** chưa gửi thông tin nhạy cảm (bệnh lý, ảnh cơ thể) khi còn dùng free tier.
+- **Dinh dưỡng không để AI bịa số:** AI chỉ chọn món (theo id) trong danh sách đã lọc dị ứng/chế độ ăn và viết lý do; khẩu phần, calo, đạm, giá do code tính và mọi lựa chọn được kiểm tra lại. AI lỗi/hết quota thì thực đơn tự chuyển sang quy tắc.
+- **Số liệu món ăn:** nguyên liệu lấy từ USDA SR Legacy (có FDC id); món Việt là ước tính theo công thức (ghi rõ giả định), giá là ước tính tham khảo. Giao diện luôn gắn nhãn "ước tính".

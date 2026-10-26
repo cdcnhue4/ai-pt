@@ -12,6 +12,7 @@
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",
     "db:seed": "tsx scripts/seed-exercises.ts",
+    "db:seed-foods": "tsx scripts/seed-foods.ts",
     "ai:ping": "tsx scripts/ai-ping.ts",
     "typecheck": "tsc --noEmit",
     "plan:try": "tsx --conditions=react-server scripts/try-plan.ts",
@@ -19,6 +20,8 @@
     "smoke:seed": "tsx --conditions=react-server scripts/smoke-seed.ts",
     "smoke": "tsx scripts/smoke.ts",
     "check": "tsc --noEmit && eslint",
+    "test": "tsx --test \"src/**/*.test.ts\"",
+    "test:db": "tsx --conditions=react-server scripts/nutrition-check.ts",
     "coach:try": "tsx --conditions=react-server scripts/coach-try.ts"
   },
   "dependencies": {

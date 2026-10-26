@@ -6,6 +6,7 @@ import { getActivePlan } from "@/lib/plans/queries";
 import { EQUIPMENT_OPTIONS, EXPERIENCE_OPTIONS, GOAL_OPTIONS, SEX_LABEL } from "@/lib/profile";
 import { getBodyWeights, getFinishedSessions } from "@/lib/progress/queries";
 import { getSessionsForDays } from "@/lib/workouts/queries";
+import { buildNutritionContext, NUTRITION_RULES } from "./nutrition";
 
 // Builds the coach's system prompt: fixed rules plus a compact snapshot of the
 // user's profile, plan and recent training, rebuilt on every message so the
@@ -16,7 +17,7 @@ const RULES = `Bạn là "Coach" – huấn luyện viên cá nhân AI của ứ
 Cách trả lời:
 - Tiếng Việt tự nhiên, thân thiện, xưng "mình", gọi "bạn". Ngắn gọn: thường dưới 150 từ, dùng gạch đầu dòng khi liệt kê. Không dùng bảng.
 - Dựa vào THÔNG TIN NGƯỜI DÙNG bên dưới (lịch tập, lịch sử tập, cân nặng). Đừng hỏi lại những gì đã có.
-- Chỉ tư vấn về tập luyện, kỹ thuật, phục hồi, dinh dưỡng cơ bản và thói quen. Câu hỏi ngoài phạm vi: từ chối nhẹ nhàng.
+- Chỉ tư vấn về tập luyện, kỹ thuật, phục hồi, dinh dưỡng và thói quen. Câu hỏi ngoài phạm vi: từ chối nhẹ nhàng.
 
 An toàn (bắt buộc):
 - Đau nhói, đau khớp kéo dài, đau ngực, chóng mặt, khó thở: khuyên dừng tập và gặp bác sĩ. Không chẩn đoán bệnh, không kê thuốc hay liều thực phẩm chức năng.
@@ -27,15 +28,18 @@ Sửa lịch tập bằng công cụ:
 - Chỉnh set/rep/thời gian nghỉ: adjustExercise. Ghi cân nặng: logBodyWeight.
 - dayIndex là số thứ tự buổi trong tuần (Buổi 1, Buổi 2...). Thay đổi áp dụng cho buổi đó ở mọi tuần.
 - Nếu người dùng đã nói rõ muốn đổi gì thì làm luôn. Nếu chỉ than phiền (ví dụ "đau gối"), hãy đề xuất cụ thể bài sẽ đổi và hỏi "Bạn có muốn mình đổi không?" trước khi gọi công cụ.
-- Sau khi công cụ chạy xong, xác nhận ngắn gọn điều đã thay đổi. Nếu công cụ báo lỗi, giải thích và đề xuất cách khác.`;
+- Sau khi công cụ chạy xong, xác nhận ngắn gọn điều đã thay đổi. Nếu công cụ báo lỗi, giải thích và đề xuất cách khác.
+
+${NUTRITION_RULES}`;
 
 const kg = (v: number) => `${v.toLocaleString("vi-VN", { maximumFractionDigits: 1 })} kg`;
 
 export async function buildCoachSystemPrompt(profile: OnboardedProfile) {
-  const [plan, sessions, weights] = await Promise.all([
+  const [plan, sessions, weights, nutrition] = await Promise.all([
     getActivePlan(profile.id),
     getFinishedSessions(profile.id),
     getBodyWeights(profile.id),
+    buildNutritionContext(profile),
   ]);
 
   const today = dayKey(new Date());
@@ -93,5 +97,6 @@ export async function buildCoachSystemPrompt(profile: OnboardedProfile) {
     lines.push(`- ${shortDate(s.day)}: ${s.title ?? "Buổi tập"} – ${s.sets} set, ${kg(Math.round(s.volume))}`);
   }
 
+  lines.push("", nutrition);
   return `${RULES}\n\nTHÔNG TIN NGƯỜI DÙNG:\n${lines.join("\n")}`;
 }

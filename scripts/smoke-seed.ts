@@ -2,6 +2,7 @@ import "./load-env";
 import { asc, eq } from "drizzle-orm";
 import { addDays, dayKey } from "../src/lib/dates";
 import { db, schema } from "../src/lib/db";
+import { addFoodLog } from "../src/lib/nutrition/diary";
 import { savePlan, type Template } from "../src/lib/plans/generate";
 import { signInSmokeUser } from "./smoke-auth";
 
@@ -9,7 +10,8 @@ import { signInSmokeUser } from "./smoke-auth";
 // exercises every page: an onboarded profile, a fixed 3-day plan (no AI call),
 // three finished week-1 sessions, a finished week-2 session with heavier
 // weights (personal records, progression hints), one session in progress, and
-// four body-weight entries. Safe to re-run; it only touches the test user.
+// four body-weight entries, a nutrition profile and a few food-diary entries
+// (needs `npm run db:seed-foods` first). Safe to re-run; it only touches the test user.
 
 const { profiles, planDays, planExercises, workoutSessions, setLogs, bodyMetrics } = schema;
 
@@ -161,7 +163,34 @@ async function main() {
       [71.2, 70.8, 70.5, 70.1].map((weightKg, i) => ({ userId, measuredOn: addDays(today, -7 * (3 - i)), weightKg })),
     );
 
-  console.log(`Smoke-test user ${userId.slice(0, 8)} reset: plan, 4 finished + 1 open session, 4 weights.`);
+  await db.insert(schema.nutritionProfiles).values({
+    userId,
+    goal: "gain_muscle",
+    activityLevel: "moderate",
+    dailyBudgetVnd: 200000,
+    eatingPattern: "mixed",
+    mealsPerDay: 4,
+    cookingTime: "medium",
+    allergies: ["shellfish"],
+    dislikes: ["mướp đắng"],
+  });
+  for (const [day, meal, foodId] of [
+    [today, "breakfast", "pho-bo"],
+    [today, "lunch", "com-tam-suon"],
+    [addDays(today, -1), "breakfast", "banh-mi-trung"],
+  ] as const) {
+    const r = await addFoodLog(userId, { day, meal, foodId, servingLabel: "1 tô", servingQty: 1 });
+    // Not every dish is served by the bowl; fall back to its own default serving.
+    if (!r.ok) {
+      const [food] = await db.select({ servings: schema.foods.servings }).from(schema.foods).where(eq(schema.foods.id, foodId));
+      if (!food) throw new Error(`Food "${foodId}" missing: run npm run db:seed-foods first`);
+      await addFoodLog(userId, { day, meal, foodId, servingLabel: food.servings[0].label, servingQty: 1 });
+    }
+  }
+
+  console.log(
+    `Smoke-test user ${userId.slice(0, 8)} reset: plan, 4 finished + 1 open session, 4 weights, nutrition profile, 3 food logs.`,
+  );
 }
 
 main().then(

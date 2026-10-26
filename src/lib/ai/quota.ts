@@ -7,6 +7,10 @@ export const DAILY_AI_LIMITS = {
   plan: 5,
   /** Coach messages sent by the user (each may trigger a few model steps for tools). */
   chat: 40,
+  /** Meal plan generations (one call covers 1 or 7 days); past the limit plans fall back to rules. */
+  meal: 10,
+  /** "Hôm nay ăn gì?" requests the rule parser couldn't read; past the limit it uses rules only. */
+  suggest: 30,
 } as const;
 
 export type AiKind = keyof typeof DAILY_AI_LIMITS;

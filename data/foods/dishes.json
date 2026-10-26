@@ -1,0 +1,3793 @@
+[
+  {
+    "kind": "dish",
+    "id": "pho-bo",
+    "nameVi": "Phở bò tái",
+    "aliases": [
+      "phở",
+      "pho",
+      "phở tái",
+      "pho bo",
+      "phở bò chín"
+    ],
+    "category": "bun_pho",
+    "servings": [
+      {
+        "label": "1 tô",
+        "grams": 560
+      },
+      {
+        "label": "1 tô lớn",
+        "grams": 750
+      }
+    ],
+    "mealTypes": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "context": "out",
+    "prepMinutes": 0,
+    "priceVnd": 50000,
+    "priceNote": "Ước tính giá quán phổ thông, dao động theo nơi bán",
+    "assumptions": "Tô phở bò tái quán phổ thông ~560 g: 200 g bánh phở chín, 80 g bò (tính như bò nạc chín), 250 ml nước dùng xương bò, hành, rau thơm, chanh, chút nước mắm; không tính phần béo thêm, tương đen, tương ớt.",
+    "recipe": [
+      {
+        "ingredient": "rice-noodles-cooked",
+        "grams": 200
+      },
+      {
+        "ingredient": "beef-lean-cooked",
+        "grams": 80
+      },
+      {
+        "ingredient": "beef-broth",
+        "grams": 250
+      },
+      {
+        "ingredient": "onion",
+        "grams": 10
+      },
+      {
+        "ingredient": "scallion",
+        "grams": 5
+      },
+      {
+        "ingredient": "herbs-coriander",
+        "grams": 5
+      },
+      {
+        "ingredient": "lime-juice",
+        "grams": 5
+      },
+      {
+        "ingredient": "fish-sauce",
+        "grams": 5
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "pho-ga",
+    "nameVi": "Phở gà",
+    "aliases": [
+      "pho ga",
+      "phở gà ta"
+    ],
+    "category": "bun_pho",
+    "servings": [
+      {
+        "label": "1 tô",
+        "grams": 550
+      }
+    ],
+    "mealTypes": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "context": "out",
+    "prepMinutes": 0,
+    "priceVnd": 45000,
+    "priceNote": "Ước tính giá quán phổ thông, dao động theo nơi bán",
+    "assumptions": "Tô phở gà quán ~550 g: 200 g bánh phở chín, 70 g thịt gà luộc cả da, 250 ml nước dùng gà, hành, rau thơm; không tính mỡ gà thêm.",
+    "recipe": [
+      {
+        "ingredient": "rice-noodles-cooked",
+        "grams": 200
+      },
+      {
+        "ingredient": "chicken-skin-on-cooked",
+        "grams": 70
+      },
+      {
+        "ingredient": "chicken-broth",
+        "grams": 250
+      },
+      {
+        "ingredient": "onion",
+        "grams": 10
+      },
+      {
+        "ingredient": "scallion",
+        "grams": 5
+      },
+      {
+        "ingredient": "herbs-coriander",
+        "grams": 5
+      },
+      {
+        "ingredient": "lime-juice",
+        "grams": 5
+      },
+      {
+        "ingredient": "fish-sauce",
+        "grams": 5
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "bun-cha",
+    "nameVi": "Bún chả Hà Nội",
+    "aliases": [
+      "bun cha",
+      "bún chả hà nội",
+      "bún chả nướng"
+    ],
+    "category": "bun_pho",
+    "servings": [
+      {
+        "label": "1 suất",
+        "grams": 428
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "out",
+    "prepMinutes": 0,
+    "priceVnd": 45000,
+    "priceNote": "Ước tính giá quán phổ thông, dao động theo nơi bán",
+    "assumptions": "Suất bún chả ~430 g: 200 g bún, 60 g chả miếng (nạc vai nướng) + 50 g chả viên (thịt băm), rau sống, đồ chua; tính khoảng một nửa bát nước chấm (10 g nước mắm, 8 g đường) vì thường không uống hết.",
+    "recipe": [
+      {
+        "ingredient": "rice-noodles-cooked",
+        "grams": 200
+      },
+      {
+        "ingredient": "pork-shoulder-cooked",
+        "grams": 60
+      },
+      {
+        "ingredient": "pork-ground-cooked",
+        "grams": 50
+      },
+      {
+        "ingredient": "fish-sauce",
+        "grams": 10
+      },
+      {
+        "ingredient": "sugar",
+        "grams": 8
+      },
+      {
+        "ingredient": "water",
+        "grams": 50
+      },
+      {
+        "ingredient": "lime-juice",
+        "grams": 5
+      },
+      {
+        "ingredient": "carrot-raw",
+        "grams": 20
+      },
+      {
+        "ingredient": "lettuce",
+        "grams": 20
+      },
+      {
+        "ingredient": "herbs-coriander",
+        "grams": 5
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "bun-bo-hue",
+    "nameVi": "Bún bò Huế",
+    "aliases": [
+      "bun bo hue",
+      "bún bò",
+      "bun bo"
+    ],
+    "category": "bun_pho",
+    "servings": [
+      {
+        "label": "1 tô",
+        "grams": 670
+      }
+    ],
+    "mealTypes": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "context": "out",
+    "prepMinutes": 0,
+    "priceVnd": 50000,
+    "priceNote": "Ước tính giá quán phổ thông, dao động theo nơi bán",
+    "assumptions": "Tô bún bò Huế ~670 g: 220 g bún sợi to, 60 g bắp bò, 40 g giò heo, 20 g chả, 300 ml nước dùng bò sả, 5 g dầu sa tế/điều; không tính mắm ruốc, huyết.",
+    "recipe": [
+      {
+        "ingredient": "rice-noodles-cooked",
+        "grams": 220
+      },
+      {
+        "ingredient": "beef-shank-cooked",
+        "grams": 60
+      },
+      {
+        "ingredient": "pork-feet-cooked",
+        "grams": 40
+      },
+      {
+        "ingredient": "cha-lua",
+        "grams": 20
+      },
+      {
+        "ingredient": "beef-broth",
+        "grams": 300
+      },
+      {
+        "ingredient": "lemongrass",
+        "grams": 5
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 5
+      },
+      {
+        "ingredient": "onion",
+        "grams": 10
+      },
+      {
+        "ingredient": "scallion",
+        "grams": 5
+      },
+      {
+        "ingredient": "fish-sauce",
+        "grams": 5
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "bun-rieu",
+    "nameVi": "Bún riêu cua",
+    "aliases": [
+      "bun rieu",
+      "bún riêu",
+      "bún riêu cua đồng"
+    ],
+    "category": "bun_pho",
+    "servings": [
+      {
+        "label": "1 tô",
+        "grams": 685
+      }
+    ],
+    "mealTypes": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "context": "out",
+    "prepMinutes": 0,
+    "priceVnd": 40000,
+    "priceNote": "Ước tính giá quán phổ thông, dao động theo nơi bán",
+    "assumptions": "Tô bún riêu ~685 g: 200 g bún, riêu (30 g thịt cua + 20 g trứng), 40 g đậu rán, 50 g cà chua, 300 ml nước dùng (tính như nước dùng xương), rau muống bào, 5 g dầu phi cà chua; không tính mắm tôm.",
+    "recipe": [
+      {
+        "ingredient": "rice-noodles-cooked",
+        "grams": 200
+      },
+      {
+        "ingredient": "crab-cooked",
+        "grams": 30
+      },
+      {
+        "ingredient": "egg-whole-raw",
+        "grams": 20
+      },
+      {
+        "ingredient": "tofu-fried",
+        "grams": 40
+      },
+      {
+        "ingredient": "tomato",
+        "grams": 50
+      },
+      {
+        "ingredient": "chicken-broth",
+        "grams": 300
+      },
+      {
+        "ingredient": "morning-glory-raw",
+        "grams": 30
+      },
+      {
+        "ingredient": "herbs-coriander",
+        "grams": 5
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 5
+      },
+      {
+        "ingredient": "fish-sauce",
+        "grams": 5
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "bun-thit-nuong",
+    "nameVi": "Bún thịt nướng",
+    "aliases": [
+      "bun thit nuong",
+      "bún thịt nướng sài gòn"
+    ],
+    "category": "bun_pho",
+    "servings": [
+      {
+        "label": "1 tô",
+        "grams": 448
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "out",
+    "prepMinutes": 0,
+    "priceVnd": 40000,
+    "priceNote": "Ước tính giá quán phổ thông, dao động theo nơi bán",
+    "assumptions": "Tô bún thịt nướng ~450 g: 180 g bún, 100 g thịt nướng (nạc vai), rau sống, giá, dưa leo, 10 g đậu phộng, 5 g mỡ hành, nước mắm chua ngọt; không kèm chả giò.",
+    "recipe": [
+      {
+        "ingredient": "rice-noodles-cooked",
+        "grams": 180
+      },
+      {
+        "ingredient": "pork-shoulder-cooked",
+        "grams": 100
+      },
+      {
+        "ingredient": "lettuce",
+        "grams": 30
+      },
+      {
+        "ingredient": "herbs-coriander",
+        "grams": 5
+      },
+      {
+        "ingredient": "cucumber",
+        "grams": 20
+      },
+      {
+        "ingredient": "mung-bean-sprouts",
+        "grams": 20
+      },
+      {
+        "ingredient": "peanuts-roasted",
+        "grams": 10
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 5
+      },
+      {
+        "ingredient": "scallion",
+        "grams": 3
+      },
+      {
+        "ingredient": "fish-sauce",
+        "grams": 10
+      },
+      {
+        "ingredient": "sugar",
+        "grams": 10
+      },
+      {
+        "ingredient": "water",
+        "grams": 40
+      },
+      {
+        "ingredient": "lime-juice",
+        "grams": 5
+      },
+      {
+        "ingredient": "carrot-raw",
+        "grams": 10
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "hu-tieu",
+    "nameVi": "Hủ tiếu Nam Vang",
+    "aliases": [
+      "hu tieu",
+      "hủ tiếu",
+      "hủ tíu",
+      "hu tieu nam vang"
+    ],
+    "category": "bun_pho",
+    "servings": [
+      {
+        "label": "1 tô",
+        "grams": 634
+      }
+    ],
+    "mealTypes": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "context": "out",
+    "prepMinutes": 0,
+    "priceVnd": 45000,
+    "priceNote": "Ước tính giá quán phổ thông, dao động theo nơi bán",
+    "assumptions": "Tô hủ tiếu nước ~630 g: 200 g sợi hủ tiếu chín (tính như bánh phở), 50 g thịt nạc, 30 g tôm, 2 trứng cút, 300 ml nước dùng xương (tính như nước dùng gà), tỏi phi; không tính gan, lòng.",
+    "recipe": [
+      {
+        "ingredient": "rice-noodles-cooked",
+        "grams": 200
+      },
+      {
+        "ingredient": "pork-lean-cooked",
+        "grams": 50
+      },
+      {
+        "ingredient": "shrimp-cooked",
+        "grams": 30
+      },
+      {
+        "ingredient": "quail-egg-raw",
+        "grams": 18
+      },
+      {
+        "ingredient": "chicken-broth",
+        "grams": 300
+      },
+      {
+        "ingredient": "mung-bean-sprouts",
+        "grams": 20
+      },
+      {
+        "ingredient": "scallion",
+        "grams": 5
+      },
+      {
+        "ingredient": "garlic",
+        "grams": 3
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 3
+      },
+      {
+        "ingredient": "fish-sauce",
+        "grams": 5
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "mi-quang",
+    "nameVi": "Mì Quảng",
+    "aliases": [
+      "mi quang",
+      "mì quảng tôm thịt"
+    ],
+    "category": "bun_pho",
+    "servings": [
+      {
+        "label": "1 tô",
+        "grams": 486
+      }
+    ],
+    "mealTypes": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "context": "out",
+    "prepMinutes": 0,
+    "priceVnd": 40000,
+    "priceNote": "Ước tính giá quán phổ thông, dao động theo nơi bán",
+    "assumptions": "Tô mì Quảng tôm thịt ~485 g: 180 g sợi mì gạo chín, 40 g tôm, 50 g thịt heo, 2 trứng cút, ít nước (120 ml), 10 g đậu phộng, 8 g dầu điều, rau sống, 10 g bánh tráng nướng (tính như bánh tráng khô).",
+    "recipe": [
+      {
+        "ingredient": "rice-noodles-cooked",
+        "grams": 180
+      },
+      {
+        "ingredient": "shrimp-cooked",
+        "grams": 40
+      },
+      {
+        "ingredient": "pork-shoulder-cooked",
+        "grams": 50
+      },
+      {
+        "ingredient": "quail-egg-raw",
+        "grams": 18
+      },
+      {
+        "ingredient": "chicken-broth",
+        "grams": 120
+      },
+      {
+        "ingredient": "peanuts-roasted",
+        "grams": 10
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 8
+      },
+      {
+        "ingredient": "lettuce",
+        "grams": 20
+      },
+      {
+        "ingredient": "herbs-coriander",
+        "grams": 5
+      },
+      {
+        "ingredient": "mung-bean-sprouts",
+        "grams": 20
+      },
+      {
+        "ingredient": "rice-paper-dry",
+        "grams": 10
+      },
+      {
+        "ingredient": "fish-sauce",
+        "grams": 5
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "mien-ga",
+    "nameVi": "Miến gà",
+    "aliases": [
+      "mien ga",
+      "miến gà ta"
+    ],
+    "category": "bun_pho",
+    "servings": [
+      {
+        "label": "1 tô",
+        "grams": 539
+      }
+    ],
+    "mealTypes": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "context": "both",
+    "prepMinutes": 30,
+    "priceVnd": 40000,
+    "priceNote": "Ước tính giá quán phổ thông, dao động theo nơi bán",
+    "prepSteps": [
+      "Luộc gà với gừng, hành nướng; vớt ra xé thịt, giữ nước luộc làm nước dùng.",
+      "Ngâm miến nước ấm 10 phút cho mềm.",
+      "Chần miến qua nước dùng sôi rồi cho ra tô.",
+      "Xếp thịt gà, mộc nhĩ xào, chan nước dùng, rắc hành lá, rau thơm."
+    ],
+    "assumptions": "Tô miến gà ~540 g: 50 g miến khô (nở thành ~200 g, phần nước ngấm tính là 150 g nước), 70 g gà luộc cả da, 250 ml nước dùng gà, mộc nhĩ, hành phi.",
+    "recipe": [
+      {
+        "ingredient": "glass-noodles-dry",
+        "grams": 50
+      },
+      {
+        "ingredient": "water",
+        "grams": 150
+      },
+      {
+        "ingredient": "chicken-skin-on-cooked",
+        "grams": 70
+      },
+      {
+        "ingredient": "chicken-broth",
+        "grams": 250
+      },
+      {
+        "ingredient": "wood-ear-dried",
+        "grams": 3
+      },
+      {
+        "ingredient": "scallion",
+        "grams": 5
+      },
+      {
+        "ingredient": "herbs-coriander",
+        "grams": 3
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 3
+      },
+      {
+        "ingredient": "fish-sauce",
+        "grams": 5
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "mi-xao-bo",
+    "nameVi": "Mì xào bò",
+    "aliases": [
+      "mi xao bo",
+      "mì xào thập cẩm"
+    ],
+    "category": "bun_pho",
+    "servings": [
+      {
+        "label": "1 đĩa",
+        "grams": 367
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "both",
+    "prepMinutes": 20,
+    "priceVnd": 45000,
+    "priceNote": "Ước tính giá quán phổ thông, dao động theo nơi bán",
+    "prepSteps": [
+      "Trụng mì qua nước sôi, để ráo.",
+      "Ướp bò với tỏi, chút dầu hào; xào nhanh lửa lớn rồi để riêng.",
+      "Xào cải, hành tây; cho mì vào đảo với dầu hào.",
+      "Cho bò vào đảo đều, tắt bếp."
+    ],
+    "assumptions": "Đĩa mì xào bò ~370 g: 200 g mì trứng chín, 60 g bò, 60 g cải, 20 g hành tây, 12 g dầu xào, 10 g dầu hào.",
+    "recipe": [
+      {
+        "ingredient": "egg-noodles-cooked",
+        "grams": 200
+      },
+      {
+        "ingredient": "beef-lean-cooked",
+        "grams": 60
+      },
+      {
+        "ingredient": "bok-choy-boiled",
+        "grams": 60
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 12
+      },
+      {
+        "ingredient": "oyster-sauce",
+        "grams": 10
+      },
+      {
+        "ingredient": "garlic",
+        "grams": 5
+      },
+      {
+        "ingredient": "onion",
+        "grams": 20
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "mi-goi-trung",
+    "nameVi": "Mì gói nấu trứng",
+    "aliases": [
+      "mì tôm trứng",
+      "mi tom",
+      "mì gói",
+      "mì ăn liền"
+    ],
+    "category": "bun_pho",
+    "servings": [
+      {
+        "label": "1 tô",
+        "grams": 460
+      }
+    ],
+    "mealTypes": [
+      "breakfast",
+      "dinner",
+      "snack"
+    ],
+    "context": "home",
+    "prepMinutes": 5,
+    "priceVnd": 10000,
+    "priceNote": "Ước tính chi phí nguyên liệu nấu tại nhà",
+    "prepSteps": [
+      "Đun sôi 300 ml nước.",
+      "Cho mì, gói gia vị vào, đập trứng vào nồi.",
+      "Thêm rau, nấu thêm 1–2 phút rồi rắc hành lá."
+    ],
+    "assumptions": "1 gói mì 75 g (cả gói gia vị và dầu) nấu với 300 ml nước, 1 quả trứng gà, ít rau cải và hành lá. Ăn hết nước nên tính cả muối gói gia vị.",
+    "recipe": [
+      {
+        "ingredient": "instant-noodles-dry",
+        "grams": 75
+      },
+      {
+        "ingredient": "water",
+        "grams": 300
+      },
+      {
+        "ingredient": "egg-whole-raw",
+        "grams": 50
+      },
+      {
+        "ingredient": "scallion",
+        "grams": 5
+      },
+      {
+        "ingredient": "bok-choy-boiled",
+        "grams": 30
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "chao-ga",
+    "nameVi": "Cháo gà",
+    "aliases": [
+      "chao ga",
+      "cháo gà xé"
+    ],
+    "category": "banh_xoi_chao",
+    "servings": [
+      {
+        "label": "1 bát",
+        "grams": 391
+      }
+    ],
+    "mealTypes": [
+      "breakfast",
+      "dinner"
+    ],
+    "context": "out",
+    "prepMinutes": 0,
+    "priceVnd": 35000,
+    "priceNote": "Ước tính giá quán phổ thông, dao động theo nơi bán",
+    "assumptions": "Bát cháo gà ~390 g: cháo nấu từ ~120 g cơm (tương đương 40 g gạo) với 200 ml nước dùng gà, 50 g gà xé cả da, hành phi, gừng.",
+    "recipe": [
+      {
+        "ingredient": "rice-white-cooked",
+        "grams": 120
+      },
+      {
+        "ingredient": "chicken-broth",
+        "grams": 200
+      },
+      {
+        "ingredient": "chicken-skin-on-cooked",
+        "grams": 50
+      },
+      {
+        "ingredient": "scallion",
+        "grams": 5
+      },
+      {
+        "ingredient": "ginger",
+        "grams": 3
+      },
+      {
+        "ingredient": "shallot",
+        "grams": 5
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 3
+      },
+      {
+        "ingredient": "fish-sauce",
+        "grams": 5
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "chao-thit-bam",
+    "nameVi": "Cháo thịt bằm",
+    "aliases": [
+      "chao thit bam",
+      "cháo thịt băm",
+      "cháo thịt"
+    ],
+    "category": "banh_xoi_chao",
+    "servings": [
+      {
+        "label": "1 bát",
+        "grams": 388
+      }
+    ],
+    "mealTypes": [
+      "breakfast",
+      "dinner"
+    ],
+    "context": "both",
+    "prepMinutes": 15,
+    "priceVnd": 25000,
+    "priceNote": "Ước tính giá quán phổ thông, dao động theo nơi bán",
+    "prepSteps": [
+      "Vo 40 g gạo, nấu với ~350 ml nước đến khi nhừ (hoặc nấu từ cơm nguội cho nhanh).",
+      "Phi hành tím, xào thịt băm với chút nước mắm.",
+      "Cho thịt vào cháo, nấu thêm 5 phút, nêm nếm.",
+      "Múc ra bát, rắc hành lá, tiêu."
+    ],
+    "assumptions": "Bát cháo ~390 g: cháo từ ~120 g cơm (≈40 g gạo) + 200 ml nước, 50 g thịt băm, hành phi 3 g dầu.",
+    "recipe": [
+      {
+        "ingredient": "rice-white-cooked",
+        "grams": 120
+      },
+      {
+        "ingredient": "water",
+        "grams": 200
+      },
+      {
+        "ingredient": "pork-ground-cooked",
+        "grams": 50
+      },
+      {
+        "ingredient": "scallion",
+        "grams": 5
+      },
+      {
+        "ingredient": "shallot",
+        "grams": 5
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 3
+      },
+      {
+        "ingredient": "fish-sauce",
+        "grams": 5
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "banh-mi-thit",
+    "nameVi": "Bánh mì thịt",
+    "aliases": [
+      "banh mi thit",
+      "bánh mì pate",
+      "bánh mì thịt nguội",
+      "bánh mì kẹp"
+    ],
+    "category": "banh_xoi_chao",
+    "servings": [
+      {
+        "label": "1 ổ",
+        "grams": 220
+      }
+    ],
+    "mealTypes": [
+      "breakfast",
+      "lunch"
+    ],
+    "context": "out",
+    "prepMinutes": 0,
+    "priceVnd": 25000,
+    "priceNote": "Ước tính giá quán phổ thông, dao động theo nơi bán",
+    "assumptions": "Ổ bánh mì thịt ~220 g: 90 g bánh mì, 20 g pate, 30 g chả lụa, 30 g thịt heo, 10 g bơ trứng (mayonnaise), dưa leo, đồ chua, rau thơm, nước tương.",
+    "recipe": [
+      {
+        "ingredient": "baguette",
+        "grams": 90
+      },
+      {
+        "ingredient": "liver-pate",
+        "grams": 20
+      },
+      {
+        "ingredient": "cha-lua",
+        "grams": 30
+      },
+      {
+        "ingredient": "pork-shoulder-cooked",
+        "grams": 30
+      },
+      {
+        "ingredient": "mayonnaise",
+        "grams": 10
+      },
+      {
+        "ingredient": "cucumber",
+        "grams": 15
+      },
+      {
+        "ingredient": "carrot-raw",
+        "grams": 15
+      },
+      {
+        "ingredient": "herbs-coriander",
+        "grams": 3
+      },
+      {
+        "ingredient": "chili",
+        "grams": 2
+      },
+      {
+        "ingredient": "soy-sauce",
+        "grams": 5
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "banh-mi-trung",
+    "nameVi": "Bánh mì trứng",
+    "aliases": [
+      "banh mi trung",
+      "bánh mì ốp la",
+      "bánh mì trứng chiên"
+    ],
+    "category": "banh_xoi_chao",
+    "servings": [
+      {
+        "label": "1 ổ",
+        "grams": 231
+      }
+    ],
+    "mealTypes": [
+      "breakfast"
+    ],
+    "context": "both",
+    "prepMinutes": 10,
+    "priceVnd": 20000,
+    "priceNote": "Ước tính giá quán phổ thông, dao động theo nơi bán",
+    "prepSteps": [
+      "Làm nóng chảo với 1 muỗng cà phê dầu.",
+      "Chiên 2 quả trứng ốp la hoặc đánh tan chiên mỏng.",
+      "Nướng nóng bánh mì, kẹp trứng, dưa leo, rau thơm, tương ớt, nước tương."
+    ],
+    "assumptions": "Ổ bánh mì ~230 g: 90 g bánh mì, 2 quả trứng chiên với 8 g dầu, dưa leo, tương ớt, nước tương. Không có pate, nước mắm nên phù hợp người ăn chay có trứng.",
+    "recipe": [
+      {
+        "ingredient": "baguette",
+        "grams": 90
+      },
+      {
+        "ingredient": "egg-whole-raw",
+        "grams": 100
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 8
+      },
+      {
+        "ingredient": "cucumber",
+        "grams": 15
+      },
+      {
+        "ingredient": "herbs-coriander",
+        "grams": 3
+      },
+      {
+        "ingredient": "chili-sauce",
+        "grams": 10
+      },
+      {
+        "ingredient": "soy-sauce",
+        "grams": 5
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "banh-cuon",
+    "nameVi": "Bánh cuốn",
+    "aliases": [
+      "banh cuon",
+      "bánh cuốn nóng",
+      "bánh cuốn thanh trì"
+    ],
+    "category": "banh_xoi_chao",
+    "servings": [
+      {
+        "label": "1 đĩa",
+        "grams": 419
+      }
+    ],
+    "mealTypes": [
+      "breakfast"
+    ],
+    "context": "out",
+    "prepMinutes": 0,
+    "priceVnd": 35000,
+    "priceNote": "Ước tính giá quán phổ thông, dao động theo nơi bán",
+    "assumptions": "Đĩa bánh cuốn ~420 g: 250 g bánh (tính như bánh phở chín vì cùng làm từ bột gạo hấp), nhân 30 g thịt băm + mộc nhĩ, hành phi, 30 g chả lụa, nửa bát nước chấm.",
+    "recipe": [
+      {
+        "ingredient": "rice-noodles-cooked",
+        "grams": 250
+      },
+      {
+        "ingredient": "pork-ground-cooked",
+        "grams": 30
+      },
+      {
+        "ingredient": "wood-ear-dried",
+        "grams": 3
+      },
+      {
+        "ingredient": "shallot",
+        "grams": 5
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 5
+      },
+      {
+        "ingredient": "cha-lua",
+        "grams": 30
+      },
+      {
+        "ingredient": "fish-sauce",
+        "grams": 10
+      },
+      {
+        "ingredient": "sugar",
+        "grams": 8
+      },
+      {
+        "ingredient": "water",
+        "grams": 50
+      },
+      {
+        "ingredient": "lime-juice",
+        "grams": 3
+      },
+      {
+        "ingredient": "herbs-coriander",
+        "grams": 5
+      },
+      {
+        "ingredient": "mung-bean-sprouts",
+        "grams": 20
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "xoi-xeo",
+    "nameVi": "Xôi xéo",
+    "aliases": [
+      "xoi xeo",
+      "xôi xéo hà nội"
+    ],
+    "category": "banh_xoi_chao",
+    "servings": [
+      {
+        "label": "1 gói",
+        "grams": 270
+      }
+    ],
+    "mealTypes": [
+      "breakfast"
+    ],
+    "context": "out",
+    "prepMinutes": 0,
+    "priceVnd": 20000,
+    "priceNote": "Ước tính giá quán phổ thông, dao động theo nơi bán",
+    "assumptions": "Gói xôi xéo ~270 g: 200 g xôi nếp, 50 g đậu xanh, hành phi với 10 g dầu/mỡ. Món chay nếu dùng dầu thực vật.",
+    "recipe": [
+      {
+        "ingredient": "sticky-rice-cooked",
+        "grams": 200
+      },
+      {
+        "ingredient": "mung-beans-cooked",
+        "grams": 50
+      },
+      {
+        "ingredient": "shallot",
+        "grams": 10
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 10
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "xoi-ga",
+    "nameVi": "Xôi gà",
+    "aliases": [
+      "xoi ga",
+      "xôi gà xé"
+    ],
+    "category": "banh_xoi_chao",
+    "servings": [
+      {
+        "label": "1 hộp",
+        "grams": 276
+      }
+    ],
+    "mealTypes": [
+      "breakfast"
+    ],
+    "context": "out",
+    "prepMinutes": 0,
+    "priceVnd": 35000,
+    "priceNote": "Ước tính giá quán phổ thông, dao động theo nơi bán",
+    "assumptions": "Hộp xôi gà ~275 g: 200 g xôi nếp, 60 g gà xé cả da, mỡ hành 5 g, hành phi.",
+    "recipe": [
+      {
+        "ingredient": "sticky-rice-cooked",
+        "grams": 200
+      },
+      {
+        "ingredient": "chicken-skin-on-cooked",
+        "grams": 60
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 5
+      },
+      {
+        "ingredient": "scallion",
+        "grams": 3
+      },
+      {
+        "ingredient": "fish-sauce",
+        "grams": 3
+      },
+      {
+        "ingredient": "shallot",
+        "grams": 5
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "banh-bao",
+    "nameVi": "Bánh bao nhân thịt",
+    "aliases": [
+      "banh bao",
+      "bánh bao thịt",
+      "bánh bao trứng cút"
+    ],
+    "category": "banh_xoi_chao",
+    "servings": [
+      {
+        "label": "1 cái",
+        "grams": 149
+      }
+    ],
+    "mealTypes": [
+      "breakfast",
+      "snack"
+    ],
+    "context": "out",
+    "prepMinutes": 0,
+    "priceVnd": 15000,
+    "priceNote": "Ước tính giá quán phổ thông, dao động theo nơi bán",
+    "assumptions": "1 cái bánh bao ~150 g: vỏ từ 60 g bột mì + 30 g nước + 8 g đường, nhân 35 g thịt băm, 1 trứng cút, mộc nhĩ; không tính lạp xưởng.",
+    "recipe": [
+      {
+        "ingredient": "wheat-flour",
+        "grams": 60
+      },
+      {
+        "ingredient": "water",
+        "grams": 30
+      },
+      {
+        "ingredient": "sugar",
+        "grams": 8
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 3
+      },
+      {
+        "ingredient": "pork-ground-cooked",
+        "grams": 35
+      },
+      {
+        "ingredient": "quail-egg-raw",
+        "grams": 9
+      },
+      {
+        "ingredient": "wood-ear-dried",
+        "grams": 1
+      },
+      {
+        "ingredient": "shallot",
+        "grams": 3
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "com-tam-suon",
+    "nameVi": "Cơm tấm sườn",
+    "aliases": [
+      "com tam",
+      "cơm tấm",
+      "cơm sườn",
+      "cơm tấm sườn nướng"
+    ],
+    "category": "com",
+    "servings": [
+      {
+        "label": "1 đĩa",
+        "grams": 408
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner",
+      "breakfast"
+    ],
+    "context": "out",
+    "prepMinutes": 0,
+    "priceVnd": 45000,
+    "priceNote": "Ước tính giá quán phổ thông, dao động theo nơi bán",
+    "assumptions": "Đĩa cơm tấm ~410 g: 200 g cơm (tính như cơm trắng), 100 g thịt sườn cốt lết nướng (phần ăn được), mỡ hành 8 g dầu, dưa leo, cà chua, đồ chua, nước mắm; không kèm bì, chả trứng.",
+    "recipe": [
+      {
+        "ingredient": "rice-white-cooked",
+        "grams": 200
+      },
+      {
+        "ingredient": "pork-chop-cooked",
+        "grams": 100
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 8
+      },
+      {
+        "ingredient": "scallion",
+        "grams": 5
+      },
+      {
+        "ingredient": "cucumber",
+        "grams": 20
+      },
+      {
+        "ingredient": "tomato",
+        "grams": 15
+      },
+      {
+        "ingredient": "carrot-raw",
+        "grams": 10
+      },
+      {
+        "ingredient": "fish-sauce",
+        "grams": 10
+      },
+      {
+        "ingredient": "sugar",
+        "grams": 10
+      },
+      {
+        "ingredient": "water",
+        "grams": 30
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "com-ga",
+    "nameVi": "Cơm gà",
+    "aliases": [
+      "com ga",
+      "cơm gà hải nam",
+      "cơm gà xé"
+    ],
+    "category": "com",
+    "servings": [
+      {
+        "label": "1 đĩa",
+        "grams": 358
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "out",
+    "prepMinutes": 0,
+    "priceVnd": 40000,
+    "priceNote": "Ước tính giá quán phổ thông, dao động theo nơi bán",
+    "assumptions": "Đĩa cơm gà ~360 g: 200 g cơm nấu nước gà (thêm 5 g mỡ/dầu), 100 g gà luộc cả da, dưa leo, hành tây, nước mắm gừng; không tính bát canh kèm.",
+    "recipe": [
+      {
+        "ingredient": "rice-white-cooked",
+        "grams": 200
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 5
+      },
+      {
+        "ingredient": "chicken-skin-on-cooked",
+        "grams": 100
+      },
+      {
+        "ingredient": "cucumber",
+        "grams": 20
+      },
+      {
+        "ingredient": "herbs-coriander",
+        "grams": 5
+      },
+      {
+        "ingredient": "onion",
+        "grams": 10
+      },
+      {
+        "ingredient": "fish-sauce",
+        "grams": 10
+      },
+      {
+        "ingredient": "sugar",
+        "grams": 5
+      },
+      {
+        "ingredient": "ginger",
+        "grams": 3
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "com-rang-trung",
+    "nameVi": "Cơm rang trứng",
+    "aliases": [
+      "com rang trung",
+      "cơm chiên trứng",
+      "cơm chiên",
+      "cơm rang"
+    ],
+    "category": "com",
+    "servings": [
+      {
+        "label": "1 đĩa",
+        "grams": 337
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner",
+      "breakfast"
+    ],
+    "context": "both",
+    "prepMinutes": 15,
+    "priceVnd": 12000,
+    "priceNote": "Ước tính chi phí nguyên liệu nấu tại nhà",
+    "prepSteps": [
+      "Đánh tan trứng; trộn đều với cơm nguội cho hạt cơm áo trứng.",
+      "Phi thơm hành lá với dầu, cho cà rốt thái hạt lựu vào xào.",
+      "Cho cơm vào đảo lửa lớn đến khi tơi, săn.",
+      "Nêm nước tương, rắc hành lá."
+    ],
+    "assumptions": "Đĩa cơm rang ~340 g: 250 g cơm nguội, 1 quả trứng, 12 g dầu, cà rốt, hành lá, nêm nước tương (không nước mắm nên phù hợp người ăn chay có trứng).",
+    "recipe": [
+      {
+        "ingredient": "rice-white-cooked",
+        "grams": 250
+      },
+      {
+        "ingredient": "egg-whole-raw",
+        "grams": 50
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 12
+      },
+      {
+        "ingredient": "scallion",
+        "grams": 5
+      },
+      {
+        "ingredient": "carrot-raw",
+        "grams": 15
+      },
+      {
+        "ingredient": "soy-sauce",
+        "grams": 5
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "com-thit-kho-rau",
+    "nameVi": "Cơm văn phòng: thịt kho, rau luộc",
+    "aliases": [
+      "cơm văn phòng",
+      "cơm bình dân",
+      "cơm hộp",
+      "com van phong",
+      "cơm thịt kho"
+    ],
+    "category": "com",
+    "servings": [
+      {
+        "label": "1 suất",
+        "grams": 418
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "out",
+    "prepMinutes": 0,
+    "priceVnd": 35000,
+    "priceNote": "Ước tính giá quán phổ thông, dao động theo nơi bán",
+    "assumptions": "Suất cơm bình dân ~420 g: 200 g cơm, 80 g thịt kho (nạc vai), nửa quả trứng kho, nước kho, 100 g rau muống luộc; không tính canh.",
+    "recipe": [
+      {
+        "ingredient": "rice-white-cooked",
+        "grams": 200
+      },
+      {
+        "ingredient": "pork-shoulder-cooked",
+        "grams": 80
+      },
+      {
+        "ingredient": "egg-boiled",
+        "grams": 25
+      },
+      {
+        "ingredient": "fish-sauce",
+        "grams": 8
+      },
+      {
+        "ingredient": "sugar",
+        "grams": 5
+      },
+      {
+        "ingredient": "morning-glory-boiled",
+        "grams": 100
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "com-ca-kho-canh",
+    "nameVi": "Cơm văn phòng: cá kho, canh rau",
+    "aliases": [
+      "cơm cá kho",
+      "com ca kho",
+      "cơm bình dân cá"
+    ],
+    "category": "com",
+    "servings": [
+      {
+        "label": "1 suất",
+        "grams": 527
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "out",
+    "prepMinutes": 0,
+    "priceVnd": 35000,
+    "priceNote": "Ước tính giá quán phổ thông, dao động theo nơi bán",
+    "assumptions": "Suất cơm ~530 g: 200 g cơm, 80 g cá kho (tính như cá basa), nước kho, bát canh cải (80 g rau + 150 ml nước).",
+    "recipe": [
+      {
+        "ingredient": "rice-white-cooked",
+        "grams": 200
+      },
+      {
+        "ingredient": "catfish-cooked",
+        "grams": 80
+      },
+      {
+        "ingredient": "fish-sauce",
+        "grams": 8
+      },
+      {
+        "ingredient": "sugar",
+        "grams": 5
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 3
+      },
+      {
+        "ingredient": "bok-choy-boiled",
+        "grams": 80
+      },
+      {
+        "ingredient": "water",
+        "grams": 150
+      },
+      {
+        "ingredient": "salt",
+        "grams": 1
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "com-ga-ap-chao-rau",
+    "nameVi": "Cơm ức gà áp chảo, rau luộc",
+    "aliases": [
+      "cơm ức gà",
+      "com uc ga",
+      "cơm eat clean",
+      "cơm healthy"
+    ],
+    "category": "com",
+    "servings": [
+      {
+        "label": "1 suất",
+        "grams": 380
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "both",
+    "prepMinutes": 20,
+    "priceVnd": 30000,
+    "priceNote": "Ước tính chi phí nguyên liệu nấu tại nhà",
+    "prepSteps": [
+      "Ướp ức gà với muối, tiêu, tỏi 15 phút.",
+      "Áp chảo với 1 muỗng cà phê dầu, mỗi mặt 5–6 phút lửa vừa.",
+      "Luộc bông cải 3 phút.",
+      "Thái gà, ăn kèm cơm và rau."
+    ],
+    "assumptions": "Suất ~380 g: 1 chén cơm 150 g, 120 g ức gà chín áp chảo 5 g dầu, 100 g bông cải luộc, nước tương.",
+    "recipe": [
+      {
+        "ingredient": "rice-white-cooked",
+        "grams": 150
+      },
+      {
+        "ingredient": "chicken-breast-cooked",
+        "grams": 120
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 5
+      },
+      {
+        "ingredient": "broccoli-boiled",
+        "grams": 100
+      },
+      {
+        "ingredient": "soy-sauce",
+        "grams": 5
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "com-chay-dau-kho-nam",
+    "nameVi": "Cơm chay đậu phụ kho nấm",
+    "aliases": [
+      "cơm chay",
+      "com chay",
+      "đậu hũ kho nấm",
+      "cơm chay đậu hũ"
+    ],
+    "category": "com",
+    "servings": [
+      {
+        "label": "1 suất",
+        "grams": 408
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "out",
+    "prepMinutes": 0,
+    "priceVnd": 35000,
+    "priceNote": "Ước tính giá quán phổ thông, dao động theo nơi bán",
+    "assumptions": "Suất cơm chay ~410 g: 200 g cơm, 80 g đậu phụ rán kho với 30 g nấm hương, nước tương, 80 g bắp cải luộc. Không dùng nước mắm.",
+    "recipe": [
+      {
+        "ingredient": "rice-white-cooked",
+        "grams": 200
+      },
+      {
+        "ingredient": "tofu-fried",
+        "grams": 80
+      },
+      {
+        "ingredient": "shiitake-cooked",
+        "grams": 30
+      },
+      {
+        "ingredient": "soy-sauce",
+        "grams": 10
+      },
+      {
+        "ingredient": "sugar",
+        "grams": 3
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 5
+      },
+      {
+        "ingredient": "cabbage-boiled",
+        "grams": 80
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "thit-kho-trung",
+    "nameVi": "Thịt kho trứng",
+    "aliases": [
+      "thit kho trung",
+      "thịt kho tàu",
+      "thịt kho hột vịt",
+      "thịt kho"
+    ],
+    "category": "thit",
+    "servings": [
+      {
+        "label": "1 phần",
+        "grams": 200
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "home",
+    "prepMinutes": 20,
+    "priceVnd": 25000,
+    "priceNote": "Ước tính chi phí nguyên liệu nấu tại nhà",
+    "prepSteps": [
+      "Thái thịt miếng vuông, ướp nước mắm, đường, hành tím 30 phút.",
+      "Luộc trứng, bóc vỏ.",
+      "Thắng đường làm màu, cho thịt vào đảo săn.",
+      "Đổ nước dừa ngập thịt, kho lửa nhỏ 60–90 phút.",
+      "Cho trứng vào kho thêm 15 phút đến khi nước sánh."
+    ],
+    "assumptions": "Phần ăn ~200 g: 100 g thịt nạc vai kho (đã chín), 1 quả trứng, nước dừa, nước mắm, đường; dùng ba chỉ sẽ béo hơn đáng kể.",
+    "recipe": [
+      {
+        "ingredient": "pork-shoulder-cooked",
+        "grams": 100
+      },
+      {
+        "ingredient": "egg-boiled",
+        "grams": 50
+      },
+      {
+        "ingredient": "coconut-water",
+        "grams": 30
+      },
+      {
+        "ingredient": "fish-sauce",
+        "grams": 10
+      },
+      {
+        "ingredient": "sugar",
+        "grams": 5
+      },
+      {
+        "ingredient": "shallot",
+        "grams": 5
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "ca-kho-to",
+    "nameVi": "Cá kho tộ",
+    "aliases": [
+      "ca kho to",
+      "cá kho",
+      "cá basa kho",
+      "cá kho tiêu"
+    ],
+    "category": "ca_hai_san",
+    "servings": [
+      {
+        "label": "1 phần",
+        "grams": 172
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "home",
+    "prepMinutes": 15,
+    "priceVnd": 30000,
+    "priceNote": "Ước tính chi phí nguyên liệu nấu tại nhà",
+    "prepSteps": [
+      "Ướp cá với nước mắm, đường, hành tím, tiêu 20 phút.",
+      "Phi hành với dầu trong nồi đất, xếp cá vào.",
+      "Thêm nước dừa, kho lửa nhỏ 30–40 phút, trở mặt cá một lần.",
+      "Rắc tiêu, ớt khi nước sệt lại."
+    ],
+    "assumptions": "Phần ăn ~170 g: 120 g cá kho chín (tính như cá basa, số liệu gần đúng), nước mắm, đường, 5 g dầu, hành, ớt, nước dừa.",
+    "recipe": [
+      {
+        "ingredient": "catfish-cooked",
+        "grams": 120
+      },
+      {
+        "ingredient": "fish-sauce",
+        "grams": 12
+      },
+      {
+        "ingredient": "sugar",
+        "grams": 8
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 5
+      },
+      {
+        "ingredient": "shallot",
+        "grams": 5
+      },
+      {
+        "ingredient": "chili",
+        "grams": 2
+      },
+      {
+        "ingredient": "coconut-water",
+        "grams": 20
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "ga-luoc",
+    "nameVi": "Gà luộc",
+    "aliases": [
+      "ga luoc",
+      "gà ta luộc",
+      "thịt gà luộc"
+    ],
+    "category": "thit",
+    "servings": [
+      {
+        "label": "1 đĩa",
+        "grams": 154
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "home",
+    "prepMinutes": 10,
+    "priceVnd": 35000,
+    "priceNote": "Ước tính chi phí nguyên liệu nấu tại nhà",
+    "prepSteps": [
+      "Rửa gà, xát muối, cho vào nồi nước lạnh với gừng, hành.",
+      "Đun sôi rồi hạ lửa liu riu 20–25 phút.",
+      "Ngâm gà vào nước lạnh cho da giòn, chặt miếng.",
+      "Chấm muối tiêu chanh."
+    ],
+    "assumptions": "Đĩa 150 g thịt gà luộc cả da (phần ăn được), chấm muối tiêu chanh.",
+    "recipe": [
+      {
+        "ingredient": "chicken-skin-on-cooked",
+        "grams": 150
+      },
+      {
+        "ingredient": "lime-juice",
+        "grams": 3
+      },
+      {
+        "ingredient": "salt",
+        "grams": 1
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "uc-ga-ap-chao",
+    "nameVi": "Ức gà áp chảo",
+    "aliases": [
+      "uc ga ap chao",
+      "ức gà nướng",
+      "ức gà chiên",
+      "lườn gà áp chảo"
+    ],
+    "category": "thit",
+    "servings": [
+      {
+        "label": "1 miếng",
+        "grams": 163
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "home",
+    "prepMinutes": 15,
+    "priceVnd": 25000,
+    "priceNote": "Ước tính chi phí nguyên liệu nấu tại nhà",
+    "prepSteps": [
+      "Đập dẹt ức gà cho đều độ dày.",
+      "Ướp muối, tiêu, tỏi băm 15 phút.",
+      "Áp chảo nóng với chút dầu, mỗi mặt 5–6 phút.",
+      "Để nghỉ 3 phút rồi thái lát."
+    ],
+    "assumptions": "150 g ức gà chín (bỏ da) áp chảo với 7 g dầu, tỏi, muối.",
+    "recipe": [
+      {
+        "ingredient": "chicken-breast-cooked",
+        "grams": 150
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 7
+      },
+      {
+        "ingredient": "garlic",
+        "grams": 5
+      },
+      {
+        "ingredient": "salt",
+        "grams": 1
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "thit-luoc",
+    "nameVi": "Thịt heo luộc",
+    "aliases": [
+      "thit luoc",
+      "thịt lợn luộc",
+      "thịt luộc"
+    ],
+    "category": "thit",
+    "servings": [
+      {
+        "label": "1 đĩa",
+        "grams": 130
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "home",
+    "prepMinutes": 5,
+    "priceVnd": 25000,
+    "priceNote": "Ước tính chi phí nguyên liệu nấu tại nhà",
+    "prepSteps": [
+      "Rửa thịt, chần qua nước sôi rồi đổ nước.",
+      "Luộc với nước mới, chút muối, hành 25–30 phút đến khi chín.",
+      "Vớt ra ngâm nước lạnh, thái mỏng."
+    ],
+    "assumptions": "Đĩa 120 g thịt nạc vai luộc chín (số liệu nạc vai cả mỡ), chấm 10 g nước mắm. Dùng ba chỉ sẽ béo hơn nhiều.",
+    "recipe": [
+      {
+        "ingredient": "pork-shoulder-cooked",
+        "grams": 120
+      },
+      {
+        "ingredient": "fish-sauce",
+        "grams": 10
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "bo-luc-lac",
+    "nameVi": "Bò lúc lắc",
+    "aliases": [
+      "bo luc lac",
+      "bò lúc lắc khoai tây"
+    ],
+    "category": "thit",
+    "servings": [
+      {
+        "label": "1 đĩa",
+        "grams": 255
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "both",
+    "prepMinutes": 20,
+    "priceVnd": 65000,
+    "priceNote": "Ước tính chi phí nguyên liệu nấu tại nhà",
+    "prepSteps": [
+      "Thái bò hạt lựu lớn, ướp dầu hào, nước tương, đường, tỏi 20 phút.",
+      "Làm nóng chảo thật nóng với dầu, cho bò vào lắc đều 2–3 phút.",
+      "Cho hành tây vào đảo nhanh rồi tắt bếp.",
+      "Bày trên xà lách, cà chua."
+    ],
+    "assumptions": "Đĩa ~255 g: 120 g thịt bò nạc chín (~170 g sống) xào lửa lớn với 12 g dầu, hành tây, cà chua, dầu hào, xà lách; không tính khoai tây chiên, bơ.",
+    "recipe": [
+      {
+        "ingredient": "beef-lean-cooked",
+        "grams": 120
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 12
+      },
+      {
+        "ingredient": "onion",
+        "grams": 40
+      },
+      {
+        "ingredient": "tomato",
+        "grams": 30
+      },
+      {
+        "ingredient": "garlic",
+        "grams": 5
+      },
+      {
+        "ingredient": "oyster-sauce",
+        "grams": 10
+      },
+      {
+        "ingredient": "soy-sauce",
+        "grams": 5
+      },
+      {
+        "ingredient": "sugar",
+        "grams": 3
+      },
+      {
+        "ingredient": "lettuce",
+        "grams": 30
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "bo-kho",
+    "nameVi": "Bò kho",
+    "aliases": [
+      "bo kho",
+      "bò kho bánh mì"
+    ],
+    "category": "thit",
+    "servings": [
+      {
+        "label": "1 bát",
+        "grams": 321
+      }
+    ],
+    "mealTypes": [
+      "breakfast",
+      "lunch"
+    ],
+    "context": "both",
+    "prepMinutes": 30,
+    "priceVnd": 40000,
+    "priceNote": "Ước tính giá quán phổ thông, dao động theo nơi bán",
+    "assumptions": "Bát bò kho ~320 g: 100 g nạm bò chín, 50 g cà rốt, 150 ml nước kho, sả, 5 g dầu; không tính bánh mì hay bún ăn kèm.",
+    "recipe": [
+      {
+        "ingredient": "beef-brisket-cooked",
+        "grams": 100
+      },
+      {
+        "ingredient": "carrot-raw",
+        "grams": 50
+      },
+      {
+        "ingredient": "beef-broth",
+        "grams": 150
+      },
+      {
+        "ingredient": "lemongrass",
+        "grams": 5
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 5
+      },
+      {
+        "ingredient": "sugar",
+        "grams": 3
+      },
+      {
+        "ingredient": "fish-sauce",
+        "grams": 8
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "dau-phu-sot-ca-chua",
+    "nameVi": "Đậu phụ sốt cà chua",
+    "aliases": [
+      "dau phu sot ca chua",
+      "đậu hũ sốt cà",
+      "đậu sốt cà chua",
+      "đậu phụ sốt cà"
+    ],
+    "category": "dau_chay",
+    "servings": [
+      {
+        "label": "1 đĩa",
+        "grams": 273
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "home",
+    "prepMinutes": 20,
+    "priceVnd": 15000,
+    "priceNote": "Ước tính chi phí nguyên liệu nấu tại nhà",
+    "prepSteps": [
+      "Cắt đậu miếng vừa, rán vàng các mặt.",
+      "Phi hành, cho cà chua vào xào nhừ thành sốt.",
+      "Nêm nước tương, chút đường, cho đậu vào đun 5 phút.",
+      "Rắc hành lá."
+    ],
+    "assumptions": "Đĩa ~275 g: 150 g đậu phụ rán qua với 10 g dầu (tính dầu ngấm), 100 g cà chua, hành lá, nêm nước tương (món chay).",
+    "recipe": [
+      {
+        "ingredient": "tofu-firm",
+        "grams": 150
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 10
+      },
+      {
+        "ingredient": "tomato",
+        "grams": 100
+      },
+      {
+        "ingredient": "scallion",
+        "grams": 5
+      },
+      {
+        "ingredient": "soy-sauce",
+        "grams": 5
+      },
+      {
+        "ingredient": "sugar",
+        "grams": 3
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "dau-phu-chien",
+    "nameVi": "Đậu phụ chiên",
+    "aliases": [
+      "dau phu chien",
+      "đậu rán",
+      "đậu hũ chiên",
+      "đậu phụ rán"
+    ],
+    "category": "dau_chay",
+    "servings": [
+      {
+        "label": "1 đĩa",
+        "grams": 170
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "home",
+    "prepMinutes": 15,
+    "priceVnd": 12000,
+    "priceNote": "Ước tính chi phí nguyên liệu nấu tại nhà",
+    "prepSteps": [
+      "Cắt đậu miếng vừa, thấm khô.",
+      "Rán ngập dầu hoặc áp chảo đến khi vàng giòn các mặt.",
+      "Để ráo dầu, chấm nước tương."
+    ],
+    "assumptions": "Đĩa ~170 g: 150 g đậu phụ tươi rán, tính 10 g dầu ngấm vào, chấm 10 g nước tương (món chay).",
+    "recipe": [
+      {
+        "ingredient": "tofu-firm",
+        "grams": 150
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 10
+      },
+      {
+        "ingredient": "soy-sauce",
+        "grams": 10
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "trung-chien",
+    "nameVi": "Trứng chiên",
+    "aliases": [
+      "trung chien",
+      "trứng rán",
+      "trứng chiên hành",
+      "trứng tráng"
+    ],
+    "category": "trung",
+    "servings": [
+      {
+        "label": "1 đĩa",
+        "grams": 116
+      }
+    ],
+    "mealTypes": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "context": "home",
+    "prepMinutes": 5,
+    "priceVnd": 8000,
+    "priceNote": "Ước tính chi phí nguyên liệu nấu tại nhà",
+    "prepSteps": [
+      "Đánh tan 2 quả trứng với hành lá, chút nước mắm.",
+      "Làm nóng chảo với dầu, đổ trứng vào.",
+      "Chiên lửa vừa đến khi vàng hai mặt."
+    ],
+    "assumptions": "2 quả trứng gà chiên với 8 g dầu, hành lá, chút nước mắm.",
+    "recipe": [
+      {
+        "ingredient": "egg-whole-raw",
+        "grams": 100
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 8
+      },
+      {
+        "ingredient": "scallion",
+        "grams": 5
+      },
+      {
+        "ingredient": "fish-sauce",
+        "grams": 3
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "trung-luoc",
+    "nameVi": "Trứng gà luộc",
+    "aliases": [
+      "trung luoc",
+      "trứng luộc",
+      "hột gà luộc"
+    ],
+    "category": "trung",
+    "servings": [
+      {
+        "label": "1 quả",
+        "grams": 50
+      },
+      {
+        "label": "1 phần 2 quả",
+        "grams": 100
+      }
+    ],
+    "mealTypes": [
+      "breakfast",
+      "snack"
+    ],
+    "context": "home",
+    "prepMinutes": 10,
+    "priceVnd": 3500,
+    "priceNote": "Ước tính chi phí nguyên liệu nấu tại nhà",
+    "prepSteps": [
+      "Cho trứng vào nồi nước lạnh, đun sôi.",
+      "Luộc thêm 8–10 phút (lòng đỏ chín) hoặc 6 phút (lòng đào).",
+      "Ngâm nước lạnh rồi bóc vỏ."
+    ],
+    "assumptions": "1 quả trứng gà cỡ vừa ~50 g phần ăn được.",
+    "recipe": [
+      {
+        "ingredient": "egg-boiled",
+        "grams": 50
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "tom-rang",
+    "nameVi": "Tôm rang",
+    "aliases": [
+      "tom rang",
+      "tôm rim",
+      "tôm rang mặn ngọt",
+      "tôm rang thịt"
+    ],
+    "category": "ca_hai_san",
+    "servings": [
+      {
+        "label": "1 đĩa",
+        "grams": 151
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "home",
+    "prepMinutes": 15,
+    "priceVnd": 45000,
+    "priceNote": "Ước tính chi phí nguyên liệu nấu tại nhà",
+    "prepSteps": [
+      "Rửa tôm, cắt râu, để ráo.",
+      "Phi hành tím với dầu, cho tôm vào đảo đến khi đỏ.",
+      "Nêm nước mắm, đường, rim lửa nhỏ đến khi khô sệt.",
+      "Rắc hành lá, tiêu."
+    ],
+    "assumptions": "Đĩa ~150 g: 120 g thịt tôm chín (phần ăn được), rang với 10 g dầu, nước mắm, đường, hành.",
+    "recipe": [
+      {
+        "ingredient": "shrimp-cooked",
+        "grams": 120
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 10
+      },
+      {
+        "ingredient": "fish-sauce",
+        "grams": 8
+      },
+      {
+        "ingredient": "sugar",
+        "grams": 5
+      },
+      {
+        "ingredient": "shallot",
+        "grams": 5
+      },
+      {
+        "ingredient": "scallion",
+        "grams": 3
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "muc-xao",
+    "nameVi": "Mực xào",
+    "aliases": [
+      "muc xao",
+      "mực xào hành",
+      "mực xào cần tỏi",
+      "mực xào chua ngọt"
+    ],
+    "category": "ca_hai_san",
+    "servings": [
+      {
+        "label": "1 đĩa",
+        "grams": 240
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "home",
+    "prepMinutes": 20,
+    "priceVnd": 50000,
+    "priceNote": "Ước tính chi phí nguyên liệu nấu tại nhà",
+    "prepSteps": [
+      "Làm sạch mực, khứa vảy rồng, cắt miếng.",
+      "Chần mực qua nước sôi 10 giây, để ráo.",
+      "Phi tỏi, xào hành tây, cà chua.",
+      "Cho mực vào đảo nhanh lửa lớn 1–2 phút, nêm dầu hào, tắt bếp."
+    ],
+    "assumptions": "Đĩa ~240 g: 150 g mực tính theo khối lượng sống đã làm sạch, xào với 10 g dầu, hành tây, cà chua, dầu hào. Mực co lại khi xào nên đĩa thực tế nhẹ hơn.",
+    "recipe": [
+      {
+        "ingredient": "squid-raw",
+        "grams": 150
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 10
+      },
+      {
+        "ingredient": "onion",
+        "grams": 30
+      },
+      {
+        "ingredient": "tomato",
+        "grams": 30
+      },
+      {
+        "ingredient": "garlic",
+        "grams": 5
+      },
+      {
+        "ingredient": "oyster-sauce",
+        "grams": 10
+      },
+      {
+        "ingredient": "scallion",
+        "grams": 5
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "ca-hoi-ap-chao",
+    "nameVi": "Cá hồi áp chảo",
+    "aliases": [
+      "ca hoi ap chao",
+      "cá hồi chiên",
+      "cá hồi nướng"
+    ],
+    "category": "ca_hai_san",
+    "servings": [
+      {
+        "label": "1 miếng",
+        "grams": 164
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "home",
+    "prepMinutes": 15,
+    "priceVnd": 90000,
+    "priceNote": "Ước tính chi phí nguyên liệu nấu tại nhà",
+    "prepSteps": [
+      "Thấm khô cá, ướp muối, tiêu 10 phút.",
+      "Áp chảo mặt da xuống trước 4 phút lửa vừa.",
+      "Lật mặt, thêm tỏi, áp thêm 2–3 phút.",
+      "Vắt chanh khi ăn."
+    ],
+    "assumptions": "150 g cá hồi nuôi đã chín (~180 g sống), áp chảo 5 g dầu, tỏi, chanh, muối.",
+    "recipe": [
+      {
+        "ingredient": "salmon-cooked",
+        "grams": 150
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 5
+      },
+      {
+        "ingredient": "garlic",
+        "grams": 3
+      },
+      {
+        "ingredient": "lime-juice",
+        "grams": 5
+      },
+      {
+        "ingredient": "salt",
+        "grams": 1
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "ca-ro-phi-chien",
+    "nameVi": "Cá rô phi chiên",
+    "aliases": [
+      "ca ro phi chien",
+      "cá chiên",
+      "cá rán",
+      "cá diêu hồng chiên"
+    ],
+    "category": "ca_hai_san",
+    "servings": [
+      {
+        "label": "1 phần",
+        "grams": 167
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "home",
+    "prepMinutes": 20,
+    "priceVnd": 30000,
+    "priceNote": "Ước tính chi phí nguyên liệu nấu tại nhà",
+    "prepSteps": [
+      "Làm sạch cá, khứa vài đường, thấm khô.",
+      "Chiên ngập dầu lửa vừa đến khi vàng giòn hai mặt.",
+      "Để ráo dầu, ăn kèm nước mắm."
+    ],
+    "assumptions": "Phần 150 g thịt cá chín (phần ăn được), tính 12 g dầu ngấm khi chiên, chấm 5 g nước mắm.",
+    "recipe": [
+      {
+        "ingredient": "tilapia-cooked",
+        "grams": 150
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 12
+      },
+      {
+        "ingredient": "fish-sauce",
+        "grams": 5
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "ca-thu-sot-ca-chua",
+    "nameVi": "Cá thu sốt cà chua",
+    "aliases": [
+      "ca thu sot ca",
+      "cá sốt cà chua",
+      "cá thu sốt cà"
+    ],
+    "category": "ca_hai_san",
+    "servings": [
+      {
+        "label": "1 phần",
+        "grams": 203
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "home",
+    "prepMinutes": 20,
+    "priceVnd": 40000,
+    "priceNote": "Ước tính chi phí nguyên liệu nấu tại nhà",
+    "prepSteps": [
+      "Chiên sơ khúc cá thu cho săn.",
+      "Phi hành, xào cà chua nhừ, nêm nước mắm, đường.",
+      "Cho cá vào rim với sốt 10 phút.",
+      "Rắc hành lá."
+    ],
+    "assumptions": "Phần ~200 g: 120 g cá thu chín, chiên sơ với 8 g dầu, 60 g cà chua làm sốt, nước mắm, đường.",
+    "recipe": [
+      {
+        "ingredient": "mackerel-cooked",
+        "grams": 120
+      },
+      {
+        "ingredient": "tomato",
+        "grams": 60
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 8
+      },
+      {
+        "ingredient": "fish-sauce",
+        "grams": 6
+      },
+      {
+        "ingredient": "sugar",
+        "grams": 3
+      },
+      {
+        "ingredient": "scallion",
+        "grams": 3
+      },
+      {
+        "ingredient": "shallot",
+        "grams": 3
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "ga-kho-gung",
+    "nameVi": "Gà kho gừng",
+    "aliases": [
+      "ga kho gung",
+      "gà kho",
+      "gà rim gừng"
+    ],
+    "category": "thit",
+    "servings": [
+      {
+        "label": "1 phần",
+        "grams": 155
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "home",
+    "prepMinutes": 20,
+    "priceVnd": 30000,
+    "priceNote": "Ước tính chi phí nguyên liệu nấu tại nhà",
+    "prepSteps": [
+      "Chặt gà miếng vừa, ướp nước mắm, đường, hành, gừng 20 phút.",
+      "Phi gừng, hành với dầu, cho gà vào đảo săn.",
+      "Thêm chút nước, kho lửa nhỏ 20 phút đến khi sệt."
+    ],
+    "assumptions": "Phần ~155 g: 120 g thịt đùi gà chín bỏ da, gừng, nước mắm, đường, 5 g dầu.",
+    "recipe": [
+      {
+        "ingredient": "chicken-thigh-cooked",
+        "grams": 120
+      },
+      {
+        "ingredient": "ginger",
+        "grams": 10
+      },
+      {
+        "ingredient": "fish-sauce",
+        "grams": 10
+      },
+      {
+        "ingredient": "sugar",
+        "grams": 5
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 5
+      },
+      {
+        "ingredient": "shallot",
+        "grams": 5
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "goi-cuon",
+    "nameVi": "Gỏi cuốn tôm thịt",
+    "aliases": [
+      "goi cuon",
+      "nem cuốn",
+      "cuốn tôm thịt",
+      "gỏi cuốn"
+    ],
+    "category": "an_vat",
+    "servings": [
+      {
+        "label": "1 phần",
+        "grams": 195
+      },
+      {
+        "label": "1 cuốn",
+        "grams": 98
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "snack"
+    ],
+    "context": "both",
+    "prepMinutes": 25,
+    "priceVnd": 20000,
+    "priceNote": "Ước tính giá quán phổ thông, dao động theo nơi bán",
+    "prepSteps": [
+      "Luộc thịt, luộc tôm rồi bóc vỏ chẻ đôi.",
+      "Nhúng bánh tráng qua nước cho mềm.",
+      "Xếp rau, bún, thịt, tôm lên bánh rồi cuộn chặt.",
+      "Pha tương đen với chút nước, đậu phộng giã để chấm."
+    ],
+    "assumptions": "Phần 2 cuốn ~195 g: 2 lá bánh tráng (20 g khô), 60 g bún, 30 g tôm, 30 g thịt nạc luộc, rau sống, chấm tương đen pha đậu phộng.",
+    "recipe": [
+      {
+        "ingredient": "rice-paper-dry",
+        "grams": 20
+      },
+      {
+        "ingredient": "rice-noodles-cooked",
+        "grams": 60
+      },
+      {
+        "ingredient": "shrimp-cooked",
+        "grams": 30
+      },
+      {
+        "ingredient": "pork-lean-cooked",
+        "grams": 30
+      },
+      {
+        "ingredient": "lettuce",
+        "grams": 20
+      },
+      {
+        "ingredient": "herbs-coriander",
+        "grams": 5
+      },
+      {
+        "ingredient": "hoisin-sauce",
+        "grams": 15
+      },
+      {
+        "ingredient": "peanuts-roasted",
+        "grams": 5
+      },
+      {
+        "ingredient": "water",
+        "grams": 10
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "cha-gio",
+    "nameVi": "Chả giò (nem rán)",
+    "aliases": [
+      "cha gio",
+      "nem rán",
+      "nem ran",
+      "chả giò chiên"
+    ],
+    "category": "an_vat",
+    "servings": [
+      {
+        "label": "1 phần",
+        "grams": 140
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner",
+      "snack"
+    ],
+    "context": "both",
+    "prepMinutes": 40,
+    "priceVnd": 30000,
+    "priceNote": "Ước tính giá quán phổ thông, dao động theo nơi bán",
+    "prepSteps": [
+      "Trộn thịt băm với miến ngâm, mộc nhĩ, cà rốt, hành, trứng; nêm nước mắm, tiêu.",
+      "Cuốn nhân trong bánh tráng thật chặt.",
+      "Chiên ngập dầu lửa vừa đến khi vàng giòn.",
+      "Ăn kèm rau sống và nước mắm chua ngọt."
+    ],
+    "assumptions": "Phần 3 cuốn ~140 g: vỏ bánh tráng 15 g, nhân 40 g thịt băm, miến, mộc nhĩ, cà rốt, trứng; 12 g dầu ngấm khi chiên; nước chấm và rau sống.",
+    "recipe": [
+      {
+        "ingredient": "rice-paper-dry",
+        "grams": 15
+      },
+      {
+        "ingredient": "pork-ground-cooked",
+        "grams": 40
+      },
+      {
+        "ingredient": "glass-noodles-dry",
+        "grams": 5
+      },
+      {
+        "ingredient": "wood-ear-dried",
+        "grams": 2
+      },
+      {
+        "ingredient": "carrot-raw",
+        "grams": 10
+      },
+      {
+        "ingredient": "egg-whole-raw",
+        "grams": 5
+      },
+      {
+        "ingredient": "shallot",
+        "grams": 3
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 12
+      },
+      {
+        "ingredient": "fish-sauce",
+        "grams": 5
+      },
+      {
+        "ingredient": "sugar",
+        "grams": 5
+      },
+      {
+        "ingredient": "water",
+        "grams": 20
+      },
+      {
+        "ingredient": "lettuce",
+        "grams": 15
+      },
+      {
+        "ingredient": "herbs-coriander",
+        "grams": 3
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "canh-chua-ca",
+    "nameVi": "Canh chua cá",
+    "aliases": [
+      "canh chua",
+      "canh chua cá lóc",
+      "canh chua cá basa"
+    ],
+    "category": "ca_hai_san",
+    "servings": [
+      {
+        "label": "1 bát lớn",
+        "grams": 404
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "home",
+    "prepMinutes": 25,
+    "priceVnd": 20000,
+    "priceNote": "Ước tính chi phí nguyên liệu nấu tại nhà",
+    "prepSteps": [
+      "Dầm me với nước ấm, lọc lấy nước chua.",
+      "Đun sôi nước, cho cá vào nấu chín, hớt bọt.",
+      "Cho dứa, cà chua, nước me; nêm nước mắm, đường.",
+      "Thêm giá, rau thơm rồi tắt bếp, rắc tỏi phi."
+    ],
+    "assumptions": "Bát canh ~400 g: 250 ml nước dùng cá, 50 g cá chín (tính như cá basa), cà chua, dứa, giá, me, đường, nước mắm, tỏi phi 2 g dầu; không tính bạc hà, đậu bắp.",
+    "recipe": [
+      {
+        "ingredient": "fish-broth",
+        "grams": 250
+      },
+      {
+        "ingredient": "catfish-cooked",
+        "grams": 50
+      },
+      {
+        "ingredient": "tomato",
+        "grams": 30
+      },
+      {
+        "ingredient": "pineapple",
+        "grams": 25
+      },
+      {
+        "ingredient": "mung-bean-sprouts",
+        "grams": 25
+      },
+      {
+        "ingredient": "tamarind",
+        "grams": 8
+      },
+      {
+        "ingredient": "sugar",
+        "grams": 5
+      },
+      {
+        "ingredient": "fish-sauce",
+        "grams": 6
+      },
+      {
+        "ingredient": "herbs-coriander",
+        "grams": 3
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 2
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "canh-rau-muong",
+    "nameVi": "Canh rau muống",
+    "aliases": [
+      "canh rau muong",
+      "nước rau muống",
+      "rau muống luộc chấm"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 bát",
+        "grams": 304
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "home",
+    "prepMinutes": 10,
+    "priceVnd": 5000,
+    "priceNote": "Ước tính chi phí nguyên liệu nấu tại nhà",
+    "prepSteps": [
+      "Nhặt rau muống, rửa sạch.",
+      "Đun sôi nước với chút muối, cho rau vào luộc 2–3 phút.",
+      "Vớt rau ra đĩa, nước luộc vắt chanh làm canh."
+    ],
+    "assumptions": "Bát ~300 g: 80 g rau muống luộc và nước luộc, vắt chanh, chút muối (món chay).",
+    "recipe": [
+      {
+        "ingredient": "morning-glory-boiled",
+        "grams": 80
+      },
+      {
+        "ingredient": "water",
+        "grams": 220
+      },
+      {
+        "ingredient": "lime-juice",
+        "grams": 3
+      },
+      {
+        "ingredient": "salt",
+        "grams": 1
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "canh-bi-dao-thit-bam",
+    "nameVi": "Canh bí đao thịt băm",
+    "aliases": [
+      "canh bi dao",
+      "canh bí xanh",
+      "canh bí",
+      "canh bí đao"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 bát",
+        "grams": 358
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "home",
+    "prepMinutes": 15,
+    "priceVnd": 12000,
+    "priceNote": "Ước tính chi phí nguyên liệu nấu tại nhà",
+    "prepSteps": [
+      "Gọt bí, thái miếng.",
+      "Xào sơ thịt băm với hành tím.",
+      "Cho nước vào đun sôi, thả bí vào nấu 5–7 phút.",
+      "Nêm nước mắm, rắc hành lá."
+    ],
+    "assumptions": "Bát ~360 g: 120 g bí xanh, 30 g thịt băm, 200 ml nước, nước mắm, hành lá.",
+    "recipe": [
+      {
+        "ingredient": "waxgourd-boiled",
+        "grams": 120
+      },
+      {
+        "ingredient": "pork-ground-cooked",
+        "grams": 30
+      },
+      {
+        "ingredient": "water",
+        "grams": 200
+      },
+      {
+        "ingredient": "fish-sauce",
+        "grams": 5
+      },
+      {
+        "ingredient": "scallion",
+        "grams": 3
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "canh-bi-do-thit-bam",
+    "nameVi": "Canh bí đỏ thịt băm",
+    "aliases": [
+      "canh bi do",
+      "canh bí ngô",
+      "canh bí đỏ"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 bát",
+        "grams": 358
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "home",
+    "prepMinutes": 15,
+    "priceVnd": 12000,
+    "priceNote": "Ước tính chi phí nguyên liệu nấu tại nhà",
+    "prepSteps": [
+      "Gọt bí đỏ, thái miếng vừa.",
+      "Xào thịt băm cho săn, thêm nước đun sôi.",
+      "Cho bí vào nấu 10 phút đến khi mềm.",
+      "Nêm nước mắm, rắc hành lá."
+    ],
+    "assumptions": "Bát ~360 g: 120 g bí đỏ, 30 g thịt băm, 200 ml nước, nước mắm, hành lá.",
+    "recipe": [
+      {
+        "ingredient": "pumpkin-boiled",
+        "grams": 120
+      },
+      {
+        "ingredient": "pork-ground-cooked",
+        "grams": 30
+      },
+      {
+        "ingredient": "water",
+        "grams": 200
+      },
+      {
+        "ingredient": "fish-sauce",
+        "grams": 5
+      },
+      {
+        "ingredient": "scallion",
+        "grams": 3
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "canh-cai-thit-bam",
+    "nameVi": "Canh cải thịt băm",
+    "aliases": [
+      "canh cai",
+      "canh cải xanh",
+      "canh cải bẹ"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 bát",
+        "grams": 340
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "home",
+    "prepMinutes": 15,
+    "priceVnd": 12000,
+    "priceNote": "Ước tính chi phí nguyên liệu nấu tại nhà",
+    "prepSteps": [
+      "Rửa cải, cắt khúc.",
+      "Xào thịt băm với hành, thêm nước đun sôi.",
+      "Cho cải và gừng đập dập vào nấu 3–4 phút.",
+      "Nêm nước mắm."
+    ],
+    "assumptions": "Bát ~340 g: 100 g cải xanh, 30 g thịt băm, 200 ml nước, gừng, nước mắm.",
+    "recipe": [
+      {
+        "ingredient": "mustard-greens-boiled",
+        "grams": 100
+      },
+      {
+        "ingredient": "pork-ground-cooked",
+        "grams": 30
+      },
+      {
+        "ingredient": "water",
+        "grams": 200
+      },
+      {
+        "ingredient": "fish-sauce",
+        "grams": 5
+      },
+      {
+        "ingredient": "ginger",
+        "grams": 2
+      },
+      {
+        "ingredient": "scallion",
+        "grams": 3
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "canh-dau-hu-ca-chua",
+    "nameVi": "Canh đậu hũ cà chua",
+    "aliases": [
+      "canh dau hu",
+      "canh đậu phụ",
+      "canh đậu phụ cà chua",
+      "canh chay"
+    ],
+    "category": "dau_chay",
+    "servings": [
+      {
+        "label": "1 bát",
+        "grams": 404
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "home",
+    "prepMinutes": 15,
+    "priceVnd": 10000,
+    "priceNote": "Ước tính chi phí nguyên liệu nấu tại nhà",
+    "prepSteps": [
+      "Cắt đậu miếng vuông, cà chua múi cau.",
+      "Phi hành với chút dầu, xào cà chua mềm.",
+      "Thêm nước đun sôi, cho đậu vào nấu 5 phút.",
+      "Nêm muối, nước tương, rắc hành lá."
+    ],
+    "assumptions": "Bát ~400 g: 100 g đậu phụ, 40 g cà chua xào với 3 g dầu, 250 ml nước, nêm muối và nước tương (món chay).",
+    "recipe": [
+      {
+        "ingredient": "tofu-firm",
+        "grams": 100
+      },
+      {
+        "ingredient": "tomato",
+        "grams": 40
+      },
+      {
+        "ingredient": "scallion",
+        "grams": 5
+      },
+      {
+        "ingredient": "water",
+        "grams": 250
+      },
+      {
+        "ingredient": "salt",
+        "grams": 1
+      },
+      {
+        "ingredient": "soy-sauce",
+        "grams": 5
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 3
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "rau-muong-xao-toi",
+    "nameVi": "Rau muống xào tỏi",
+    "aliases": [
+      "rau muong xao toi",
+      "rau muống xào",
+      "rau xào tỏi"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 đĩa",
+        "grams": 224
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "both",
+    "prepMinutes": 10,
+    "priceVnd": 12000,
+    "priceNote": "Ước tính chi phí nguyên liệu nấu tại nhà",
+    "prepSteps": [
+      "Nhặt rau muống, rửa, để ráo; chần nhanh qua nước sôi nếu thích giòn xanh.",
+      "Phi thơm tỏi với dầu.",
+      "Cho rau vào đảo lửa lớn 2–3 phút, nêm muối.",
+      "Rắc thêm tỏi phi rồi tắt bếp."
+    ],
+    "assumptions": "Đĩa từ 200 g rau muống sống, xào với 12 g dầu, 10 g tỏi, muối (món chay). Rau ngót nước khi xào nên đĩa thực tế nhẹ hơn.",
+    "recipe": [
+      {
+        "ingredient": "morning-glory-raw",
+        "grams": 200
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 12
+      },
+      {
+        "ingredient": "garlic",
+        "grams": 10
+      },
+      {
+        "ingredient": "salt",
+        "grams": 1.5
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "bong-cai-xao-toi",
+    "nameVi": "Bông cải xanh xào tỏi",
+    "aliases": [
+      "bong cai xao",
+      "súp lơ xào tỏi",
+      "sup lo xao"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 đĩa",
+        "grams": 164
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "home",
+    "prepMinutes": 10,
+    "priceVnd": 15000,
+    "priceNote": "Ước tính chi phí nguyên liệu nấu tại nhà",
+    "prepSteps": [
+      "Cắt bông cải thành nhánh nhỏ, chần 1 phút.",
+      "Phi tỏi với dầu, cho bông cải vào xào nhanh.",
+      "Nêm muối, tắt bếp khi còn xanh giòn."
+    ],
+    "assumptions": "Đĩa ~165 g: 150 g bông cải chần chín, xào 8 g dầu, tỏi, muối (món chay).",
+    "recipe": [
+      {
+        "ingredient": "broccoli-boiled",
+        "grams": 150
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 8
+      },
+      {
+        "ingredient": "garlic",
+        "grams": 5
+      },
+      {
+        "ingredient": "salt",
+        "grams": 1
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "salad-uc-ga",
+    "nameVi": "Salad ức gà",
+    "aliases": [
+      "salad uc ga",
+      "salad gà",
+      "gỏi gà"
+    ],
+    "category": "rau_cu",
+    "servings": [
+      {
+        "label": "1 đĩa",
+        "grams": 298
+      }
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "context": "home",
+    "prepMinutes": 15,
+    "priceVnd": 30000,
+    "priceNote": "Ước tính chi phí nguyên liệu nấu tại nhà",
+    "prepSteps": [
+      "Luộc hoặc áp chảo ức gà, để nguội rồi xé/thái.",
+      "Rửa, cắt rau củ.",
+      "Trộn dầu, nước cốt chanh, muối làm sốt.",
+      "Trộn đều tất cả ngay trước khi ăn."
+    ],
+    "assumptions": "Đĩa ~300 g: 120 g ức gà chín, xà lách, cà chua, dưa leo, sốt dầu ăn + chanh + muối.",
+    "recipe": [
+      {
+        "ingredient": "chicken-breast-cooked",
+        "grams": 120
+      },
+      {
+        "ingredient": "lettuce",
+        "grams": 60
+      },
+      {
+        "ingredient": "tomato",
+        "grams": 50
+      },
+      {
+        "ingredient": "cucumber",
+        "grams": 50
+      },
+      {
+        "ingredient": "vegetable-oil",
+        "grams": 7
+      },
+      {
+        "ingredient": "lime-juice",
+        "grams": 10
+      },
+      {
+        "ingredient": "salt",
+        "grams": 1
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "khoai-lang-luoc",
+    "nameVi": "Khoai lang luộc",
+    "aliases": [
+      "khoai lang",
+      "khoai lang luoc",
+      "khoai lang hấp"
+    ],
+    "category": "an_vat",
+    "servings": [
+      {
+        "label": "1 củ",
+        "grams": 150
+      }
+    ],
+    "mealTypes": [
+      "breakfast",
+      "snack"
+    ],
+    "context": "both",
+    "prepMinutes": 5,
+    "priceVnd": 7000,
+    "priceNote": "Ước tính chi phí nguyên liệu nấu tại nhà",
+    "prepSteps": [
+      "Rửa sạch khoai.",
+      "Luộc hoặc hấp 20–25 phút đến khi xiên que thấy mềm."
+    ],
+    "assumptions": "1 củ khoai lang vừa ~150 g phần ăn được, luộc hoặc hấp.",
+    "recipe": [
+      {
+        "ingredient": "sweet-potato-boiled",
+        "grams": 150
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "bap-luoc",
+    "nameVi": "Bắp luộc",
+    "aliases": [
+      "bắp",
+      "ngô luộc",
+      "bap luoc",
+      "ngô"
+    ],
+    "category": "an_vat",
+    "servings": [
+      {
+        "label": "1 bắp",
+        "grams": 120
+      }
+    ],
+    "mealTypes": [
+      "breakfast",
+      "snack"
+    ],
+    "context": "both",
+    "prepMinutes": 5,
+    "priceVnd": 10000,
+    "priceNote": "Ước tính giá quán phổ thông, dao động theo nơi bán",
+    "assumptions": "1 bắp ngô ngọt luộc ~120 g phần hạt ăn được.",
+    "recipe": [
+      {
+        "ingredient": "corn-sweet-boiled",
+        "grams": 120
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "yen-mach-sua-chuoi",
+    "nameVi": "Yến mạch sữa chuối",
+    "aliases": [
+      "yen mach",
+      "cháo yến mạch",
+      "oatmeal",
+      "yến mạch sữa"
+    ],
+    "category": "banh_xoi_chao",
+    "servings": [
+      {
+        "label": "1 bát",
+        "grams": 326
+      }
+    ],
+    "mealTypes": [
+      "breakfast"
+    ],
+    "context": "home",
+    "prepMinutes": 5,
+    "priceVnd": 15000,
+    "priceNote": "Ước tính chi phí nguyên liệu nấu tại nhà",
+    "prepSteps": [
+      "Cho yến mạch và sữa vào nồi, đun lửa nhỏ 3–5 phút (hoặc ngâm qua đêm).",
+      "Thái chuối lên trên."
+    ],
+    "assumptions": "40 g yến mạch nấu/ngâm với 1 hộp sữa tươi 180 ml, thêm 1 quả chuối; không thêm đường.",
+    "recipe": [
+      {
+        "ingredient": "oats-dry",
+        "grams": 40
+      },
+      {
+        "ingredient": "milk-whole",
+        "grams": 186
+      },
+      {
+        "ingredient": "banana",
+        "grams": 100
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "sua-chua",
+    "nameVi": "Sữa chua có đường",
+    "aliases": [
+      "sữa chua",
+      "sua chua",
+      "da ua",
+      "sữa chua vinamilk"
+    ],
+    "category": "sua",
+    "servings": [
+      {
+        "label": "1 hộp",
+        "grams": 100
+      }
+    ],
+    "mealTypes": [
+      "breakfast",
+      "snack"
+    ],
+    "context": "both",
+    "prepMinutes": 0,
+    "priceVnd": 7000,
+    "priceNote": "Ước tính giá siêu thị, dao động theo hãng",
+    "assumptions": "Hộp sữa chua ăn 100 g: tính như 90 g sữa chua nguyên kem + 10 g đường. Xem nhãn hộp để chính xác hơn.",
+    "recipe": [
+      {
+        "ingredient": "yogurt-plain",
+        "grams": 90
+      },
+      {
+        "ingredient": "sugar",
+        "grams": 10
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "sinh-to-bo",
+    "nameVi": "Sinh tố bơ",
+    "aliases": [
+      "sinh to bo",
+      "bơ xay",
+      "sinh tố"
+    ],
+    "category": "do_uong",
+    "servings": [
+      {
+        "label": "1 ly",
+        "grams": 285
+      }
+    ],
+    "mealTypes": [
+      "snack"
+    ],
+    "context": "out",
+    "prepMinutes": 0,
+    "priceVnd": 30000,
+    "priceNote": "Ước tính giá quán phổ thông, dao động theo nơi bán",
+    "assumptions": "Ly ~285 g: 100 g bơ, 25 g sữa đặc, 60 ml sữa tươi, 100 g đá.",
+    "recipe": [
+      {
+        "ingredient": "avocado",
+        "grams": 100
+      },
+      {
+        "ingredient": "condensed-milk",
+        "grams": 25
+      },
+      {
+        "ingredient": "milk-whole",
+        "grams": 60
+      },
+      {
+        "ingredient": "water",
+        "grams": 100
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "nuoc-mia",
+    "nameVi": "Nước mía",
+    "aliases": [
+      "nuoc mia",
+      "nước mía tắc",
+      "nước mía sầu riêng"
+    ],
+    "category": "do_uong",
+    "servings": [
+      {
+        "label": "1 ly",
+        "grams": 330
+      }
+    ],
+    "mealTypes": [
+      "snack"
+    ],
+    "context": "out",
+    "prepMinutes": 0,
+    "priceVnd": 12000,
+    "priceNote": "Ước tính giá quán phổ thông, dao động theo nơi bán",
+    "assumptions": "USDA không có nước mía. Ước tính sơ bộ: ly 330 ml chứa khoảng 14% đường (tính như 45 g đường + 285 g nước, gồm cả đá); bỏ qua lượng nhỏ khoáng chất.",
+    "recipe": [
+      {
+        "ingredient": "sugar",
+        "grams": 45
+      },
+      {
+        "ingredient": "water",
+        "grams": 285
+      }
+    ],
+    "confidence": "rough_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "ca-phe-sua-da",
+    "nameVi": "Cà phê sữa đá",
+    "aliases": [
+      "ca phe sua da",
+      "cafe sữa",
+      "cà phê sữa",
+      "nâu đá",
+      "bạc xỉu"
+    ],
+    "category": "do_uong",
+    "servings": [
+      {
+        "label": "1 ly",
+        "grams": 205
+      }
+    ],
+    "mealTypes": [
+      "breakfast",
+      "snack"
+    ],
+    "context": "out",
+    "prepMinutes": 0,
+    "priceVnd": 25000,
+    "priceNote": "Ước tính giá quán phổ thông, dao động theo nơi bán",
+    "assumptions": "Ly ~205 g: 60 ml cà phê phin, 25 g sữa đặc (~1 muỗng canh đầy), 120 g đá.",
+    "recipe": [
+      {
+        "ingredient": "coffee-brewed",
+        "grams": 60
+      },
+      {
+        "ingredient": "condensed-milk",
+        "grams": 25
+      },
+      {
+        "ingredient": "water",
+        "grams": 120
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "ca-phe-den-da",
+    "nameVi": "Cà phê đen đá",
+    "aliases": [
+      "ca phe den",
+      "cafe đen",
+      "cà phê đen",
+      "đen đá"
+    ],
+    "category": "do_uong",
+    "servings": [
+      {
+        "label": "1 ly",
+        "grams": 190
+      }
+    ],
+    "mealTypes": [
+      "breakfast",
+      "snack"
+    ],
+    "context": "out",
+    "prepMinutes": 0,
+    "priceVnd": 20000,
+    "priceNote": "Ước tính giá quán phổ thông, dao động theo nơi bán",
+    "assumptions": "Ly ~190 g: 60 ml cà phê phin, 10 g đường, 120 g đá. Không đường thì gần 0 kcal.",
+    "recipe": [
+      {
+        "ingredient": "coffee-brewed",
+        "grams": 60
+      },
+      {
+        "ingredient": "sugar",
+        "grams": 10
+      },
+      {
+        "ingredient": "water",
+        "grams": 120
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "tra-sua",
+    "nameVi": "Trà sữa trân châu",
+    "aliases": [
+      "tra sua",
+      "trà sữa",
+      "milk tea",
+      "trà sữa trân châu đường đen"
+    ],
+    "category": "do_uong",
+    "servings": [
+      {
+        "label": "1 ly",
+        "grams": 350
+      }
+    ],
+    "mealTypes": [
+      "snack"
+    ],
+    "context": "out",
+    "prepMinutes": 0,
+    "priceVnd": 35000,
+    "priceNote": "Ước tính giá quán phổ thông, dao động theo nơi bán",
+    "assumptions": "Ly size M ~350 g: 250 ml trà, 20 g bột kem béo, 30 g đường/siro, trân châu từ 25 g bột năng khô (nở thêm ~25 g nước). Mức đường và topping thay đổi nhiều theo quán.",
+    "recipe": [
+      {
+        "ingredient": "tea-brewed",
+        "grams": 250
+      },
+      {
+        "ingredient": "creamer-powder",
+        "grams": 20
+      },
+      {
+        "ingredient": "sugar",
+        "grams": 30
+      },
+      {
+        "ingredient": "tapioca-pearls-dry",
+        "grams": 25
+      },
+      {
+        "ingredient": "water",
+        "grams": 25
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "che-dau-xanh",
+    "nameVi": "Chè đậu xanh",
+    "aliases": [
+      "che dau xanh",
+      "chè",
+      "chè đỗ xanh",
+      "chè đậu xanh nước cốt dừa"
+    ],
+    "category": "an_vat",
+    "servings": [
+      {
+        "label": "1 cốc",
+        "grams": 250
+      }
+    ],
+    "mealTypes": [
+      "snack"
+    ],
+    "context": "both",
+    "prepMinutes": 15,
+    "priceVnd": 15000,
+    "priceNote": "Ước tính giá quán phổ thông, dao động theo nơi bán",
+    "prepSteps": [
+      "Ngâm đậu xanh 2 giờ, nấu với nước đến khi nhừ.",
+      "Thêm đường, khuấy tan, nấu thêm 5 phút.",
+      "Múc ra cốc, chan nước cốt dừa, thêm đá nếu ăn lạnh."
+    ],
+    "assumptions": "Cốc ~250 g: 100 g đậu xanh chín, 25 g đường, 25 g nước cốt dừa, nước/đá.",
+    "recipe": [
+      {
+        "ingredient": "mung-beans-cooked",
+        "grams": 100
+      },
+      {
+        "ingredient": "sugar",
+        "grams": 25
+      },
+      {
+        "ingredient": "coconut-milk",
+        "grams": 25
+      },
+      {
+        "ingredient": "water",
+        "grams": 100
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "sua-dau-nanh-duong",
+    "nameVi": "Sữa đậu nành có đường",
+    "aliases": [
+      "sữa đậu nành",
+      "sua dau nanh",
+      "sữa đậu"
+    ],
+    "category": "do_uong",
+    "servings": [
+      {
+        "label": "1 ly",
+        "grams": 260
+      }
+    ],
+    "mealTypes": [
+      "breakfast",
+      "snack"
+    ],
+    "context": "out",
+    "prepMinutes": 0,
+    "priceVnd": 10000,
+    "priceNote": "Ước tính giá quán phổ thông, dao động theo nơi bán",
+    "assumptions": "Ly 250 ml sữa đậu nành kiểu bán rong/quán, thêm khoảng 10 g đường so với sữa đậu nguyên chất.",
+    "recipe": [
+      {
+        "ingredient": "soy-milk",
+        "grams": 250
+      },
+      {
+        "ingredient": "sugar",
+        "grams": 10
+      }
+    ],
+    "confidence": "recipe_estimate"
+  },
+  {
+    "kind": "dish",
+    "id": "whey-sua-tuoi",
+    "nameVi": "Whey pha sữa tươi tách béo",
+    "aliases": [
+      "whey shake",
+      "protein shake",
+      "sữa whey"
+    ],
+    "category": "sua",
+    "servings": [
+      {
+        "label": "1 ly",
+        "grams": 280
+      }
+    ],
+    "mealTypes": [
+      "snack",
+      "breakfast"
+    ],
+    "context": "home",
+    "prepMinutes": 2,
+    "priceVnd": 35000,
+    "priceNote": "Ước tính chi phí nguyên liệu nấu tại nhà",
+    "assumptions": "1 muỗng (30 g) bột whey pha với 250 ml sữa tách béo. Số liệu whey là trung bình chung, xem nhãn sản phẩm.",
+    "recipe": [
+      {
+        "ingredient": "whey-protein",
+        "grams": 30
+      },
+      {
+        "ingredient": "milk-skim",
+        "grams": 250
+      }
+    ],
+    "confidence": "recipe_estimate"
+  }
+]
