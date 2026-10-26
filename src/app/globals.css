@@ -17,8 +17,16 @@
   --chart: #15803d;
 }
 
+/* Theme follows the OS unless the user picked one: <html data-theme="light|dark">,
+   set by the inline script in app/layout.tsx and the ThemeToggle. The dark block is
+   repeated because a media query and an attribute selector can't share one rule. */
+:root {
+  color-scheme: light;
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --background: #0c0a09;
     --foreground: #f5f5f4;
     --card: #1c1917;
@@ -33,6 +41,23 @@
     --danger-soft: #450a0a;
     --chart: #16a34a;
   }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0c0a09;
+  --foreground: #f5f5f4;
+  --card: #1c1917;
+  --muted: #292524;
+  --muted-foreground: #a8a29e;
+  --border: #3a3532;
+  --primary: #4ade80;
+  --primary-foreground: #052e16;
+  --accent: #14532d;
+  --accent-foreground: #dcfce7;
+  --danger: #f87171;
+  --danger-soft: #450a0a;
+  --chart: #16a34a;
 }
 
 @theme inline {

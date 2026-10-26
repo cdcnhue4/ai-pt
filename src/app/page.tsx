@@ -1,3 +1,4 @@
+import { ThemeToggle } from "@/components/theme-toggle";
 import { ButtonLink } from "@/components/ui";
 
 const FEATURES = [
@@ -19,9 +20,12 @@ export default function Home() {
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center gap-12 px-4 py-16">
       <div className="space-y-6">
-        <p className="text-xl font-bold">
-          AI <span className="text-primary">PT</span>
-        </p>
+        <div className="flex items-center justify-between">
+          <p className="text-xl font-bold">
+            AI <span className="text-primary">PT</span>
+          </p>
+          <ThemeToggle />
+        </div>
         <h1 className="text-4xl leading-tight font-bold tracking-tight sm:text-5xl">
           Huấn luyện viên cá nhân AI, <span className="text-primary">miễn phí</span>.
         </h1>
