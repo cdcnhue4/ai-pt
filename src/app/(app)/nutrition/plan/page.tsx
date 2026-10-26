@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { kcalText, NutritionTabs, TargetBar, vndText } from "@/components/nutrition";
+import { kcalText, NutritionTabs, vndText } from "@/components/nutrition";
 import { ButtonLink, Card, cx, Skeleton } from "@/components/ui";
 import { requireOnboardedProfile } from "@/lib/auth";
 import { addDays, dayKey, shortDate } from "@/lib/dates";
@@ -67,12 +67,12 @@ async function MealPlan({ searchParams }: { searchParams: PageProps<"/nutrition/
                   href={`/nutrition/plan?date=${d}`}
                   aria-current={d === day ? "page" : undefined}
                   className={cx(
-                    "flex w-14 flex-col items-center rounded-xl border py-2 text-sm",
-                    d === day ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card hover:bg-muted",
+                    "flex w-14 flex-col items-center rounded-xl py-2 text-sm transition",
+                    d === day ? "bg-primary font-semibold text-primary-foreground" : "bg-muted hover:bg-border/60",
                   )}
                 >
-                  <span className="text-xs opacity-80">{d === today ? "Nay" : WEEKDAY[w]}</span>
-                  <span className="font-semibold">{shortDate(d)}</span>
+                  <span className="font-medium">{d === today ? "Nay" : WEEKDAY[w]}</span>
+                  <span className={cx("text-xs", d !== day && "text-muted-foreground")}>{shortDate(d)}</span>
                   <span className={cx("mt-1 size-1.5 rounded-full", planned.includes(d) ? (d === day ? "bg-primary-foreground" : "bg-primary") : "bg-transparent")} aria-hidden />
                   <span className="sr-only">{planned.includes(d) ? "đã có thực đơn" : "chưa có thực đơn"}</span>
                 </Link>
@@ -84,14 +84,29 @@ async function MealPlan({ searchParams }: { searchParams: PageProps<"/nutrition/
 
       {plan && plan.items.length > 0 ? (
         <>
-          <Card className="space-y-3">
-            <TargetBar label="Calo theo thực đơn" actual={totals.kcal} target={setup.targets.kcal} unit="kcal" />
-            <TargetBar label="Đạm theo thực đơn" actual={totals.protein} target={setup.targets.protein} unit="g" />
+          <Card className="space-y-3 p-4 shadow-xs">
+            <dl className="grid gap-3 sm:grid-cols-3">
+              <PlanStat label="Calo theo thực đơn" actual={totals.kcal} target={setup.targets.kcal} unit="kcal" />
+              <PlanStat label="Đạm theo thực đơn" actual={totals.protein} target={setup.targets.protein} unit="g" />
+              <div className="rounded-xl bg-muted/60 p-3">
+                <dt className="text-xs text-muted-foreground">Chi phí ước tính</dt>
+                <dd className="mt-0.5 font-semibold tabular-nums">{cost !== null ? `~${vndText(Math.round(cost / 1000) * 1000)}` : "Chưa rõ"}</dd>
+                <dd className={cx("text-xs", budget && cost !== null && cost > budget * 1.05 ? "font-semibold text-warning" : "text-muted-foreground")}>
+                  {budget ? `Ngân sách ${vndText(budget)}` : "Chưa đặt ngân sách"}
+                </dd>
+              </div>
+            </dl>
+            {plan.notes && (
+              <p className="flex items-start gap-2 border-t border-border pt-3 text-sm text-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="mt-0.5 shrink-0">
+                  <path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z" />
+                </svg>
+                <span>{plan.notes}</span>
+              </p>
+            )}
             <p className="text-xs text-muted-foreground">
-              {cost !== null && `Chi phí ước tính ~${vndText(Math.round(cost / 1000) * 1000)}${budget ? ` / ngân sách ${vndText(budget)}` : ""}. `}
               {plan.source === "rules" ? "Chọn theo quy tắc từ cơ sở dữ liệu món ăn." : "AI chọn món từ cơ sở dữ liệu; calo, đạm, giá do ứng dụng tính."} Số liệu là ước tính.
             </p>
-            {plan.notes && <p className="text-sm">{plan.notes}</p>}
           </Card>
 
           <div className="space-y-4">
@@ -136,6 +151,25 @@ async function MealPlan({ searchParams }: { searchParams: PageProps<"/nutrition/
       )}
 
       <GeneratePlanForm day={day} hasPlan={Boolean(plan && plan.items.length > 0)} />
+    </div>
+  );
+}
+
+const n = (v: number) => Math.round(v).toLocaleString("vi-VN");
+
+/** One plan total with its gap to the target in words, amber when more than 10% over. */
+function PlanStat({ label, actual, target, unit }: { label: string; actual: number; target: number; unit: string }) {
+  const diff = actual - target;
+  const farOver = actual > target * 1.1;
+  return (
+    <div className="rounded-xl bg-muted/60 p-3">
+      <dt className="text-xs text-muted-foreground">{label}</dt>
+      <dd className="mt-0.5 font-semibold tabular-nums">
+        {n(actual)} / {n(target)} {unit}
+      </dd>
+      <dd className={cx("text-xs tabular-nums", farOver ? "font-semibold text-warning" : "text-muted-foreground")}>
+        {Math.round(diff) === 0 ? "Vừa đủ mục tiêu" : diff > 0 ? `Vượt ${n(diff)} ${unit}` : `Còn ${n(-diff)} ${unit}`}
+      </dd>
     </div>
   );
 }

@@ -56,13 +56,15 @@ export function LogEntry({ entry }: { entry: Entry }) {
   }
 
   return (
-    <li className={cx("px-5 py-3", pending && "opacity-60")}>
+    <li className={cx("px-4 py-3", pending && "opacity-60")}>
       <button type="button" onClick={() => setEditing((v) => !v)} className="flex w-full items-start gap-3 text-left" aria-expanded={editing}>
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap items-center gap-1.5">
             <span className="font-medium">{entry.foodName}</span>
             <EstimateBadge confidence={entry.confidence} />
-            {entry.fromPlan && <span className="text-[11px] text-muted-foreground">từ thực đơn</span>}
+            {entry.fromPlan && (
+              <span className="inline-flex items-center rounded-md bg-accent px-1.5 py-0.5 text-xs font-medium text-accent-foreground">từ thực đơn</span>
+            )}
           </span>
           <span className="block text-sm text-muted-foreground">
             {servingText(entry.servingLabel, entry.servingQty)}

@@ -65,7 +65,7 @@ async function main() {
     { path: `/workout/${finished.id}`, expect: ["Hoàn thành buổi tập!", "Kỷ lục mới"] },
     { path: "/onboarding", expect: ["Bước 1/4", "Cập nhật thông tin sẽ tạo lịch tập mới"] },
     { path: "/coach", expect: ["Hỏi Coach...", "Coach là AI nên có thể sai"] },
-    { path: "/nutrition", expect: ["Bữa sáng", "Phở bò", "Còn", "+ Thêm món"] },
+    { path: "/nutrition", expect: ["Năng lượng hôm nay", "Bữa sáng", "Phở bò", "Còn", "Thêm món"] },
     { path: "/nutrition/add", expect: ["Thêm món", "Món hay ăn"] },
     { path: "/nutrition/plan", expect: ["Thực đơn", "Tạo cho 7 ngày tới"] },
     { path: "/nutrition/suggest", expect: ["Hôm nay ăn gì?"] },

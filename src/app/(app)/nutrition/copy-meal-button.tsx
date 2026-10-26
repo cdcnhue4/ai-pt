@@ -20,7 +20,7 @@ export function CopyMealButton({ fromDay, toDay, meal }: { fromDay: string; toDa
             setMessage(r.ok ? null : r.error);
           })
         }
-        className="rounded-lg px-2 py-1.5 text-sm text-muted-foreground hover:bg-muted disabled:opacity-50"
+        className="inline-flex h-11 items-center rounded-xl border border-border px-3 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-50"
       >
         {pending ? "Đang chép..." : "Giống hôm qua"}
       </button>

@@ -62,7 +62,10 @@ export function Label({ className, ...props }: ComponentProps<"label">) {
 }
 
 export function Card({ className, ...props }: ComponentProps<"div">) {
-  return <div className={cx("rounded-2xl border border-border bg-card p-5", className)} {...props} />;
+  // Two padding utilities on one element don't override each other by order in
+  // Tailwind, so the default only applies when the caller sets none (p-0, p-4...).
+  const ownPadding = /(^|\s)p-\S+/.test(className ?? "");
+  return <div className={cx("rounded-2xl border border-border bg-card", !ownPadding && "p-5", className)} {...props} />;
 }
 
 export function Alert({ tone = "danger", className, ...props }: ComponentProps<"p"> & { tone?: "danger" | "info" }) {

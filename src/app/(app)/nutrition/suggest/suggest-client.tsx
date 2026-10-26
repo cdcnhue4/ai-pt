@@ -60,7 +60,7 @@ export function SuggestClient() {
         <p className="text-sm text-muted-foreground">Gợi ý dựa trên những gì bạn đã ghi hôm nay, phần calo và đạm còn lại, khẩu vị và hạn chế của bạn.</p>
       </div>
 
-      <form onSubmit={onSubmit} className="space-y-3">
+      <form onSubmit={onSubmit} className="space-y-3 rounded-2xl border border-border bg-card p-4 shadow-xs">
         <label htmlFor="ask" className="sr-only">
           Bạn muốn ăn gì?
         </label>
@@ -70,7 +70,7 @@ export function SuggestClient() {
           onChange={(e) => setText(e.target.value)}
           placeholder="Ví dụ: Tôi còn 50k cho bữa trưa, không muốn ăn cay"
           maxLength={300}
-          className="min-h-20"
+          className="min-h-20 resize-none bg-muted"
         />
         <div className="flex flex-wrap gap-2">
           <Chip on={chips.highProtein} onClick={() => toggle({ highProtein: !chips.highProtein })}>
@@ -93,7 +93,7 @@ export function SuggestClient() {
 
       {!result && (
         <div className="space-y-2">
-          <p className="text-sm font-medium">Thử hỏi:</p>
+          <p className="text-sm font-medium text-muted-foreground">Thử hỏi:</p>
           <div className="flex flex-wrap gap-2">
             {EXAMPLES.map((ex) => (
               <button
@@ -103,9 +103,9 @@ export function SuggestClient() {
                   setText(ex);
                   ask(ex);
                 }}
-                className="rounded-full border border-border bg-card px-3 py-1.5 text-left text-sm hover:bg-muted"
+                className="min-h-11 rounded-xl border border-border bg-muted px-3 py-2 text-left text-sm transition hover:border-primary"
               >
-                {ex}
+                &ldquo;{ex}&rdquo;
               </button>
             ))}
           </div>
@@ -125,8 +125,12 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
       type="button"
       aria-pressed={on}
       onClick={onClick}
-      className={cx("rounded-full border px-3 py-1.5 text-sm font-medium", on ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card hover:bg-muted")}
+      className={cx(
+        "inline-flex h-11 items-center gap-1 rounded-full border px-3.5 text-sm font-medium transition",
+        on ? "border-primary/40 bg-accent font-semibold text-accent-foreground" : "border-border bg-muted hover:bg-border/60",
+      )}
     >
+      {on && <span aria-hidden>✓</span>}
       {children}
     </button>
   );
@@ -136,10 +140,10 @@ function Results({ result, pending }: { result: Extract<SuggestResponse, { ok: t
   const meal = MEAL_LABEL[result.meal].toLowerCase();
   return (
     <div className={cx("space-y-4", pending && "opacity-60")}>
-      <Card className="space-y-1 bg-muted">
-        <p className="text-sm">
-          Gợi ý cho <strong>{meal}</strong>
-          {result.understood.length > 0 && <> · {result.understood.join(" · ")}</>}
+      <Card className="space-y-1 bg-muted/70 p-4">
+        <p className="text-sm font-bold">
+          Gợi ý cho {meal}
+          {result.understood.length > 0 && <span className="font-normal"> · {result.understood.join(" · ")}</span>}
         </p>
         <p className="text-sm text-muted-foreground">
           {result.loggedToday
@@ -188,10 +192,10 @@ function Option({ option: o, meal }: { option: Extract<SuggestResponse, { ok: tr
 
   return (
     <li>
-      <Card className="space-y-2">
+      <Card className="space-y-2 p-4 shadow-xs">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <Link href={`/nutrition/foods/${o.foodId}`} className="text-lg font-bold hover:underline">
+            <Link href={`/nutrition/foods/${o.foodId}`} className="text-base font-bold hover:text-primary">
               {o.nameVi}
             </Link>
             <p className="text-sm text-muted-foreground">
@@ -208,15 +212,19 @@ function Option({ option: o, meal }: { option: Extract<SuggestResponse, { ok: tr
           <MacroLine protein={o.protein} carbs={o.carbs} fat={o.fat} />
           <EstimateBadge confidence={o.confidence} />
         </div>
-        <p className="text-sm">{o.reason}</p>
+        <p className="text-sm text-muted-foreground">{o.reason}</p>
         {o.note && <p className="text-sm text-muted-foreground">{o.note}</p>}
-        {state === "saved" ? (
-          <p className="text-sm font-medium text-primary">✓ Đã ghi vào nhật ký hôm nay</p>
-        ) : (
-          <Button type="button" variant="secondary" disabled={state === "saving"} onClick={log} className="h-9">
-            {state === "saving" ? "Đang ghi..." : "Tôi ăn món này"}
-          </Button>
-        )}
+        <div className="flex justify-end border-t border-border pt-3">
+          {state === "saved" ? (
+            <span className="inline-flex h-11 items-center rounded-full bg-accent px-3 text-sm font-semibold text-accent-foreground">
+              ✓ Đã ghi vào nhật ký
+            </span>
+          ) : (
+            <Button type="button" variant="secondary" disabled={state === "saving"} onClick={log}>
+              {state === "saving" ? "Đang ghi..." : "Tôi ăn món này"}
+            </Button>
+          )}
+        </div>
         {state !== "idle" && state !== "saving" && state !== "saved" && <p className="text-sm text-danger">{state}</p>}
       </Card>
     </li>
