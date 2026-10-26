@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="vi" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI PT — Hệ Thống Thiết Kế & Màn Hình Dinh Dưỡng Việt Nam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Geist', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            background: 'var(--background)',
+            foreground: 'var(--foreground)',
+            card: 'var(--card)',
+            muted: 'var(--muted)',
+            'muted-foreground': 'var(--muted-foreground)',
+            border: 'var(--border)',
+            primary: 'var(--primary)',
+            'primary-foreground': 'var(--primary-foreground)',
+            accent: 'var(--accent)',
+            'accent-foreground': 'var(--accent-foreground)',
+            danger: 'var(--danger)',
+            'danger-soft': 'var(--danger-soft)',
+            warning: 'var(--warning)',
+            'warning-soft': 'var(--warning-soft)',
+          },
+          borderRadius: {
+            'card': '16px',
+            'btn': '12px',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --background: #fafaf9;
+      --foreground: #1c1917;
+      --card: #ffffff;
+      --muted: #f5f5f4;
+      --muted-foreground: #78716c;
+      --border: #e7e5e4;
+      --primary: #15803d;
+      --primary-foreground: #ffffff;
+      --accent: #dcfce7;
+      --accent-foreground: #14532d;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      /* Proposed extra accent token for warm food/estimate highlights: */
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+    }
+    .dark {
+      --background: #0c0a09;
+      --foreground: #f5f5f4;
+      --card: #1c1917;
+      --muted: #292524;
+      --muted-foreground: #a8a29e;
+      --border: #3a3532;
+      --primary: #4ade80;
+      --primary-foreground: #052e16;
+      --accent: #14532d;
+      --accent-foreground: #dcfce7;
+      --danger: #f87171;
+      --danger-soft: #450a0a;
+      --warning: #fbbf24;
+      --warning-soft: #3b2507;
+    }
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: 'Geist', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Touch target min 44px class */
+    .touch-target {
+      min-height: 44px;
+      min-width: 44px;
+    }
+    /* Scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-background text-foreground transition-colors duration-200">
+
+  <!-- TOP WORKBENCH BAR / CONTROLLER FOR USER -->
+  <header class="sticky top-0 z-50 bg-card border-b border-border shadow-xs px-4 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-btn bg-primary flex items-center justify-center text-primary-foreground font-bold text-sm tracking-tight shadow-sm">
+          PT
+        </div>
+        <div>
+          <h1 class="text-base font-semibold tracking-tight text-foreground flex items-center gap-2">
+            AI <span class="text-primary font-bold">PT</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-accent text-accent-foreground font-medium">Design System & Screens</span>
+          </h1>
+          <p class="text-xs text-muted-foreground">Vietnamese Nutrition & Fitness Web App (Next.js + Tailwind v4)</p>
+        </div>
+      </div>
+
+      <!-- Mode & View Controls -->
+      <div class="flex items-center flex-wrap gap-2">
+        <div class="bg-muted p-1 rounded-btn flex items-center gap-1 border border-border text-xs">
+          <button id="view-mobile" onclick="switchMainView('mobile')" class="px-2.5 py-1.5 rounded-lg font-medium bg-card text-foreground shadow-xs transition">
+            4 Màn hình Mobile (390px)
+          </button>
+          <button id="view-desktop" onclick="switchMainView('desktop')" class="px-2.5 py-1.5 rounded-lg font-medium text-muted-foreground hover:text-foreground transition">
+            Bản Desktop 768px (Màn 1 & 3)
+          </button>
+          <button id="view-system" onclick="switchMainView('system')" class="px-2.5 py-1.5 rounded-lg font-medium text-muted-foreground hover:text-foreground transition">
+            Style Guide & Tokens
+          </button>
+        </div>
+
+        <!-- Global Theme Toggle (Light / Dark) -->
+        <button id="theme-toggle-btn" onclick="toggleTheme()" class="touch-target px-3 py-2 rounded-btn border border-border bg-card hover:bg-muted text-foreground flex items-center gap-2 text-xs font-medium transition" title="Chuyển chế độ sáng/tối">
+          <svg id="theme-icon-sun" class="w-4 h-4 stroke-[1.75] hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="theme-icon-moon" class="w-4 h-4 stroke-[1.75] block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="theme-toggle-text">Dark mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WRAPPER -->
+  <main class="max-w-7xl mx-auto px-4 py-8">
+
+    <!-- ========================================== -->
+    <!-- SECTION 1: 4 MOBILE SCREENS (390px)       -->
+    <!-- ========================================== -->
+    <div id="section-mobile" class="space-y-10">
+      <div class="border-b border-border pb-4 flex flex-col md:flex-row md:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs uppercase tracking-wider font-semibold text-primary">Mobile-First Screens (390px)</span>
+          <h2 class="text-2xl font-bold tracking-tight text-foreground">4 Màn Hình Trải Nghiệm Dinh Dưỡng</h2>
+          <p class="text-sm text-muted-foreground">Tuân thủ triệt để thiết kế 390px, phím bấm ≥ 44px, hiển thị cả trạng thái rỗng, chỉnh sửa inline, cảnh báo dị ứng, loading và đã ăn.</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-muted-foreground">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-primary"></span>
+          <span>Dùng CSS variables & Stroke SVGs thuần</span>
+        </div>
+      </div>
+
+      <!-- 4 Screen Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8 items-start">
+
+        <!-- ============================================== -->
+        <!-- SCREEN 1: "Hôm nay" (Nutrition Dashboard)       -->
+        <!-- ============================================== -->
+        <div class="flex flex-col items-center">
+          <div class="w-full flex items-center justify-between mb-2 px-1">
+            <span class="text-xs font-semibold text-foreground">Màn hình 1</span>
+            <span class="text-xs px-2 py-0.5 rounded bg-muted text-muted-foreground font-mono">Hôm nay · 390px</span>
+          </div>
+
+          <!-- Phone Mockup Container (390px) -->
+          <div class="w-full max-w-[390px] bg-card text-foreground rounded-[32px] border-4 border-border shadow-xl overflow-hidden flex flex-col relative" style="min-height: 844px;">
+            
+            <!-- SHELL: Top Bar -->
+            <div class="sticky top-0 z-20 bg-card/95 backdrop-blur-sm border-b border-border px-4 py-3 flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <span class="font-bold text-base tracking-tight text-foreground">AI <span class="text-primary">PT</span></span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="toggleTheme()" class="touch-target p-2 rounded-btn text-muted-foreground hover:text-foreground hover:bg-muted transition" aria-label="Toggle Dark Mode">
+                  <svg class="w-5 h-5 stroke-[1.75]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                  </svg>
+                </button>
+                <button class="touch-target p-2 rounded-btn text-muted-foreground hover:text-foreground hover:bg-muted transition" aria-label="Hồ sơ cá nhân">
+                  <svg class="w-5 h-5 stroke-[1.75]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- SHELL: Segmented Sub-Nav (Nutrition Section) -->
+            <nav class="bg-card border-b border-border px-3 py-2 overflow-x-auto" aria-label="Phân mục dinh dưỡng">
+              <div class="flex items-center gap-1 min-w-max text-xs font-medium">
+                <button class="px-3 py-1.5 rounded-lg bg-accent text-accent-foreground font-semibold">Hôm nay</button>
+                <button class="px-3 py-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted">Thực đơn</button>
+                <button class="px-3 py-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted">Ăn gì?</button>
+                <button class="px-3 py-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted">Lịch sử</button>
+                <button class="px-3 py-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted">Cài đặt</button>
+              </div>
+            </nav>
+
+            <!-- Screen 1 Content Scroll Area -->
+            <div class="flex-1 overflow-y-auto p-4 space-y-4 pb-24">
+              
+              <!-- Date Switcher -->
+              <div class="flex items-center justify-between bg-muted rounded-xl p-1.5 border border-border">
+                <button class="touch-target px-3 flex items-center justify-center text-muted-foreground hover:text-foreground rounded-lg" aria-label="Ngày trước">
+                  <svg class="w-4 h-4 stroke-[2]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                  </svg>
+                </button>
+                <div class="flex items-center gap-1.5 font-medium text-sm text-foreground">
+                  <svg class="w-4 h-4 text-primary stroke-[1.75]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                  <span>Hôm nay</span>
+                </div>
+                <button class="touch-target px-3 flex items-center justify-center text-muted-foreground hover:text-foreground rounded-lg" aria-label="Ngày sau">
+                  <svg class="w-4 h-4 stroke-[2]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Summary Card (Calo & Macros) -->
+              <div class="bg-card border border-border rounded-card p-4 space-y-3.5 shadow-xs">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <div class="text-xs uppercase tracking-wide text-muted-foreground font-medium">Năng lượng mục tiêu</div>
+                    <div class="text-2xl font-bold tracking-tight text-foreground flex items-baseline gap-1 mt-0.5">
+                      1.606 <span class="text-xs font-normal text-muted-foreground">/ 2.470 kcal</span>
+                    </div>
+                  </div>
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-accent text-accent-foreground">
+                    Còn 864 kcal
+                  </span>
+                </div>
+
+                <!-- Progress Bar for Calo -->
+                <div class="w-full bg-muted h-2 rounded-full overflow-hidden">
+                  <div class="bg-primary h-full rounded-full" style="width: 65%;"></div>
+                </div>
+
+                <!-- Macros Breakdown -->
+                <div class="grid grid-cols-3 gap-2 pt-1 border-t border-border/60">
+                  <!-- Đạm: Over-target state -->
+                  <div class="bg-muted/50 rounded-xl p-2.5 border border-border/80">
+                    <div class="flex items-center justify-between text-[11px] mb-1">
+                      <span class="font-medium text-foreground">Đạm (P)</span>
+                      <!-- Over target state badge with text explanation -->
+                      <span class="text-[10px] font-semibold text-danger bg-danger-soft px-1.5 py-0.5 rounded">
+                        Vượt 14 g
+                      </span>
+                    </div>
+                    <div class="text-sm font-bold text-foreground">131 <span class="text-[11px] font-normal text-muted-foreground">/ 117 g</span></div>
+                    <div class="w-full bg-muted h-1.5 rounded-full overflow-hidden mt-1.5">
+                      <div class="bg-danger h-full rounded-full" style="width: 100%;"></div>
+                    </div>
+                  </div>
+
+                  <!-- Tinh bột: normal -->
+                  <div class="bg-muted/50 rounded-xl p-2.5 border border-border/80">
+                    <div class="flex items-center justify-between text-[11px] mb-1">
+                      <span class="font-medium text-foreground">Tinh bột (C)</span>
+                      <span class="text-[10px] text-muted-foreground">Còn 188 g</span>
+                    </div>
+                    <div class="text-sm font-bold text-foreground">157 <span class="text-[11px] font-normal text-muted-foreground">/ 345 g</span></div>
+                    <div class="w-full bg-muted h-1.5 rounded-full overflow-hidden mt-1.5">
+                      <div class="bg-primary/80 h-full rounded-full" style="width: 45%;"></div>
+                    </div>
+                  </div>
+
+                  <!-- Chất béo: normal -->
+                  <div class="bg-muted/50 rounded-xl p-2.5 border border-border/80">
+                    <div class="flex items-center justify-between text-[11px] mb-1">
+                      <span class="font-medium text-foreground">Chất béo (F)</span>
+                      <span class="text-[10px] text-muted-foreground">Còn 21 g</span>
+                    </div>
+                    <div class="text-sm font-bold text-foreground">48 <span class="text-[11px] font-normal text-muted-foreground">/ 69 g</span></div>
+                    <div class="w-full bg-muted h-1.5 rounded-full overflow-hidden mt-1.5">
+                      <div class="bg-primary/80 h-full rounded-full" style="width: 70%;"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Explanatory note -->
+                <div class="pt-1 text-[11px] text-muted-foreground flex items-center justify-between">
+                  <span>Tính từ 3 món bạn đã ghi; có món là ước tính.</span>
+                  <a href="#system" class="text-primary hover:underline font-medium">Mục tiêu ước tính</a>
+                </div>
+              </div>
+
+              <!-- Three Quick Actions -->
+              <div class="grid grid-cols-1 gap-2">
+                <button class="touch-target w-full rounded-btn bg-primary text-primary-foreground font-medium text-sm flex items-center justify-center gap-2 hover:opacity-95 shadow-xs transition">
+                  <svg class="w-4 h-4 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                  <span>+ Thêm món</span>
+                </button>
+                <div class="grid grid-cols-2 gap-2">
+                  <button class="touch-target px-2 rounded-btn bg-card border border-border text-foreground hover:bg-muted text-xs font-medium flex items-center justify-center gap-1.5 transition">
+                    <svg class="w-3.5 h-3.5 text-primary stroke-[1.75]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                      <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                    <span>Bữa tiếp theo ăn gì?</span>
+                  </button>
+                  <button class="touch-target px-2 rounded-btn bg-card border border-border text-foreground hover:bg-muted text-xs font-medium flex items-center justify-center gap-1.5 transition">
+                    <svg class="w-3.5 h-3.5 text-primary stroke-[1.75]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                      <polyline points="14 2 14 8 20 8"></polyline>
+                      <line x1="16" y1="13" x2="8" y2="13"></line>
+                      <line x1="16" y1="17" x2="8" y2="17"></line>
+                    </svg>
+                    <span>Thực đơn (3 món)</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- MEAL SECTIONS -->
+              <div class="space-y-3 pt-1">
+                <!-- Bữa sáng -->
+                <div class="bg-card border border-border rounded-card p-3 space-y-2">
+                  <div class="flex items-center justify-between text-xs pb-1 border-b border-border/50">
+                    <span class="font-semibold text-foreground">Bữa sáng</span>
+                    <span class="font-medium text-muted-foreground">710 kcal</span>
+                  </div>
+                  <div class="space-y-1">
+                    <div class="flex items-start justify-between">
+                      <div>
+                        <div class="font-medium text-sm text-foreground">Bánh mì trứng</div>
+                        <div class="text-[11px] text-muted-foreground mt-0.5">1,5 ổ · 347 g · 710 kcal</div>
+                        <div class="text-[11px] text-muted-foreground">Đạm 35g · Tinh bột 75g · Béo 30g</div>
+                      </div>
+                      <div class="flex flex-col items-end gap-1">
+                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-muted text-muted-foreground font-medium">ước tính</span>
+                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-accent text-accent-foreground font-medium">từ thực đơn</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bữa trưa (Expanded Inline Edit State) -->
+                <div class="bg-card border-2 border-primary/60 rounded-card p-3 space-y-2.5 shadow-sm">
+                  <div class="flex items-center justify-between text-xs pb-1 border-b border-border">
+                    <div class="flex items-center gap-1.5">
+                      <span class="font-semibold text-foreground">Bữa trưa</span>
+                      <span class="text-[10px] px-1.5 py-0.5 rounded bg-primary/10 text-primary font-medium">Đang sửa</span>
+                    </div>
+                    <span class="font-medium text-muted-foreground">580 kcal</span>
+                  </div>
+
+                  <div>
+                    <div class="flex items-start justify-between">
+                      <div>
+                        <div class="font-medium text-sm text-foreground">Phở bò tái</div>
+                        <div class="text-[11px] text-muted-foreground mt-0.5">1,5 tô · 840 g · 580 kcal</div>
+                        <div class="text-[11px] text-muted-foreground">Đạm 50g · Tinh bột 80g · Béo 6g</div>
+                      </div>
+                      <span class="text-[10px] px-1.5 py-0.5 rounded bg-muted text-muted-foreground font-medium">ước tính</span>
+                    </div>
+                  </div>
+
+                  <!-- Expanded Inline Edit Form -->
+                  <div class="bg-muted/70 rounded-xl p-2.5 space-y-2 text-xs border border-border">
+                    <div class="grid grid-cols-2 gap-2">
+                      <div>
+                        <label class="block text-[11px] text-muted-foreground mb-1">Số lượng</label>
+                        <input type="number" step="0.1" value="1.5" class="w-full bg-card border border-border rounded-lg px-2.5 py-1.5 text-foreground font-medium focus:outline-hidden focus:border-primary">
+                      </div>
+                      <div>
+                        <label class="block text-[11px] text-muted-foreground mb-1">Đơn vị</label>
+                        <select class="w-full bg-card border border-border rounded-lg px-2 py-1.5 text-foreground font-medium focus:outline-hidden focus:border-primary">
+                          <option>Tô lớn (560g)</option>
+                          <option>Tô vừa (450g)</option>
+                          <option>Gam (g)</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div>
+                      <label class="block text-[11px] text-muted-foreground mb-1">Bữa ăn</label>
+                      <select class="w-full bg-card border border-border rounded-lg px-2 py-1.5 text-foreground font-medium focus:outline-hidden focus:border-primary">
+                        <option>Bữa trưa</option>
+                        <option>Bữa sáng</option>
+                        <option>Bữa tối</option>
+                        <option>Bữa phụ</option>
+                      </select>
+                    </div>
+                    <div class="flex items-center justify-between pt-1">
+                      <button class="touch-target px-3 py-1 rounded-lg text-danger hover:bg-danger-soft font-medium flex items-center gap-1 transition">
+                        <svg class="w-3.5 h-3.5 stroke-[2]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                          <polyline points="3 6 5 6 21 6"></polyline>
+                          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        </svg>
+                        <span>Xoá</span>
+                      </button>
+                      <button class="touch-target px-4 py-1.5 rounded-btn bg-primary text-primary-foreground font-medium shadow-xs hover:opacity-95 transition">
+                        Lưu thay đổi
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bữa tối: Empty state -->
+                <div class="bg-card border border-dashed border-border rounded-card p-3 space-y-2">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-semibold text-foreground">Bữa tối</span>
+                    <span class="text-muted-foreground text-[11px]">Chưa có món nào.</span>
+                  </div>
+                  <div class="flex items-center gap-2 pt-1">
+                    <button class="touch-target flex-1 px-3 py-1.5 rounded-btn bg-muted hover:bg-border text-foreground text-xs font-medium flex items-center justify-center gap-1 transition">
+                      <svg class="w-3.5 h-3.5 text-primary stroke-[2]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                      </svg>
+                      <span>+ Thêm vào bữa tối</span>
+                    </button>
+                    <button class="touch-target px-3 py-1.5 rounded-btn border border-border hover:bg-muted text-muted-foreground hover:text-foreground text-xs font-medium transition">
+                      Giống hôm qua
+                    </button>
+                  </div>
+                </div>
+
+                <!-- First-time / Empty State Card Showcase -->
+                <div class="bg-accent/40 border border-primary/20 rounded-card p-3 space-y-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-bold">i</span>
+                    <h3 class="text-xs font-semibold text-foreground">Trạng thái mới: Dinh dưỡng kiểu Việt</h3>
+                  </div>
+                  <p class="text-[11px] text-muted-foreground leading-relaxed">
+                    Theo dõi năng lượng món quen thuộc: phở, cơm tấm, bún chả mà không cần cân đo phức tạp theo kiểu phương Tây.
+                  </p>
+                  <button class="touch-target px-3 py-1 rounded-btn bg-primary text-primary-foreground text-xs font-medium">
+                    Bắt đầu ghi nhật ký
+                  </button>
+                </div>
+
+              </div>
+
+            </div>
+
+            <!-- SHELL: Fixed Bottom Tab Bar (Mobile) -->
+            <div class="absolute bottom-0 left-0 right-0 z-20 bg-card/95 backdrop-blur-sm border-t border-border px-2 py-1.5 flex items-center justify-around">
+              <button class="touch-target flex flex-col items-center justify-center gap-0.5 text-muted-foreground hover:text-foreground">
+                <svg class="w-5 h-5 stroke-[1.75]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M6.5 6.5h11"></path>
+                  <path d="M6 20v-2a6 6 0 0 1 12 0v2"></path>
+                  <circle cx="12" cy="10" r="4"></circle>
+                </svg>
+                <span class="text-[10px] font-medium">Tập luyện</span>
+              </button>
+              <button class="touch-target flex flex-col items-center justify-center gap-0.5 text-primary">
+                <svg class="w-5 h-5 stroke-[2]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                  <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                  <line x1="6" y1="1" x2="6" y2="4"></line>
+                  <line x1="10" y1="1" x2="10" y2="4"></line>
+                  <line x1="14" y1="1" x2="14" y2="4"></line>
+                </svg>
+                <span class="text-[10px] font-bold">Dinh dưỡng</span>
+              </button>
+              <button class="touch-target flex flex-col items-center justify-center gap-0.5 text-muted-foreground hover:text-foreground">
+                <svg class="w-5 h-5 stroke-[1.75]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                <span class="text-[10px] font-medium">Tiến độ</span>
+              </button>
+              <button class="touch-target flex flex-col items-center justify-center gap-0.5 text-muted-foreground hover:text-foreground">
+                <svg class="w-5 h-5 stroke-[1.75]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span class="text-[10px] font-medium">Coach</span>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- ============================================== -->
+        <!-- SCREEN 2: "Thêm món" (Search + Portion)         -->
+        <!-- ============================================== -->
+        <div class="flex flex-col items-center">
+          <div class="w-full flex items-center justify-between mb-2 px-1">
+            <span class="text-xs font-semibold text-foreground">Màn hình 2</span>
+            <span class="text-xs px-2 py-0.5 rounded bg-muted text-muted-foreground font-mono">Thêm món · 390px</span>
+          </div>
+
+          <!-- Phone Mockup Container (390px) -->
+          <div class="w-full max-w-[390px] bg-card text-foreground rounded-[32px] border-4 border-border shadow-xl overflow-hidden flex flex-col relative" style="min-height: 844px;">
+            
+            <!-- SHELL Top Bar -->
+            <div class="sticky top-0 z-20 bg-card/95 backdrop-blur-sm border-b border-border px-4 py-3 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <button class="touch-target -ml-2 p-1 text-muted-foreground hover:text-foreground" aria-label="Quay lại">
+                  <svg class="w-5 h-5 stroke-[2]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                  </svg>
+                </button>
+                <span class="font-bold text-base tracking-tight text-foreground">Thêm món vào nhật ký</span>
+              </div>
+              <button class="text-xs font-medium text-muted-foreground hover:text-foreground">Đóng</button>
+            </div>
+
+            <!-- Screen 2 Content Scroll Area -->
+            <div class="flex-1 overflow-y-auto p-4 space-y-3.5 pb-24">
+              
+              <!-- Meal Chips Selector -->
+              <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
+                <button class="touch-target px-3 py-1.5 rounded-full border border-border bg-card text-muted-foreground font-medium whitespace-nowrap hover:bg-muted">
+                  Bữa sáng
+                </button>
+                <button class="touch-target px-3.5 py-1.5 rounded-full bg-primary text-primary-foreground font-semibold whitespace-nowrap shadow-xs">
+                  Bữa trưa
+                </button>
+                <button class="touch-target px-3 py-1.5 rounded-full border border-border bg-card text-muted-foreground font-medium whitespace-nowrap hover:bg-muted">
+                  Bữa tối
+                </button>
+                <button class="touch-target px-3 py-1.5 rounded-full border border-border bg-card text-muted-foreground font-medium whitespace-nowrap hover:bg-muted">
+                  Bữa phụ
+                </button>
+              </div>
+
+              <!-- Search Input (Works without accents) -->
+              <div class="relative">
+                <input type="text" value="pho bo" placeholder="Tìm món: phở, cơm tấm, trứng, chuối..." class="w-full bg-muted border border-border rounded-xl pl-9 pr-8 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:border-primary">
+                <svg class="w-4 h-4 absolute left-3 top-3.5 text-muted-foreground stroke-[2]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <button class="absolute right-2.5 top-3 text-muted-foreground hover:text-foreground" aria-label="Xoá tìm kiếm">
+                  <svg class="w-4 h-4 stroke-[2]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- PORTION PICKER STATE (Phở bò tái selected) -->
+              <div class="bg-accent/30 border-2 border-primary rounded-card p-3.5 space-y-3">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <span class="text-[10px] uppercase font-bold text-primary tracking-wider">Đang chọn khẩu phần</span>
+                    <h3 class="font-bold text-base text-foreground mt-0.5">Phở bò tái</h3>
+                  </div>
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-muted text-muted-foreground font-medium">ước tính</span>
+                </div>
+
+                <div class="text-[11px] text-muted-foreground bg-card/80 p-2 rounded-lg border border-border">
+                  Mỗi 100 g: 69 kcal · Đạm 5,9g · Tinh bột 9,5g · Béo 0,7g
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block text-xs text-muted-foreground font-medium mb-1">Khẩu phần</label>
+                    <input type="number" step="0.1" value="1.5" class="w-full bg-card border border-border rounded-lg px-3 py-2 text-foreground font-bold text-sm focus:outline-hidden focus:border-primary">
+                  </div>
+                  <div>
+                    <label class="block text-xs text-muted-foreground font-medium mb-1">Đơn vị đo</label>
+                    <select class="w-full bg-card border border-border rounded-lg px-2.5 py-2 text-foreground text-xs font-medium focus:outline-hidden focus:border-primary">
+                      <option selected>tô (560 g)</option>
+                      <option>gam (g)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Live calculation result -->
+                <div class="bg-card rounded-xl p-2.5 border border-border space-y-1">
+                  <div class="text-[11px] text-muted-foreground">Kết quả tính toán thực tế:</div>
+                  <div class="text-xs font-semibold text-foreground">
+                    580 kcal · 840 g · Đạm 50g · Tinh bột 80g · Béo 6g
+                  </div>
+                </div>
+
+                <p class="text-[11px] text-muted-foreground leading-snug">
+                  Tính từ công thức phổ biến; món ở quán có thể khác. <a href="#" class="text-primary hover:underline font-medium">Xem giả định</a>
+                </p>
+
+                <button class="touch-target w-full rounded-btn bg-primary text-primary-foreground font-semibold text-xs py-2.5 flex items-center justify-center gap-1.5 shadow-xs hover:opacity-95 transition">
+                  <svg class="w-4 h-4 stroke-[2]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span>Thêm vào bữa trưa</span>
+                </button>
+              </div>
+
+              <!-- Search Results List -->
+              <div class="space-y-2">
+                <div class="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Kết quả phù hợp</div>
+
+                <!-- Result 1: Phở bò tái -->
+                <div class="bg-card border border-border rounded-xl p-3 flex items-center justify-between hover:border-primary/50 cursor-pointer transition">
+                  <div>
+                    <div class="font-semibold text-sm text-foreground">Phở bò tái</div>
+                    <div class="text-[11px] text-muted-foreground">Bún, phở, mì, miến · 1 tô · 386 kcal</div>
+                  </div>
+                  <span class="text-[10px] px-2 py-0.5 rounded bg-muted text-muted-foreground">ước tính</span>
+                </div>
+
+                <!-- Result 2: Bún bò Huế -->
+                <div class="bg-card border border-border rounded-xl p-3 flex items-center justify-between hover:border-primary/50 cursor-pointer transition">
+                  <div>
+                    <div class="font-semibold text-sm text-foreground">Bún bò Huế</div>
+                    <div class="text-[11px] text-muted-foreground">1 tô · 576 kcal</div>
+                  </div>
+                  <span class="text-[10px] px-2 py-0.5 rounded bg-muted text-muted-foreground">ước tính sơ bộ</span>
+                </div>
+
+                <!-- Result 3: Bò kho -->
+                <div class="bg-card border border-border rounded-xl p-3 flex items-center justify-between hover:border-primary/50 cursor-pointer transition">
+                  <div>
+                    <div class="font-semibold text-sm text-foreground">Bò kho</div>
+                    <div class="text-[11px] text-muted-foreground">1 bát · 433 kcal</div>
+                  </div>
+                  <button class="touch-target text-primary hover:bg-accent p-1.5 rounded-lg">
+                    <svg class="w-4 h-4 stroke-[2]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <line x1="12" y1="5" x2="12" y2="19"></line>
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Result 4: Gỏi cuốn tôm thịt with Allergy Warning Chip -->
+                <div class="bg-card border border-border rounded-xl p-3 space-y-1.5 hover:border-primary/50 transition">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <div class="font-semibold text-sm text-foreground">Gỏi cuốn tôm thịt</div>
+                      <div class="text-[11px] text-muted-foreground">3 cuốn · 185 g · 210 kcal</div>
+                    </div>
+                    <button class="touch-target text-muted-foreground hover:text-foreground p-1.5 rounded-lg">
+                      <svg class="w-4 h-4 stroke-[2]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                      </svg>
+                    </button>
+                  </div>
+                  <!-- Required Allergy Warning Chip -->
+                  <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-danger-soft text-danger text-[11px] font-semibold border border-danger/20">
+                    <svg class="w-3.5 h-3.5 stroke-[2]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                      <line x1="12" y1="9" x2="12" y2="13"></line>
+                      <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                    <span>⚠ Có tôm, cua, sò, ốc (dị ứng đã lưu)</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Empty-query State Showcase: "Món hay ăn" -->
+              <div class="border-t border-border pt-3 space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-semibold text-foreground">Món hay ăn (1 chạm thêm)</span>
+                  <span class="text-muted-foreground text-[10px]">Tự học thói quen</span>
+                </div>
+                <div class="grid grid-cols-1 gap-2">
+                  <div class="bg-muted/60 rounded-xl p-2.5 flex items-center justify-between text-xs border border-border/70">
+                    <div>
+                      <div class="font-medium text-foreground">Cơm tấm sườn bì chả</div>
+                      <div class="text-[10px] text-muted-foreground">1 đĩa thường · 740 kcal · Đã ăn 12 lần</div>
+                    </div>
+                    <button class="touch-target w-8 h-8 rounded-lg bg-card border border-border text-primary hover:bg-primary hover:text-primary-foreground flex items-center justify-center font-bold text-sm shadow-xs transition" title="Thêm ngay">
+                      +
+                    </button>
+                  </div>
+                  <div class="bg-muted/60 rounded-xl p-2.5 flex items-center justify-between text-xs border border-border/70">
+                    <div>
+                      <div class="font-medium text-foreground">Chuối tây luộc / tươi</div>
+                      <div class="text-[10px] text-muted-foreground">2 quả · 180 kcal · Đã ăn 18 lần</div>
+                    </div>
+                    <button class="touch-target w-8 h-8 rounded-lg bg-card border border-border text-primary hover:bg-primary hover:text-primary-foreground flex items-center justify-center font-bold text-sm shadow-xs transition" title="Thêm ngay">
+                      +
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- SHELL Bottom Tab Bar -->
+            <div class="absolute bottom-0 left-0 right-0 z-20 bg-card/95 backdrop-blur-sm border-t border-border px-2 py-1.5 flex items-center justify-around">
+              <button class="touch-target flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+                <svg class="w-5 h-5 stroke-[1.75]" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="10" r="4"></circle><path d="M6 20v-2a6 6 0 0 1 12 0v2"></path></svg>
+                <span class="text-[10px] font-medium">Tập luyện</span>
+              </button>
+              <button class="touch-target flex flex-col items-center justify-center gap-0.5 text-primary">
+                <svg class="w-5 h-5 stroke-[2]" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path></svg>
+                <span class="text-[10px] font-bold">Dinh dưỡng</span>
+              </button>
+              <button class="touch-target flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+                <svg class="w-5 h-5 stroke-[1.75]" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                <span class="text-[10px] font-medium">Tiến độ</span>
+              </button>
+              <button class="touch-target flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+                <svg class="w-5 h-5 stroke-[1.75]" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                <span class="text-[10px] font-medium">Coach</span>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- ============================================== -->
+        <!-- SCREEN 3: "Thực đơn" (Daily Meal Plan)          -->
+        <!-- ============================================== -->
+        <div class="flex flex-col items-center">
+          <div class="w-full flex items-center justify-between mb-2 px-1">
+            <span class="text-xs font-semibold text-foreground">Màn hình 3</span>
+            <span class="text-xs px-2 py-0.5 rounded bg-muted text-muted-foreground font-mono">Thực đơn · 390px</span>
+          </div>
+
+          <!-- Phone Mockup Container (390px) -->
+          <div class="w-full max-w-[390px] bg-card text-foreground rounded-[32px] border-4 border-border shadow-xl overflow-hidden flex flex-col relative" style="min-height: 844px;">
+            
+            <!-- SHELL: Top Bar -->
+            <div class="sticky top-0 z-20 bg-card/95 backdrop-blur-sm border-b border-border px-4 py-3 flex items-center justify-between">
+              <span class="font-bold text-base tracking-tight text-foreground">AI <span class="text-primary">PT</span></span>
+              <div class="flex items-center gap-2">
+                <button onclick="toggleTheme()" class="touch-target p-2 text-muted-foreground hover:text-foreground" aria-label="Toggle theme">
+                  <svg class="w-5 h-5 stroke-[1.75]" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line></svg>
+                </button>
+                <button class="touch-target p-2 text-muted-foreground hover:text-foreground" aria-label="Hồ sơ">
+                  <svg class="w-5 h-5 stroke-[1.75]" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- SHELL: Segmented Sub-Nav (Thực đơn active) -->
+            <nav class="bg-card border-b border-border px-3 py-2 overflow-x-auto">
+              <div class="flex items-center gap-1 min-w-max text-xs font-medium">
+                <button class="px-3 py-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted">Hôm nay</button>
+                <button class="px-3 py-1.5 rounded-lg bg-accent text-accent-foreground font-semibold">Thực đơn</button>
+                <button class="px-3 py-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted">Ăn gì?</button>
+                <button class="px-3 py-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted">Lịch sử</button>
+                <button class="px-3 py-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted">Cài đặt</button>
+              </div>
+            </nav>
+
+            <!-- Screen 3 Content Scroll Area -->
+            <div class="flex-1 overflow-y-auto p-4 space-y-4 pb-24">
+              
+              <!-- Week Strip: 7 Day Pills (Dot = has a plan) -->
+              <div class="flex items-center justify-between gap-1 overflow-x-auto pb-1 text-xs">
+                <div class="flex flex-col items-center p-2 rounded-xl bg-primary text-primary-foreground font-semibold min-w-[44px]">
+                  <span>Nay</span>
+                  <span class="text-[10px]">26/10</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-primary-foreground mt-1"></span>
+                </div>
+                <div class="flex flex-col items-center p-2 rounded-xl bg-muted text-foreground hover:bg-border/60 min-w-[44px]">
+                  <span>T3</span>
+                  <span class="text-[10px] text-muted-foreground">27/10</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-primary mt-1"></span>
+                </div>
+                <div class="flex flex-col items-center p-2 rounded-xl bg-muted text-foreground hover:bg-border/60 min-w-[44px]">
+                  <span>T4</span>
+                  <span class="text-[10px] text-muted-foreground">28/10</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-primary mt-1"></span>
+                </div>
+                <div class="flex flex-col items-center p-2 rounded-xl bg-muted text-foreground hover:bg-border/60 min-w-[44px]">
+                  <span>T5</span>
+                  <span class="text-[10px] text-muted-foreground">29/10</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-muted-foreground/40 mt-1"></span>
+                </div>
+                <div class="flex flex-col items-center p-2 rounded-xl bg-muted text-foreground hover:bg-border/60 min-w-[44px]">
+                  <span>T6</span>
+                  <span class="text-[10px] text-muted-foreground">30/10</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-primary mt-1"></span>
+                </div>
+                <div class="flex flex-col items-center p-2 rounded-xl bg-muted text-foreground hover:bg-border/60 min-w-[44px]">
+                  <span>T7</span>
+                  <span class="text-[10px] text-muted-foreground">31/10</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-primary mt-1"></span>
+                </div>
+                <div class="flex flex-col items-center p-2 rounded-xl bg-muted text-foreground hover:bg-border/60 min-w-[44px]">
+                  <span>CN</span>
+                  <span class="text-[10px] text-muted-foreground">1/11</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-muted-foreground/40 mt-1"></span>
+                </div>
+              </div>
+
+              <!-- Plan Summary Card -->
+              <div class="bg-card border border-border rounded-card p-3.5 space-y-2 shadow-xs">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-muted-foreground">Calo theo thực đơn:</span>
+                  <span class="font-bold text-foreground">2.430 / 2.470 kcal</span>
+                </div>
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-muted-foreground">Đạm mục tiêu:</span>
+                  <span class="font-bold text-foreground">160 / 117 g</span>
+                </div>
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-muted-foreground">Chi phí ước tính:</span>
+                  <span class="font-semibold text-foreground">~150.000đ / ngân sách 150.000đ</span>
+                </div>
+                <!-- One-line AI Note -->
+                <div class="pt-1.5 border-t border-border text-[11px] text-primary flex items-start gap-1.5">
+                  <svg class="w-3.5 h-3.5 stroke-[2] mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                  </svg>
+                  <span>AI Note: Phân bổ đạm cao buổi trưa giúp phục hồi sau buổi tập chân sáng nay.</span>
+                </div>
+              </div>
+
+              <!-- MEAL CARDS -->
+              <div class="space-y-3">
+                <!-- Meal 1: Bữa sáng (Bánh mì trứng - Already Eaten State) -->
+                <div class="bg-card border border-border rounded-card p-3.5 space-y-2.5">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-bold text-muted-foreground">Bữa sáng</span>
+                    <!-- Already eaten badge with undo action -->
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-[11px] font-semibold text-accent-foreground bg-accent px-2 py-0.5 rounded-full flex items-center gap-1">
+                        ✓ Đã ghi vào nhật ký
+                      </span>
+                      <button class="text-[11px] text-muted-foreground hover:text-danger underline">Bỏ ghi</button>
+                    </div>
+                  </div>
+                  <div>
+                    <a href="#" class="font-bold text-sm text-foreground hover:text-primary transition">Bánh mì trứng</a>
+                    <div class="text-[11px] text-muted-foreground">1,5 ổ · 347 g · mua ở quán · ~30.000đ</div>
+                    <div class="text-[11px] text-muted-foreground font-medium">710 kcal · Đạm 35g · Tinh bột 75g · Béo 30g</div>
+                  </div>
+                  <p class="text-[11px] text-muted-foreground italic">Nhanh gọn trước giờ làm, đủ chất béo tốt từ lòng đỏ trứng.</p>
+                </div>
+
+                <!-- Meal 2: Bữa trưa (Cơm tấm sườn) -->
+                <div class="bg-card border border-border rounded-card p-3.5 space-y-2.5">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-bold text-foreground">Bữa trưa</span>
+                    <span class="text-xs font-semibold text-foreground">~68.000đ</span>
+                  </div>
+                  <div>
+                    <a href="#" class="font-bold text-sm text-foreground hover:text-primary transition">Cơm tấm sườn</a>
+                    <div class="text-[11px] text-muted-foreground">1,5 đĩa · 612 g · mua ở quán</div>
+                    <div class="text-[11px] text-muted-foreground font-medium">850 kcal · Đạm 55g · Tinh bột 95g · Béo 28g</div>
+                  </div>
+                  <p class="text-[11px] text-muted-foreground">Nạp lại glycogen sau buổi tập, nguồn đạm dồi dào từ sườn nướng.</p>
+
+                  <!-- Collapsible "Cách làm" -->
+                  <details class="text-[11px] text-muted-foreground border-t border-border pt-1.5 cursor-pointer">
+                    <summary class="font-medium text-foreground hover:text-primary list-none flex items-center justify-between">
+                      <span>Cách làm & ghi chú chọn món tại quán</span>
+                      <span>▾</span>
+                    </summary>
+                    <div class="mt-1 pl-2 border-l border-primary/40 space-y-0.5 text-[11px]">
+                      <p>• Dặn quán lấy ít mỡ hành để kiểm soát calo dư.</p>
+                      <p>• Thêm canh chua hoặc đồ chua tăng chất xơ.</p>
+                    </div>
+                  </details>
+
+                  <!-- Actions: "Đã ăn", Portion Stepper, "Đổi món khác" -->
+                  <div class="flex items-center gap-2 pt-1 border-t border-border/60">
+                    <button class="touch-target px-3.5 py-1.5 rounded-btn bg-primary text-primary-foreground text-xs font-semibold shadow-xs hover:opacity-95 transition">
+                      Đã ăn
+                    </button>
+                    <!-- Stepper − 1,5 + -->
+                    <div class="flex items-center border border-border rounded-btn bg-muted px-1">
+                      <button class="touch-target w-7 h-7 flex items-center justify-center text-muted-foreground hover:text-foreground font-bold">−</button>
+                      <span class="px-2 text-xs font-bold text-foreground">1,5</span>
+                      <button class="touch-target w-7 h-7 flex items-center justify-center text-muted-foreground hover:text-foreground font-bold">+</button>
+                    </div>
+                    <button class="touch-target ml-auto px-2.5 py-1.5 rounded-btn border border-border text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted">
+                      Đổi món khác
+                    </button>
+                  </div>
+
+                  <!-- Alternative chips -->
+                  <div class="pt-1 text-[11px] space-y-1">
+                    <span class="text-muted-foreground">Thay bằng:</span>
+                    <div class="flex flex-wrap gap-1.5">
+                      <button class="px-2 py-0.5 rounded-full bg-muted text-foreground border border-border hover:border-primary">Bánh mì thịt</button>
+                      <button class="px-2 py-0.5 rounded-full bg-muted text-foreground border border-border hover:border-primary">Cơm ức gà áp chảo, rau luộc</button>
+                      <button class="px-2 py-0.5 rounded-full bg-muted text-foreground border border-border hover:border-primary">Cơm văn phòng</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Meal 3: Bữa tối (Ức gà áp chảo) -->
+                <div class="bg-card border border-border rounded-card p-3.5 space-y-2">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-bold text-foreground">Bữa tối</span>
+                    <span class="text-[11px] px-2 py-0.5 rounded bg-muted text-muted-foreground font-medium">nấu ~15 phút</span>
+                  </div>
+                  <div>
+                    <a href="#" class="font-bold text-sm text-foreground hover:text-primary transition">Ức gà áp chảo, khoai lang luộc</a>
+                    <div class="text-[11px] text-muted-foreground">1 phần · 420 g · ~52.000đ</div>
+                    <div class="text-[11px] text-muted-foreground font-medium">620 kcal · Đạm 60g · Tinh bột 65g · Béo 10g</div>
+                  </div>
+                  <div class="flex items-center gap-2 pt-1">
+                    <button class="touch-target px-3.5 py-1.5 rounded-btn bg-primary text-primary-foreground text-xs font-semibold shadow-xs">
+                      Đã ăn
+                    </button>
+                    <button class="touch-target px-2.5 py-1.5 rounded-btn border border-border text-xs font-medium text-muted-foreground hover:text-foreground">
+                      Đổi món
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom Card: Generation & Loading State -->
+              <div class="bg-muted/70 border border-border rounded-card p-3.5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold text-foreground">Tạo lại hoặc mở rộng</span>
+                  <span class="text-[10px] text-muted-foreground">AI Generator</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button class="touch-target px-2 py-2 rounded-btn bg-card border border-border text-foreground hover:bg-muted text-xs font-medium text-center transition">
+                    Tạo lại thực đơn ngày này
+                  </button>
+                  <button class="touch-target px-2 py-2 rounded-btn bg-card border border-border text-foreground hover:bg-muted text-xs font-medium text-center transition">
+                    Tạo cho 7 ngày tới
+                  </button>
+                </div>
+
+                <!-- Showcase: Loading State ("Đang soạn thực đơn...") -->
+                <div class="bg-card border border-border rounded-xl p-2.5 flex items-center gap-2.5">
+                  <svg class="animate-spin w-4 h-4 text-primary shrink-0" viewBox="0 0 24 24" fill="none">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                  </svg>
+                  <div class="text-xs">
+                    <span class="font-medium text-foreground">Đang soạn thực đơn...</span>
+                    <span class="text-[10px] text-muted-foreground block">Tối ưu hoá calo và ngân sách theo chợ Việt Nam</span>
+                  </div>
+                </div>
+
+                <!-- Empty State Showcase -->
+                <div class="text-[11px] text-muted-foreground text-center border-t border-border pt-2">
+                  Chưa có thực đơn cho ngày này? Bấm <strong>Tạo lại</strong> để AI gợi ý.
+                </div>
+              </div>
+
+            </div>
+
+            <!-- SHELL Bottom Tab Bar -->
+            <div class="absolute bottom-0 left-0 right-0 z-20 bg-card/95 backdrop-blur-sm border-t border-border px-2 py-1.5 flex items-center justify-around">
+              <button class="touch-target flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+                <svg class="w-5 h-5 stroke-[1.75]" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="10" r="4"></circle><path d="M6 20v-2a6 6 0 0 1 12 0v2"></path></svg>
+                <span class="text-[10px] font-medium">Tập luyện</span>
+              </button>
+              <button class="touch-target flex flex-col items-center justify-center gap-0.5 text-primary">
+                <svg class="w-5 h-5 stroke-[2]" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path></svg>
+                <span class="text-[10px] font-bold">Dinh dưỡng</span>
+              </button>
+              <button class="touch-target flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+                <svg class="w-5 h-5 stroke-[1.75]" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                <span class="text-[10px] font-medium">Tiến độ</span>
+              </button>
+              <button class="touch-target flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+                <svg class="w-5 h-5 stroke-[1.75]" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                <span class="text-[10px] font-medium">Coach</span>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- ============================================== -->
+        <!-- SCREEN 4: "Hôm nay ăn gì?" (Meal Suggestions)   -->
+        <!-- ============================================== -->
+        <div class="flex flex-col items-center">
+          <div class="w-full flex items-center justify-between mb-2 px-1">
+            <span class="text-xs font-semibold text-foreground">Màn hình 4</span>
+            <span class="text-xs px-2 py-0.5 rounded bg-muted text-muted-foreground font-mono">Ăn gì? · 390px</span>
+          </div>
+
+          <!-- Phone Mockup Container (390px) -->
+          <div class="w-full max-w-[390px] bg-card text-foreground rounded-[32px] border-4 border-border shadow-xl overflow-hidden flex flex-col relative" style="min-height: 844px;">
+            
+            <!-- SHELL: Top Bar -->
+            <div class="sticky top-0 z-20 bg-card/95 backdrop-blur-sm border-b border-border px-4 py-3 flex items-center justify-between">
+              <span class="font-bold text-base tracking-tight text-foreground">AI <span class="text-primary">PT</span></span>
+              <div class="flex items-center gap-2">
+                <button onclick="toggleTheme()" class="touch-target p-2 text-muted-foreground hover:text-foreground" aria-label="Toggle theme">
+                  <svg class="w-5 h-5 stroke-[1.75]" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line></svg>
+                </button>
+                <button class="touch-target p-2 text-muted-foreground hover:text-foreground" aria-label="Hồ sơ">
+                  <svg class="w-5 h-5 stroke-[1.75]" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- SHELL: Segmented Sub-Nav (Ăn gì? active) -->
+            <nav class="bg-card border-b border-border px-3 py-2 overflow-x-auto">
+              <div class="flex items-center gap-1 min-w-max text-xs font-medium">
+                <button class="px-3 py-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted">Hôm nay</button>
+                <button class="px-3 py-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted">Thực đơn</button>
+                <button class="px-3 py-1.5 rounded-lg bg-accent text-accent-foreground font-semibold">Ăn gì?</button>
+                <button class="px-3 py-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted">Lịch sử</button>
+                <button class="px-3 py-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted">Cài đặt</button>
+              </div>
+            </nav>
+
+            <!-- Screen 4 Content Scroll Area -->
+            <div class="flex-1 overflow-y-auto p-4 space-y-3.5 pb-24">
+              
+              <!-- Title & One-line explanation -->
+              <div>
+                <h2 class="text-base font-bold text-foreground">Hôm nay ăn gì?</h2>
+                <p class="text-[11px] text-muted-foreground mt-0.5 leading-snug">
+                  Gợi ý chuẩn xác dựa trên nhật ký bạn đã ăn hôm nay, lượng calo/đạm còn lại, khẩu vị và hạn chế riêng.
+                </p>
+              </div>
+
+              <!-- Info Banner Variant -->
+              <div class="bg-accent/40 border border-primary/30 rounded-xl p-2.5 flex items-start gap-2">
+                <svg class="w-4 h-4 text-primary stroke-[2] mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <div class="text-[11px] text-foreground leading-tight">
+                  Bạn nhắc đã ăn "phở" nhưng nhật ký hôm nay chưa có.
+                  <a href="#" class="font-bold text-primary hover:underline ml-1">Ghi vào nhật ký →</a>
+                </div>
+              </div>
+
+              <!-- Input Area & Filters -->
+              <div class="bg-card border border-border rounded-card p-3 space-y-2.5 shadow-xs">
+                <textarea rows="2" placeholder="Ví dụ: Tôi còn 50k cho bữa trưa, không muốn ăn cay" class="w-full bg-muted border border-border rounded-xl p-2.5 text-xs text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:border-primary resize-none">Tôi còn 40.000 đồng cho bữa tối</textarea>
+
+                <!-- Toggle Chips -->
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-[11px]">
+                  <button class="touch-target px-2.5 py-1 rounded-full bg-accent text-accent-foreground font-semibold border border-primary/30 whitespace-nowrap">
+                    ✓ Nhiều đạm
+                  </button>
+                  <button class="touch-target px-2.5 py-1 rounded-full bg-muted text-foreground border border-border hover:bg-border/60 whitespace-nowrap">
+                    Nấu ở nhà
+                  </button>
+                  <button class="touch-target px-2.5 py-1 rounded-full bg-accent text-accent-foreground font-semibold border border-primary/30 whitespace-nowrap">
+                    ✓ Mua ngoài
+                  </button>
+                  <button class="touch-target px-2.5 py-1 rounded-full bg-muted text-foreground border border-border hover:bg-border/60 whitespace-nowrap">
+                    ≤ 15 phút
+                  </button>
+                </div>
+
+                <!-- Primary CTA -->
+                <button class="touch-target w-full rounded-btn bg-primary text-primary-foreground font-semibold text-xs py-2 flex items-center justify-center gap-1.5 shadow-xs hover:opacity-95 transition">
+                  <svg class="w-3.5 h-3.5 stroke-[2]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                  </svg>
+                  <span>Gợi ý cho tôi</span>
+                </button>
+              </div>
+
+              <!-- Example Prompts as Chips -->
+              <div class="space-y-1.5">
+                <span class="text-[11px] text-muted-foreground font-medium">Gợi ý mẫu:</span>
+                <div class="flex flex-wrap gap-1.5 text-[11px]">
+                  <button class="px-2 py-1 rounded-lg bg-muted text-foreground border border-border hover:border-primary">
+                    "Tôi còn 40.000 đồng cho bữa tối"
+                  </button>
+                  <button class="px-2 py-1 rounded-lg bg-muted text-foreground border border-border hover:border-primary">
+                    "Tối nay tôi muốn ăn cơm nhà"
+                  </button>
+                  <button class="px-2 py-1 rounded-lg bg-muted text-foreground border border-border hover:border-primary">
+                    "Gợi ý một bữa nhiều protein"
+                  </button>
+                  <button class="px-2 py-1 rounded-lg bg-muted text-foreground border border-border hover:border-primary">
+                    "Tôi không muốn ăn thịt gà hôm nay"
+                  </button>
+                </div>
+              </div>
+
+              <!-- RESULT STATE for "Tôi còn 40.000 đồng cho bữa tối" -->
+              <div class="space-y-2.5 pt-1">
+                <!-- Context Card -->
+                <div class="bg-muted/70 rounded-xl p-3 border border-border">
+                  <div class="text-xs font-bold text-foreground">Gợi ý cho bữa tối · tối đa 40.000đ</div>
+                  <div class="text-[11px] text-muted-foreground mt-0.5">
+                    Theo nhật ký hôm nay, bạn còn khoảng <strong>1.180 kcal</strong> và <strong>33 g đạm</strong>.
+                  </div>
+                </div>
+
+                <!-- Option 1: Cơm rang trứng -->
+                <div class="bg-card border border-border rounded-card p-3 space-y-2">
+                  <div class="flex items-start justify-between">
+                    <div>
+                      <div class="font-bold text-sm text-foreground">Cơm rang trứng</div>
+                      <div class="text-[11px] text-muted-foreground">2 đĩa · 674 g · 1.024 kcal · ~24.000đ</div>
+                      <div class="text-[11px] text-muted-foreground font-medium">Đạm 36g · Tinh bột 140g · Béo 32g</div>
+                    </div>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-muted text-muted-foreground">ước tính</span>
+                  </div>
+                  <p class="text-[11px] text-muted-foreground">Đủ calo thiếu hụt trong ngày, chi phí rất rẻ khi nấu tại phòng.</p>
+                  <div class="flex items-center justify-end pt-1">
+                    <button class="touch-target px-3 py-1.5 rounded-btn border border-border hover:bg-muted text-foreground text-xs font-semibold">
+                      Tôi ăn món này
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Option 2: Mì gói nấu trứng -->
+                <div class="bg-card border border-border rounded-card p-3 space-y-2">
+                  <div class="flex items-start justify-between">
+                    <div>
+                      <div class="font-bold text-sm text-foreground">Mì gói nấu trứng</div>
+                      <div class="text-[11px] text-muted-foreground">2 tô · nấu ~5 phút · 810 kcal · ~20.000đ</div>
+                      <div class="text-[11px] text-muted-foreground font-medium">Đạm 30g · Tinh bột 110g · Béo 26g</div>
+                    </div>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-muted text-muted-foreground">ước tính</span>
+                  </div>
+                  <p class="text-[11px] text-muted-foreground">Nhanh gọn khi lười nấu, cho thêm 2 quả trứng để tăng lượng đạm.</p>
+                  <div class="flex items-center justify-end pt-1">
+                    <button class="touch-target px-3 py-1.5 rounded-btn border border-border hover:bg-muted text-foreground text-xs font-semibold">
+                      Tôi ăn món này
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Option 3: Cơm gà (Saved State: ✓ Đã ghi) -->
+                <div class="bg-card border-2 border-primary/50 rounded-card p-3 space-y-2">
+                  <div class="flex items-start justify-between">
+                    <div>
+                      <div class="font-bold text-sm text-foreground">Cơm gà</div>
+                      <div class="text-[11px] text-muted-foreground">1 đĩa · mua ở quán · 555 kcal · ~40.000đ</div>
+                      <div class="text-[11px] text-muted-foreground font-medium">Đạm 38g · Tinh bột 65g · Béo 12g</div>
+                    </div>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-muted text-muted-foreground">ước tính</span>
+                  </div>
+                  <p class="text-[11px] text-muted-foreground">Vừa vặn ngân sách 40k, đạm nạc cao giúp bạn cán mốc đạm hôm nay.</p>
+                  <div class="flex items-center justify-end pt-1">
+                    <span class="text-xs font-semibold text-accent-foreground bg-accent px-3 py-1.5 rounded-btn flex items-center gap-1">
+                      ✓ Đã ghi
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Option 4: Bún thịt nướng -->
+                <div class="bg-card border border-border rounded-card p-3 space-y-2">
+                  <div class="flex items-start justify-between">
+                    <div>
+                      <div class="font-bold text-sm text-foreground">Bún thịt nướng</div>
+                      <div class="text-[11px] text-muted-foreground">1 tô · 596 kcal · ~40.000đ</div>
+                      <div class="text-[11px] text-muted-foreground font-medium">Đạm 32g · Tinh bột 78g · Béo 16g</div>
+                    </div>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-muted text-muted-foreground">ước tính</span>
+                  </div>
+                  <p class="text-[11px] text-muted-foreground">Lựa chọn mua ngoài phổ biến, nhiều rau sống giúp tiêu hoá tốt.</p>
+                  <div class="flex items-center justify-end pt-1">
+                    <button class="touch-target px-3 py-1.5 rounded-btn border border-border hover:bg-muted text-foreground text-xs font-semibold">
+                      Tôi ăn món này
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Footer Note -->
+              <p class="text-[10px] text-muted-foreground text-center pt-2 pb-1 border-t border-border">
+                Calo, đạm và giá là ước tính; món thực tế thay đổi theo quán và cách nấu.
+              </p>
+
+            </div>
+
+            <!-- SHELL Bottom Tab Bar -->
+            <div class="absolute bottom-0 left-0 right-0 z-20 bg-card/95 backdrop-blur-sm border-t border-border px-2 py-1.5 flex items-center justify-around">
+              <button class="touch-target flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+                <svg class="w-5 h-5 stroke-[1.75]" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="10" r="4"></circle><path d="M6 20v-2a6 6 0 0 1 12 0v2"></path></svg>
+                <span class="text-[10px] font-medium">Tập luyện</span>
+              </button>
+              <button class="touch-target flex flex-col items-center justify-center gap-0.5 text-primary">
+                <svg class="w-5 h-5 stroke-[2]" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path></svg>
+                <span class="text-[10px] font-bold">Dinh dưỡng</span>
+              </button>
+              <button class="touch-target flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+                <svg class="w-5 h-5 stroke-[1.75]" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                <span class="text-[10px] font-medium">Tiến độ</span>
+              </button>
+              <button class="touch-target flex flex-col items-center justify-center gap-0.5 text-muted-foreground">
+                <svg class="w-5 h-5 stroke-[1.75]" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                <span class="text-[10px] font-medium">Coach</span>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- SECTION 2: DESKTOP WIDTH 768px (Màn 1 & 3)-->
+    <!-- ========================================== -->
+    <div id="section-desktop" class="space-y-10 mt-16 pt-10 border-t border-border">
+      <div class="border-b border-border pb-4">
+        <span class="text-xs uppercase tracking-wider font-semibold text-primary">Desktop Responsive Layout (Max-width 768px, centered)</span>
+        <h2 class="text-2xl font-bold tracking-tight text-foreground">Phiên Bản Màn Hình Rộng: Màn 1 & Màn 3</h2>
+        <p class="text-sm text-muted-foreground">Ở chế độ desktop, 4 tab chính di chuyển lên thanh top bar. Khung nội dung tối đa 768px canh giữa, bố cục chuyển sang 2 cột giúp thao tác và quan sát dữ liệu thuận tiện hơn.</p>
+      </div>
+
+      <div class="space-y-12">
+        <!-- DESKTOP SCREEN 1: "Hôm nay" -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-sm text-foreground">Bản Desktop: Màn hình 1 — "Hôm nay" (Dashboard Dinh Dưỡng)</span>
+            <span class="text-xs px-2.5 py-1 rounded bg-muted text-muted-foreground font-mono">Max 768px · Canh giữa</span>
+          </div>
+
+          <!-- Desktop Frame Container -->
+          <div class="w-full bg-card rounded-2xl border border-border shadow-lg overflow-hidden">
+            <!-- Desktop Top Bar: Logo + 4 Main Tabs + Actions -->
+            <div class="bg-card border-b border-border px-6 py-3 flex items-center justify-between">
+              <div class="flex items-center gap-6">
+                <span class="font-bold text-lg tracking-tight text-foreground">AI <span class="text-primary">PT</span></span>
+                <!-- Desktop Nav Links -->
+                <nav class="hidden sm:flex items-center gap-1 text-sm font-medium">
+                  <a href="#" class="px-3 py-1.5 rounded-lg text-muted-foreground hover:text-foreground">Tập luyện</a>
+                  <a href="#" class="px-3 py-1.5 rounded-lg bg-accent text-accent-foreground font-bold">Dinh dưỡng</a>
+                  <a href="#" class="px-3 py-1.5 rounded-lg text-muted-foreground hover:text-foreground">Tiến độ</a>
+                  <a href="#" class="px-3 py-1.5 rounded-lg text-muted-foreground hover:text-foreground">Coach</a>
+                </nav>
+              </div>
+              <div class="flex items-center gap-3">
+                <button onclick="toggleTheme()" class="touch-target px-3 py-1.5 rounded-btn border border-border text-xs text-foreground flex items-center gap-1.5 hover:bg-muted">
+                  <svg class="w-4 h-4 stroke-[1.75]" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line></svg>
+                  <span>Chế độ</span>
+                </button>
+                <div class="w-8 h-8 rounded-full bg-primary/20 text-primary flex items-center justify-center font-bold text-xs">
+                  VN
+                </div>
+              </div>
+            </div>
+
+            <!-- Segmented Sub-nav inside Desktop Nutrition -->
+            <div class="bg-muted/50 border-b border-border px-6 py-2">
+              <div class="max-w-[768px] mx-auto flex items-center gap-2 text-xs font-medium">
+                <button class="px-3.5 py-1.5 rounded-lg bg-card text-foreground border border-border font-semibold shadow-xs">Hôm nay</button>
+                <button class="px-3.5 py-1.5 rounded-lg text-muted-foreground hover:text-foreground">Thực đơn</button>
+                <button class="px-3.5 py-1.5 rounded-lg text-muted-foreground hover:text-foreground">Ăn gì?</button>
+                <button class="px-3.5 py-1.5 rounded-lg text-muted-foreground hover:text-foreground">Lịch sử</button>
+                <button class="px-3.5 py-1.5 rounded-lg text-muted-foreground hover:text-foreground">Cài đặt</button>
+              </div>
+            </div>
+
+            <!-- Content Area Centered Max-w 768px -->
+            <div class="p-6">
+              <div class="max-w-[768px] mx-auto space-y-6">
+                <!-- Date Switcher Desktop -->
+                <div class="flex items-center justify-between bg-muted rounded-xl p-2 border border-border">
+                  <button class="touch-target px-3 text-muted-foreground hover:text-foreground font-medium flex items-center gap-1 text-xs">
+                    ‹ Ngày trước
+                  </button>
+                  <span class="font-bold text-sm text-foreground">Hôm nay · 26 tháng 10</span>
+                  <button class="touch-target px-3 text-muted-foreground hover:text-foreground font-medium flex items-center gap-1 text-xs">
+                    Ngày sau ›
+                  </button>
+                </div>
+
+                <!-- 2-Column Desktop Grid for Dashboard -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <!-- Col 1 (1/3): Summary & Quick Actions -->
+                  <div class="space-y-4">
+                    <div class="bg-card border border-border rounded-card p-4 space-y-3">
+                      <div class="flex items-start justify-between">
+                        <div>
+                          <div class="text-xs text-muted-foreground font-medium uppercase">Năng lượng tiêu thụ</div>
+                          <div class="text-2xl font-bold text-foreground">1.606 <span class="text-xs font-normal text-muted-foreground">/ 2.470</span></div>
+                        </div>
+                        <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-accent text-accent-foreground">Còn 864 kcal</span>
+                      </div>
+                      <div class="w-full bg-muted h-2 rounded-full overflow-hidden">
+                        <div class="bg-primary h-full rounded-full" style="width: 65%;"></div>
+                      </div>
+
+                      <div class="space-y-2 pt-2 border-t border-border">
+                        <div class="flex items-center justify-between text-xs">
+                          <span class="font-medium text-foreground">Đạm (P): 131/117g</span>
+                          <span class="text-[11px] font-bold text-danger bg-danger-soft px-1.5 py-0.5 rounded">Vượt 14 g</span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs">
+                          <span class="text-muted-foreground">Tinh bột (C): 157/345g</span>
+                          <span class="text-muted-foreground font-medium">Còn 188 g</span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs">
+                          <span class="text-muted-foreground">Chất béo (F): 48/69g</span>
+                          <span class="text-muted-foreground font-medium">Còn 21 g</span>
+                        </div>
+                      </div>
+
+                      <p class="text-[11px] text-muted-foreground pt-1">Tính từ 3 món bạn đã ghi; có món là ước tính. <a href="#" class="text-primary hover:underline">Mục tiêu ước tính</a></p>
+                    </div>
+
+                    <div class="space-y-2">
+                      <button class="touch-target w-full rounded-btn bg-primary text-primary-foreground font-medium text-xs py-2.5 flex items-center justify-center gap-1.5 shadow-xs hover:opacity-95">
+                        + Thêm món ăn mới
+                      </button>
+                      <button class="touch-target w-full rounded-btn border border-border text-foreground hover:bg-muted text-xs font-medium py-2 text-center">
+                        Bữa tiếp theo ăn gì?
+                      </button>
+                      <button class="touch-target w-full rounded-btn border border-border text-foreground hover:bg-muted text-xs font-medium py-2 text-center">
+                        Xem thực đơn gợi ý (3 món)
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Col 2 (2/3): Meals Diary list -->
+                  <div class="md:col-span-2 space-y-4">
+                    <!-- Bữa sáng -->
+                    <div class="bg-card border border-border rounded-card p-4 space-y-2">
+                      <div class="flex items-center justify-between text-xs pb-1 border-b border-border">
+                        <span class="font-bold text-foreground">Bữa sáng</span>
+                        <span class="text-muted-foreground font-medium">710 kcal</span>
+                      </div>
+                      <div class="flex items-start justify-between">
+                        <div>
+                          <div class="font-bold text-sm text-foreground">Bánh mì trứng</div>
+                          <div class="text-xs text-muted-foreground">1,5 ổ · 347 g · 710 kcal · Đạm 35g · Tinh bột 75g · Béo 30g</div>
+                        </div>
+                        <div class="flex items-center gap-1">
+                          <span class="text-[10px] px-2 py-0.5 rounded bg-muted text-muted-foreground">ước tính</span>
+                          <span class="text-[10px] px-2 py-0.5 rounded bg-accent text-accent-foreground font-medium">từ thực đơn</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Bữa trưa with edit controls on desktop -->
+                    <div class="bg-card border border-border rounded-card p-4 space-y-2">
+                      <div class="flex items-center justify-between text-xs pb-1 border-b border-border">
+                        <span class="font-bold text-foreground">Bữa trưa</span>
+                        <span class="text-muted-foreground font-medium">580 kcal</span>
+                      </div>
+                      <div class="flex items-start justify-between">
+                        <div>
+                          <div class="font-bold text-sm text-foreground">Phở bò tái</div>
+                          <div class="text-xs text-muted-foreground">1,5 tô · 840 g · 580 kcal · Đạm 50g · Tinh bột 80g · Béo 6g</div>
+                        </div>
+                        <span class="text-[10px] px-2 py-0.5 rounded bg-muted text-muted-foreground">ước tính</span>
+                      </div>
+                      <div class="flex items-center justify-end gap-2 pt-1 border-t border-border/50 text-xs">
+                        <button class="text-muted-foreground hover:text-foreground font-medium">Chỉnh sửa</button>
+                        <span class="text-muted-foreground/40">·</span>
+                        <button class="text-danger hover:underline">Xoá</button>
+                      </div>
+                    </div>
+
+                    <!-- Bữa tối empty state -->
+                    <div class="bg-card border border-dashed border-border rounded-card p-4 flex items-center justify-between">
+                      <div>
+                        <div class="font-bold text-sm text-foreground">Bữa tối</div>
+                        <div class="text-xs text-muted-foreground">Chưa có món nào được ghi nhận.</div>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <button class="touch-target px-3 py-1.5 rounded-btn bg-primary text-primary-foreground text-xs font-medium">
+                          + Thêm vào bữa tối
+                        </button>
+                        <button class="touch-target px-3 py-1.5 rounded-btn border border-border text-foreground hover:bg-muted text-xs font-medium">
+                          Giống hôm qua
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- DESKTOP SCREEN 3: "Thực đơn" -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-sm text-foreground">Bản Desktop: Màn hình 3 — "Thực đơn" (Kế hoạch ăn cả ngày)</span>
+            <span class="text-xs px-2.5 py-1 rounded bg-muted text-muted-foreground font-mono">Max 768px · Canh giữa</span>
+          </div>
+
+          <!-- Desktop Frame Container -->
+          <div class="w-full bg-card rounded-2xl border border-border shadow-lg overflow-hidden">
+            <!-- Top bar -->
+            <div class="bg-card border-b border-border px-6 py-3 flex items-center justify-between">
+              <div class="flex items-center gap-6">
+                <span class="font-bold text-lg tracking-tight text-foreground">AI <span class="text-primary">PT</span></span>
+                <nav class="hidden sm:flex items-center gap-1 text-sm font-medium">
+                  <a href="#" class="px-3 py-1.5 rounded-lg text-muted-foreground hover:text-foreground">Tập luyện</a>
+                  <a href="#" class="px-3 py-1.5 rounded-lg bg-accent text-accent-foreground font-bold">Dinh dưỡng</a>
+                  <a href="#" class="px-3 py-1.5 rounded-lg text-muted-foreground hover:text-foreground">Tiến độ</a>
+                  <a href="#" class="px-3 py-1.5 rounded-lg text-muted-foreground hover:text-foreground">Coach</a>
+                </nav>
+              </div>
+              <div class="text-xs text-muted-foreground">Tuần 26/10 – 01/11</div>
+            </div>
+
+            <!-- Content Area Centered Max-w 768px -->
+            <div class="p-6">
+              <div class="max-w-[768px] mx-auto space-y-6">
+                
+                <!-- Week pills bar -->
+                <div class="flex items-center justify-between bg-muted/60 p-2 rounded-2xl border border-border">
+                  <div class="flex items-center gap-2 overflow-x-auto w-full justify-between">
+                    <button class="px-4 py-2 rounded-xl bg-primary text-primary-foreground font-bold text-xs flex items-center gap-2 shadow-xs">
+                      <span>Nay 26/10</span>
+                      <span class="w-2 h-2 rounded-full bg-primary-foreground"></span>
+                    </button>
+                    <button class="px-3 py-2 rounded-xl text-foreground hover:bg-border/60 text-xs font-medium flex items-center gap-1.5">
+                      <span>T3 27/10</span>
+                      <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                    </button>
+                    <button class="px-3 py-2 rounded-xl text-foreground hover:bg-border/60 text-xs font-medium flex items-center gap-1.5">
+                      <span>T4 28/10</span>
+                      <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                    </button>
+                    <button class="px-3 py-2 rounded-xl text-foreground hover:bg-border/60 text-xs font-medium flex items-center gap-1.5">
+                      <span>T5 29/10</span>
+                      <span class="w-1.5 h-1.5 rounded-full bg-muted-foreground/30"></span>
+                    </button>
+                    <button class="px-3 py-2 rounded-xl text-foreground hover:bg-border/60 text-xs font-medium flex items-center gap-1.5">
+                      <span>T6 30/10</span>
+                      <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                    </button>
+                    <button class="px-3 py-2 rounded-xl text-foreground hover:bg-border/60 text-xs font-medium flex items-center gap-1.5">
+                      <span>T7 31/10</span>
+                      <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                    </button>
+                    <button class="px-3 py-2 rounded-xl text-foreground hover:bg-border/60 text-xs font-medium flex items-center gap-1.5">
+                      <span>CN 1/11</span>
+                      <span class="w-1.5 h-1.5 rounded-full bg-muted-foreground/30"></span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Plan Banner Summary -->
+                <div class="bg-card border border-border rounded-card p-4 flex flex-col md:flex-row items-center justify-between gap-4">
+                  <div class="space-y-1">
+                    <div class="text-xs text-muted-foreground">Kế hoạch cho ngày hôm nay:</div>
+                    <div class="text-sm font-semibold text-foreground flex items-center gap-3">
+                      <span>Calo: <strong>2.430 / 2.470 kcal</strong></span>
+                      <span class="text-border">|</span>
+                      <span>Đạm: <strong>160 / 117 g</strong></span>
+                      <span class="text-border">|</span>
+                      <span>Chi phí: <strong>~150.000đ</strong></span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button class="touch-target px-3 py-1.5 rounded-btn bg-muted border border-border text-foreground text-xs font-medium hover:bg-border/50">
+                      Tạo lại thực đơn
+                    </button>
+                    <button class="touch-target px-3 py-1.5 rounded-btn bg-primary text-primary-foreground text-xs font-medium shadow-xs">
+                      Tạo cho 7 ngày tới
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Desktop Meal Cards List (Expanded width layout) -->
+                <div class="space-y-4">
+                  <!-- Bữa sáng: đã ghi -->
+                  <div class="bg-card border border-border rounded-card p-4 flex items-center justify-between">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="font-bold text-xs uppercase text-muted-foreground">Bữa sáng</span>
+                        <span class="text-[11px] font-semibold text-accent-foreground bg-accent px-2 py-0.5 rounded-full">✓ Đã ghi vào nhật ký</span>
+                        <button class="text-xs text-muted-foreground hover:text-danger underline">Bỏ ghi</button>
+                      </div>
+                      <div class="font-bold text-base text-foreground mt-1">Bánh mì trứng</div>
+                      <div class="text-xs text-muted-foreground">1,5 ổ · 347 g · mua ở quán · ~30.000đ · 710 kcal · Đạm 35g</div>
+                    </div>
+                    <span class="text-xs text-muted-foreground italic">Ăn trước 8:30</span>
+                  </div>
+
+                  <!-- Bữa trưa: Cơm tấm sườn -->
+                  <div class="bg-card border border-border rounded-card p-5 space-y-3">
+                    <div class="flex items-start justify-between">
+                      <div>
+                        <div class="font-bold text-xs uppercase text-primary tracking-wide">Bữa trưa</div>
+                        <a href="#" class="font-bold text-base text-foreground hover:text-primary transition">Cơm tấm sườn</a>
+                        <div class="text-xs text-muted-foreground mt-0.5">1,5 đĩa · 612 g · mua ở quán · ~68.000đ · 850 kcal · Đạm 55g · Tinh bột 95g · Béo 28g</div>
+                        <p class="text-xs text-muted-foreground mt-1">Nạp năng lượng phục hồi nhanh sau buổi tập chân sáng nay.</p>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <div class="flex items-center border border-border rounded-btn bg-muted px-1.5">
+                          <button class="w-7 h-7 flex items-center justify-center text-muted-foreground hover:text-foreground font-bold">−</button>
+                          <span class="px-2 text-xs font-bold text-foreground">1,5</span>
+                          <button class="w-7 h-7 flex items-center justify-center text-muted-foreground hover:text-foreground font-bold">+</button>
+                        </div>
+                        <button class="touch-target px-4 py-2 rounded-btn bg-primary text-primary-foreground font-semibold text-xs shadow-xs">
+                          Đã ăn
+                        </button>
+                        <button class="touch-target px-3 py-2 rounded-btn border border-border text-foreground hover:bg-muted text-xs font-medium">
+                          Đổi món
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 pt-2 border-t border-border text-xs">
+                      <span class="text-muted-foreground text-[11px]">Gợi ý thay thế:</span>
+                      <button class="px-2.5 py-1 rounded-full bg-muted text-foreground hover:border-primary border border-border">Bánh mì thịt</button>
+                      <button class="px-2.5 py-1 rounded-full bg-muted text-foreground hover:border-primary border border-border">Cơm ức gà áp chảo</button>
+                      <button class="px-2.5 py-1 rounded-full bg-muted text-foreground hover:border-primary border border-border">Cơm văn phòng</button>
+                    </div>
+                  </div>
+
+                  <!-- Bữa tối: Ức gà -->
+                  <div class="bg-card border border-border rounded-card p-5 flex items-center justify-between">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="font-bold text-xs uppercase text-muted-foreground">Bữa tối</span>
+                        <span class="text-[11px] px-2 py-0.5 rounded bg-muted text-muted-foreground">nấu ~15 phút</span>
+                      </div>
+                      <div class="font-bold text-base text-foreground mt-1">Ức gà áp chảo, khoai lang luộc</div>
+                      <div class="text-xs text-muted-foreground">1 phần · 420 g · ~52.000đ · 620 kcal · Đạm 60g</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <button class="touch-target px-4 py-2 rounded-btn bg-primary text-primary-foreground font-semibold text-xs shadow-xs">
+                        Đã ăn
+                      </button>
+                      <button class="touch-target px-3 py-2 rounded-btn border border-border text-foreground hover:bg-muted text-xs font-medium">
+                        Đổi món
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- SECTION 3: STYLE NOTE & SYSTEM DESIGN     -->
+    <!-- ========================================== -->
+    <div id="section-system" class="space-y-8 mt-16 pt-10 border-t border-border">
+      <div class="border-b border-border pb-4">
+        <span class="text-xs uppercase tracking-wider font-semibold text-primary">Technical Documentation & Style System</span>
+        <h2 class="text-2xl font-bold tracking-tight text-foreground">Hướng Dẫn Style System Cho Toàn Bộ App</h2>
+        <p class="text-sm text-muted-foreground">Quy chuẩn token Tailwind v4, quy tắc hiển thị số liệu calo, các trạng thái quan trọng (Ước tính, Vượt chỉ tiêu, Cảnh báo dị ứng).</p>
+      </div>
+
+      <!-- Specs Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Card 1: Colors & Tokens -->
+        <div class="bg-card border border-border rounded-card p-5 space-y-3">
+          <h3 class="font-bold text-base text-foreground flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-primary"></span>
+            1. Bảng Màu & CSS Tokens
+          </h3>
+          <p class="text-xs text-muted-foreground leading-relaxed">
+            Chỉ sử dụng biến CSS token đã định nghĩa, hỗ trợ chuyển đổi mượt mà giữa Light và Dark mode:
+          </p>
+          <div class="space-y-1.5 text-xs font-mono">
+            <div class="flex justify-between p-1.5 rounded bg-muted">
+              <span>bg-background / text-foreground</span>
+              <span class="text-muted-foreground">#fafaf9 / #0c0a09</span>
+            </div>
+            <div class="flex justify-between p-1.5 rounded bg-muted">
+              <span>bg-card / border-border</span>
+              <span class="text-muted-foreground">#ffffff / #1c1917</span>
+            </div>
+            <div class="flex justify-between p-1.5 rounded bg-muted">
+              <span>bg-primary / text-primary-fg</span>
+              <span class="text-primary font-bold">#15803d / #4ade80</span>
+            </div>
+            <div class="flex justify-between p-1.5 rounded bg-muted">
+              <span>bg-accent / text-accent-fg</span>
+              <span class="text-accent-foreground font-semibold">#dcfce7 / #14532d</span>
+            </div>
+            <div class="flex justify-between p-1.5 rounded bg-muted">
+              <span>text-danger / bg-danger-soft</span>
+              <span class="text-danger font-semibold">#dc2626 / #fef2f2</span>
+            </div>
+          </div>
+          <div class="mt-3 p-2.5 rounded-xl bg-accent/30 border border-primary/20 text-xs">
+            <strong class="text-primary">Đề xuất thêm 1 Token phụ (Warning/Warmth):</strong>
+            <p class="text-[11px] text-muted-foreground mt-0.5">
+              <code>warning</code> (#b45309 light / #fbbf24 dark) và <code>warning-soft</code> (#fef3c7 / #3b2507). Dùng riêng cho nhãn badge món ăn dân gian ("ước tính") nhằm tạo cảm giác ấm áp của ẩm thực Việt mà không tạo cảm giác hoảng sợ như màu đỏ.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 2: Typography & Spacing -->
+        <div class="bg-card border border-border rounded-card p-5 space-y-3">
+          <h3 class="font-bold text-base text-foreground flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-foreground"></span>
+            2. Typography, Bo Góc & Spacing
+          </h3>
+          <ul class="space-y-2 text-xs text-muted-foreground">
+            <li class="flex items-start gap-2">
+              <strong class="text-foreground shrink-0">• Font chữ:</strong>
+              <span>Geist (Sans-serif hiện đại, tối ưu hiển thị số calo và bảng biểu).</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <strong class="text-foreground shrink-0">• Bo góc (Radii):</strong>
+              <span>Cards: <code>rounded-card</code> (~16px); Buttons/Inputs: <code>rounded-btn</code> (~12px); Badges: <code>rounded-full</code> hoặc <code>rounded-lg</code> (6-8px).</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <strong class="text-foreground shrink-0">• Touch targets:</strong>
+              <span>Tất cả nút bấm, selector, tabs đều đạt chuẩn tối thiểu <strong>≥ 44px</strong> (lớp <code>touch-target</code>).</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <strong class="text-foreground shrink-0">• Icons:</strong>
+              <span>100% Inline Stroke SVG (stroke-width: 1.75–2), không dùng thư viện ngoài hay emoji làm icon.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Card 3: Specific State Rules -->
+        <div class="bg-card border border-border rounded-card p-5 space-y-3">
+          <h3 class="font-bold text-base text-foreground flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-danger"></span>
+            3. Xử Lý 3 Trạng Thái Đặc Thù
+          </h3>
+          <div class="space-y-2.5 text-xs">
+            <!-- Over target -->
+            <div class="p-2.5 rounded-xl border border-danger/30 bg-danger-soft">
+              <div class="font-bold text-danger flex items-center gap-1.5">
+                <span>Vượt chỉ tiêu (Over target):</span>
+                <span class="text-[10px] px-1.5 py-0.2 rounded bg-danger text-white">Vượt 14 g</span>
+              </div>
+              <p class="text-[11px] text-foreground/80 mt-1">
+                Không chỉ dùng thanh màu đỏ: Luôn đi kèm text rõ ràng như <em>"Vượt 14 g"</em> để đáp ứng tiêu chuẩn Accessibility (tương phản ≥ 4.5:1).
+              </p>
+            </div>
+
+            <!-- Estimate -->
+            <div class="p-2.5 rounded-xl border border-border bg-muted">
+              <div class="font-bold text-foreground flex items-center gap-1.5">
+                <span>Món ước tính (Estimate):</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-muted text-muted-foreground border border-border">ước tính</span>
+              </div>
+              <p class="text-[11px] text-muted-foreground mt-1">
+                Thiết kế khiêm tốn, bình tĩnh dạng chip chữ nhỏ, không cảnh báo giật gân vì các món Việt nấu tại hàng quán luôn có dung sai gia vị.
+              </p>
+            </div>
+
+            <!-- Allergy -->
+            <div class="p-2.5 rounded-xl border border-danger/40 bg-danger-soft">
+              <div class="font-bold text-danger flex items-center gap-1.5">
+                <span>Cảnh báo dị ứng (Allergy):</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-danger text-white">⚠ Có tôm, cua...</span>
+              </div>
+              <p class="text-[11px] text-danger font-medium mt-1">
+                Hiển thị icon tam giác cảnh báo + nhãn đỏ nổi bật trực tiếp tại danh sách kết quả tìm kiếm để bảo vệ an toàn người dùng.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Interactive JavaScript for Live Toggle -->
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      document.getElementById('theme-toggle-text').innerText = isDark ? 'Light mode' : 'Dark mode';
+    }
+
+    function switchMainView(view) {
+      const mobSec = document.getElementById('section-mobile');
+      const deskSec = document.getElementById('section-desktop');
+      const sysSec = document.getElementById('section-system');
+      
+      const btnMob = document.getElementById('view-mobile');
+      const btnDesk = document.getElementById('view-desktop');
+      const btnSys = document.getElementById('view-system');
+
+      // Reset button styles
+      [btnMob, btnDesk, btnSys].forEach(btn => {
+        btn.className = "px-2.5 py-1.5 rounded-lg font-medium text-muted-foreground hover:text-foreground transition";
+      });
+
+      if (view === 'mobile') {
+        mobSec.scrollIntoView({ behavior: 'smooth' });
+        btnMob.className = "px-2.5 py-1.5 rounded-lg font-medium bg-card text-foreground shadow-xs transition";
+      } else if (view === 'desktop') {
+        deskSec.scrollIntoView({ behavior: 'smooth' });
+        btnDesk.className = "px-2.5 py-1.5 rounded-lg font-medium bg-card text-foreground shadow-xs transition";
+      } else if (view === 'system') {
+        sysSec.scrollIntoView({ behavior: 'smooth' });
+        btnSys.className = "px-2.5 py-1.5 rounded-lg font-medium bg-card text-foreground shadow-xs transition";
+      }
+    }
+  </script>
+</body>
+</html>
