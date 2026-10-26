@@ -125,6 +125,16 @@ async function logSession(
 async function main() {
   const { userId } = await signInSmokeUser({ createIfMissing: true });
 
+  // Reset wipes the account, so refuse unless it is already the test account (or brand new):
+  // pointing SMOKE_TEST_* at a real account would otherwise delete that person's data.
+  const [existing] = await db.select({ displayName: profiles.displayName }).from(profiles).where(eq(profiles.id, userId));
+  if (existing && existing.displayName !== "Smoke Test" && process.env.SMOKE_SEED_FORCE !== "1") {
+    throw new Error(
+      `SMOKE_TEST_EMAIL belongs to a real account ("${existing.displayName ?? "no name"}"). ` +
+        "Use a separate throwaway email; resetting would delete this account's data.",
+    );
+  }
+
   // Reset: every app table hangs off profiles with ON DELETE CASCADE.
   await db.delete(profiles).where(eq(profiles.id, userId));
   await db.insert(profiles).values({
